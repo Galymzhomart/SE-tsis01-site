@@ -21,12 +21,12 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 | B-12 | Photo pipeline: resize, WebP + JPEG, strip EXIF (sharp) | FR-07, NFR-04, NFR-06 | Must | 0.2 h | 2 | done |
 | B-13 | Burger menu, altitude indicator, scroll-spy, reveal animations, reduced motion | FR-12, FR-14, NFR-03 | Should | 0.3 h | 2 | done |
 | B-14 | Refactoring pass: remove duplication, dead code, placeholders | NFR-07 | Must | 0.2 h | 2 | done |
-| B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | todo |
-| B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | todo |
-| B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | todo |
+| B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | done |
+| B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | in progress (live site, TODO(user)) |
+| B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | done |
 | B-18 | Agentic code review + decisions (≥3 accepted, 1 corrected, 1 rejected) | T7 | Must | 0.3 h | 2 | todo |
-| B-19 | README, AGENTS.md, LICENSE, release zip | T4, T8 | Must | 0.2 h | 2 | todo |
-| B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | todo |
+| B-19 | README, AGENTS.md, LICENSE, release zip | T4, T8 | Must | 0.2 h | 2 | in progress (release zip + deploy guide done; README/AGENTS/LICENSE at CP7) |
+| B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | in progress (owner deploys) |
 | B-21 | Report, AI evidence, demo file, reflection | Submission | Must | 0.4 h | 2 | todo |
 | B-22 | Dark/light theme toggle | — | Could | 0.3 h | — | todo |
 | B-23 | Print stylesheet for the CV-like main page | — | Could | 0.1 h | — | todo |
@@ -67,3 +67,6 @@ public HTTPS URL works in all three languages, tag `v1.0`, submission package co
 | 2026-12-05 | Owner's design review of v0.1 (a–i): hero text only on the sky, chronological education trail, two-column About with portrait frame and quick facts, full-width mountains block with "15 peaks" progress bars and quote, Karniznyi story card, two galleries with lightbox, 2-line altimeter label, tighter spacing, Java tag, real contact links. | Usability and visual feedback after viewing the first output in the browser. |
 | 2026-12-05 | Pik Turist altitude: briefly ≈ 3 954 m (online sources), restored to ≈ 3 965 m — the value on the summit sign, readable on the owner's photo #5. Discrepancy documented in the content inventory. | False-claims rule: figures must be sourced; the owner's photo is the primary source. |
 | 2026-12-05 | 13 photos published (portrait, education, mountains, Karniznyi story, 2 galleries); #2 withheld (person not mentioned in the description), #15 withheld (brother's consent pending); #6 cropped (passer-by). | Privacy rules (docs/03). |
+| 2026-12-05 | Order changed by the owner: release zip + InfinityFree guide prepared right after CP5, deployment and the user test on the live site happen before CP6 (agentic review). | Test with another person must run on the real HTTPS site and phone. |
+| 2026-12-05 | Fonts replaced (Unbounded/Manrope → Geologica/Onest) after a per-glyph test showed missing Kazakh letters (DEF-09). | NFR-09: correct Kazakh rendering. |
+| 2026-12-05 | HTTPS redirect + HSTS enabled before upload: free subdomains use the system-wide *.freedev.app certificate (verified). | Owner's information from InfinityFree + certificate check. |

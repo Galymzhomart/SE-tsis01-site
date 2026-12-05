@@ -1,0 +1,32 @@
+Software Engineering — TSIS #01 — Vibe-Coded Personal Website
+Author: Bekmuratov Galymzhomart (KBTU, Information Systems, 3rd year)
+
+Public HTTPS URL:
+  https://galymzhomart.freedev.app
+  (InfinityFree free subdomain; HTTPS via InfinityFree's system-wide *.freedev.app certificate)
+
+Languages: Kazakh (ҚАЗ), Russian (РУС), English (ENG) — switch in the header on every page,
+or open a link with ?lang=kk | ?lang=ru | ?lang=en, e.g. https://galymzhomart.freedev.app/?lang=kk
+
+Source repository: https://github.com/Galymzhomart/SE-tsis01-site
+Final commit identifier: TODO(user) — full hash of the commit tagged v1.0 (git rev-parse v1.0^{commit})
+Release tag: v1.0 (TODO(user) after deployment); first AI output: tag v0.1-first-output
+Launch date: TODO(user)
+
+Login / test credentials: none — no login required. The site has no authentication by design
+(no private content; see docs/01-requirements.md §4).
+
+Known limitations:
+1. Hosting anti-bot check (InfinityFree): the very first visit runs a short JavaScript check and
+   "?i=1" may appear in the address bar. Browsers with JavaScript disabled and some automated tools
+   (curl, online validators) can receive an empty response from the live site. The no-JavaScript
+   version (full Russian text) was therefore tested locally (docs/05-tests.md, TC-11).
+2. Without JavaScript only the Russian version is shown (language switching needs JavaScript);
+   a trilingual notice explains this.
+3. The contact form opens the visitor's own e-mail app (mailto:) and stores nothing; visitors
+   without a configured mail app should write to g_bekmuratov@kbtu.kz directly.
+4. Fonts are loaded from Google Fonts (visitor IP is shared with Google; disclosed on the privacy page).
+   If the font service is unavailable, a system font is used.
+5. Free hosting: no server-side code, daily hit limits of the free plan; possible short downtime.
+6. Tested browsers: Chrome 158 and Edge 158 (automated, 15/15), Firefox and a real phone —
+   TODO(user) (manual tests TC-16, TC-17).

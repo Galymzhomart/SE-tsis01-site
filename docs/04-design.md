@@ -231,9 +231,11 @@ Key rules:
 All 11 text/background pairs pass AA (`node scripts/check-contrast.js`). Sections lighten gradually
 (night → pre-dawn → sunrise glow → morning); text colour switches from `--snow` to `--night` only on the light summit/contact sections.
 
-Typography: **Unbounded** (headings, 500/700) + **Manrope** (body, 400/600). Both verified on 2026-12-05 to ship the
-`cyrillic` + `cyrillic-ext` subsets on Google Fonts (`U+0400–045F`, `U+0460–052F`), which together cover
-Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі. Body 17–18 px (`clamp`), line-height 1.6, max 68ch; `display=swap`.
+Typography: **Geologica** (headings, 500/700) + **Onest** (body, 400/600/700). Body 17–18 px (`clamp`), line-height 1.6, max 68ch; `display=swap`.
+Both fonts contain all 18 Kazakh letters Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі in 400 and 700 — verified glyph by glyph (TC-14, `docs/evidence/kazakh-glyphs.png`).
+*History:* the CP2 choice was Unbounded + Manrope, "verified" by reading the `cyrillic-ext` `unicode-range` in the Google Fonts CSS.
+During testing (CP5, DEF-09) a per-glyph check showed that both files lack most Kazakh letters — browsers silently fell back to a system font.
+The fonts were replaced (DD-08).
 
 Motion: reveal on scroll, gentle parallax of ridges, drifting fog — all disabled under `prefers-reduced-motion: reduce`.
 
@@ -284,6 +286,12 @@ stated explicitly on the page so the metaphor is not a false claim.
 `showModal()` gives the focus trap, Esc-to-close and an inert background natively (no 3rd-party JS, ~40 lines in `main.js`).
 Trade-off: very old browsers without `<dialog>` simply do not open the lightbox — thumbnails stay visible (graceful degradation).
 
+### DD-08 — Fonts chosen by measured Kazakh glyph coverage (Geologica + Onest)
+18 Google fonts were measured (width of each Kazakh glyph in "font, Courier New" vs "Courier New"). Unbounded, Manrope, Jost and
+Wix Madefor lack glyphs; Inter, Onest, Golos Text, Montserrat, Rubik, Geologica, Roboto, PT Sans … have all 18.
+Chosen: Geologica (wide expressive grotesque — closest to the original "Alatau" look) + Onest (readable body text made for Cyrillic).
+Trade-off: slightly less distinctive headings than Unbounded, but correct Kazakh text in one typeface — a requirement (NFR-09), not a style choice.
+
 ### DD-07 — Build-time pre-rendering of shared parts (`scripts/build-html.js`)
 Header, footer, icon sprite, hero SVG, galleries and the Russian default text are injected into the HTML by a Node script that runs
 on the developer's machine, not on the server. The deployed site stays plain static files (C-01), while the source has no duplicated
@@ -295,8 +303,9 @@ header/footer (removes the DD-01 cost) and works without JavaScript. `--check` m
 
 | Reused component | Used for | Licence | Shipped to visitors? |
 |---|---|---|---|
-| Unbounded (Google Fonts) | Headings | SIL Open Font License 1.1 | Yes (CDN) |
-| Manrope (Google Fonts) | Body text | SIL Open Font License 1.1 | Yes (CDN) |
+| Geologica (Google Fonts) | Headings | SIL Open Font License 1.1 | Yes (CDN) |
+| Onest (Google Fonts) | Body text | SIL Open Font License 1.1 | Yes (CDN) |
+| puppeteer-core, html-validate, Lighthouse | Automated tests (dev only) | Apache-2.0, MIT, Apache-2.0 | No |
 | Mermaid (diagram rendering in docs/report only) | Rendering `.mmd` diagrams | MIT | No |
 | `http-server` | Local dev server | MIT | No |
 | `sharp` | Resize, WebP, EXIF stripping | Apache-2.0 | No |

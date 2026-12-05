@@ -42,8 +42,9 @@ KK reviewed by the owner (native speaker) on 05.12.2026 — decisions in `docs/t
 | A-02 | Summit ridge divider (Plans section) | Inline SVG | Hand-written path | Site author | MIT | done |
 | A-03 | Icons: mountain, map, compass, backpack, tent, flag, radio, camera, music, notebook, ball, award, mail, code, LinkedIn-style "in", pin, chat, arrows, chevrons, menu, close | Inline SVG sprite `partials/icons.svg` | Drawn for this site | Site author (LinkedIn is a trademark of its owner; nominative use for the profile link) | MIT | done |
 | A-04 | Favicon | SVG | Drawn for this site | Site author | MIT | done |
-| A-05 | Font "Unbounded" (headings) | Web font (CDN) | Google Fonts | The Unbounded Project Authors | SIL OFL 1.1 | done — `cyrillic-ext` verified |
-| A-06 | Font "Manrope" (body) | Web font (CDN) | Google Fonts | The Manrope Project Authors (Mikhail Sharanda) | SIL OFL 1.1 | done — `cyrillic-ext` verified |
+| A-05 | Font "Geologica" (headings) — replaced Unbounded (DEF-09) | Web font (CDN) | Google Fonts | The Geologica Project Authors (Cyreal) | SIL OFL 1.1 | done — 18/18 Kazakh glyphs verified (TC-14) |
+| A-06 | Font "Onest" (body) — replaced Manrope (DEF-09) | Web font (CDN) | Google Fonts | The Onest Project Authors | SIL OFL 1.1 | done — 18/18 Kazakh glyphs verified (TC-14) |
+| A-15 | `puppeteer-core` 23.11.1, `html-validate` 8.24.2 (dev only) | npm packages | npmjs.com | Google / David Sveningsson | Apache-2.0 / MIT | used by the test suite |
 | A-07 | 13 personal photos (see section D) | JPEG + WebP | Taken by the owner (or of the owner on his phone) — `content/photos.md`, processed by `scripts/process-photos.js` from `content/photos.json` | Owner (Galymzhomart Bekmuratov) | © Owner, all rights reserved | published |
 | A-08 | Photo #2 Kok-Zhailau | JPEG + WebP | Owner | Owner | © Owner | published — the person from behind is the owner (confirmed 05.12.2026) |
 | A-09 | Photo #15 with the younger brother (Bukreev Peak) | JPEG + WebP | Owner | Owner + brother | © Owner; published with the brother's consent (docs/03 §4) | published |
