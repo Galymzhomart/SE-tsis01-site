@@ -72,10 +72,7 @@
 
     Object.keys(BINDINGS).forEach((attr) => {
       document.querySelectorAll(`[${attr}]`).forEach((el) => {
-        const value = t(el.getAttribute(attr));
-        BINDINGS[attr](el, value);
-        // Visible placeholder style for facts the owner has not provided yet.
-        if (attr === 'data-i18n') el.classList.toggle('todo', value.startsWith('TODO'));
+        BINDINGS[attr](el, t(el.getAttribute(attr)));
       });
     });
 
