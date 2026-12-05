@@ -252,5 +252,7 @@ window.I18N.en = {
   'photo.lesnaya-skazka-waterfall.alt': 'A small waterfall in Lesnaya Skazka',
   'photo.bao-pipe-glowing-peak.alt': 'A night on the hike to Big Almaty Lake: stars, the pipeline and a mountain that seems to glow',
   'photo.titov-night-stars.alt': 'Rocky mountains under a starry sky on the hike to Titov Peak',
-  'photo.bao-starry-sky.alt': 'Starry sky near Big Almaty Lake with spruce silhouettes below'
+  'photo.bao-starry-sky.alt': 'Starry sky near Big Almaty Lake with spruce silhouettes below',
+  'photo.kok-zhailau.alt': 'Galymzhomart seen from behind on the Kok-Zhailau meadow, looking at the mountains; spruce forest around, snowy peaks in the distance',
+  'photo.bukreev-with-brother.alt': 'Galymzhomart with his younger brother on Bukreev Peak, snowy mountains behind them'
 };

@@ -8,34 +8,36 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 
 ## Kazakh — phrases to check
 
+**Status: all 26 items reviewed by the owner (native speaker) on 05.12.2026.** Changes applied in the dictionaries; the rest confirmed as drafted.
+
 | # | Key | KK draft | Why it is flagged | Owner decision |
 |---|---|---|---|---|
-| K-01 | `hero.tagline` | ҚБТУ-дағы Information Systems студентімін. Machine Learning-ке және Алатау тауларына бет алдым. | "бет алдым" for "иду в" (metaphor for direction + mountains) — natural? | TODO(user) |
-| K-02 | `about.p1` | …бұл есімді маған әкемнің анасы — әжем қойған. | "бабушка со стороны папы" → "әкемнің анасы — әжем"; maybe simply "әжем" or "атам жақтағы әжем"? | TODO(user) |
-| K-03 | `about.p2` | …қуатымды тез жұмсап, интровертке айналамын. | Literal; is there a more natural phrasing for "трачу энергию"? | TODO(user) |
-| K-04 | `edu.g172.period` | Бітірген | Label for "Выпуск" — "Бітірдім" / "Түлек"? | TODO(user) |
-| K-05 | `subjects.oop.name`, `projects.uni.text` | Объектіге бағытталған бағдарламалау (ОББ) | Official KBTU Kazakh course name? Abbreviation "ОББ" is uncommon. | TODO(user) |
-| K-06 | `subjects.web.text` | Ең терең үңілген курсымыз осы болды. | "копнули глубже всего" — idiom choice. | TODO(user) |
-| K-07 | `projects.gym.role`, `projects.gym.approach` | ЖИ (жасанды интеллект) | Is "ЖИ" understandable, or write "жасанды интеллект" in full? | TODO(user) |
-| K-08 | `projects.dates.name` | Кездесу идеяларының сервисі | "Сервис идей для свиданий" — "кездесу" may sound like a business meeting; "махаббат кездесуі" / "свидание"? | TODO(user) |
-| K-09 | `skills.growing` | Қазір шыңдап жүрмін | "Сейчас прокачиваю" — natural? | TODO(user) |
-| K-10 | `camp.projects`, `peaks.bap` | Үлкен Алматы шыңы | Commonly used Kazakh name for Большой Алматинский пик? | TODO(user) |
-| K-11 | `peaks.chimbulak` | Шымбұлақ шыңы | "Пик Чимбулачка" — correct Kazakh form? | TODO(user) |
-| K-12 | `peaks.kumbel` | Күмбел шыңы | Spelling "Күмбел" vs "Кумбель". | TODO(user) |
-| K-13 | `peaks.extra` | Малыш шыңы, Үш ағайынды шыңы | "Три брата" → "Үш ағайынды"? | TODO(user) |
-| K-14 | `peaks.done` | бағындырылды | Shown after "5 / 5" — or "өтілді"? | TODO(user) |
-| K-15 | `mountains.p2` | інімен бірге | Younger brother → «інімен» (RU «с младшим братом», EN «my younger brother»). | ✔ owner, 05.12.2026 |
-| K-16 | `mountains.favorites` | Терра алаңы, Көкжайлау, Лесная сказка | Kazakh names of "поляна Терра" and "Лесная сказка" — keep Russian name or translate? | TODO(user) |
-| K-17 | `mountains.quote` | …ұл мен қыз деп бөлінбейді… жүрекжарды сөйлесу… | The quote is the owner's own words — please rewrite it the way you would say it. | TODO(user) |
-| K-18 | `story.p1`, `story.p2` | …ұйқысыз және түнемей…; Әрі қарай жүргенде, түсу одан да ұзаққа созылар еді. | Conditional mood and "без ночёвки" phrasing. | TODO(user) |
-| K-19 | `story.p3` | Мен міндетті түрде ораламын. | "Я вернусь" — maybe shorter "Мен ораламын." | TODO(user) |
-| K-20 | `hobbies.work.text` | даяшы, Яндекс Жеткізу курьері | "официант" → "даяшы"; Kazakh brand name of Yandex Delivery? | TODO(user) |
-| K-21 | `hobbies.title`, `hobbies.ach.*` | жетістіктер | OK? | TODO(user) |
-| K-22 | `camp.contact` | Базалық лагерьмен байланыс | Metaphor — natural in Kazakh? | TODO(user) |
-| K-23 | `notfound.title` | Сіз соқпақтан адасып кеттіңіз | "Вы сошли с тропы" — "соқпақ" vs "сүрлеу"? | TODO(user) |
-| K-24 | `privacy.*` | (whole page) | Formal register for the privacy statement. | TODO(user) |
-| K-26 | `photo.*.alt` (13 keys) | Alt texts of the photos | Written from the owner's descriptions in `content/photos.md` — check place names (e.g. «Сәтбаев (Советов) шыңы»). | TODO(user) |
-| K-25 | `alt.subjects`, `alt.projects` | ҮАК, ҮАШ | Abbreviations for the altimeter label — understandable, or use full names? | TODO(user) |
+| K-01 | `hero.tagline` | ҚБТУ-дағы Information Systems студентімін. Machine Learning-ке және Алатау тауларына бет алдым. | "бет алдым" for "иду в" (metaphor for direction + mountains) — natural? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-02 | `about.p1` | …бұл есімді маған туған әжем қойған. | Changed → «…бұл есімді маған туған әжем қойған.» («әже» already means the paternal grandmother) | ✔ owner, 05.12.2026 |
+| K-03 | `about.p2` | …қуатымды тез жұмсап, интровертке айналамын. | Literal; is there a more natural phrasing for "трачу энергию"? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-04 | `edu.g172.period` | Бітірген | Label for "Выпуск" — "Бітірдім" / "Түлек"? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-05 | `subjects.oop.name`, `projects.uni.text` | Объектіге бағытталған бағдарламалау (ОББ) | Official KBTU Kazakh course name? Abbreviation "ОББ" is uncommon. | ✔ owner, 05.12.2026 — correct as drafted |
+| K-06 | `subjects.web.text` | Ең терең үңілген курсымыз осы болды. | "копнули глубже всего" — idiom choice. | ✔ owner, 05.12.2026 — correct as drafted |
+| K-07 | `projects.gym.role`, `projects.gym.approach` | ЖИ (жасанды интеллект) | Is "ЖИ" understandable, or write "жасанды интеллект" in full? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-08 | `projects.dates.name` | Кездесу идеяларының сервисі | "Сервис идей для свиданий" — "кездесу" may sound like a business meeting; "махаббат кездесуі" / "свидание"? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-09 | `skills.growing` | Қазір шыңдап жүрмін | "Сейчас прокачиваю" — natural? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-10 | `camp.projects`, `peaks.bap` | Үлкен Алматы шыңы | Commonly used Kazakh name for Большой Алматинский пик? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-11 | `peaks.chimbulak` | Шымбұлақ шыңы | "Пик Чимбулачка" — correct Kazakh form? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-12 | `peaks.kumbel` | Күмбел шыңы | Spelling "Күмбел" vs "Кумбель". | ✔ owner, 05.12.2026 — correct as drafted |
+| K-13 | `peaks.extra` | Малыш шыңы, Үш ағайынды шыңы | "Три брата" → "Үш ағайынды"? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-14 | `peaks.done` | бағындырылды | Shown after "5 / 5" — or "өтілді"? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-15 | `mountains.p2` | інімен бірге | Changed → «інімен бірге» | ✔ owner, 05.12.2026 |
+| K-16 | `mountains.favorites` | Терра алаңы, Көкжайлау, Лесная сказка | Kazakh names of "поляна Терра" and "Лесная сказка" — keep Russian name or translate? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-17 | `mountains.quote` | …ұл мен қыз деп бөлінбейді… жүрекжарды сөйлесу… | The quote is the owner's own words — please rewrite it the way you would say it. | ✔ owner, 05.12.2026 — correct as drafted |
+| K-18 | `story.p1`, `story.p2` | …ұйқысыз және түнемей…; Әрі қарай жүргенде, түсу одан да ұзаққа созылар еді. | Conditional mood and "без ночёвки" phrasing. | ✔ owner, 05.12.2026 — correct as drafted |
+| K-19 | `story.p3` | Мен міндетті түрде ораламын. | "Я вернусь" — maybe shorter "Мен ораламын." | ✔ owner, 05.12.2026 — correct as drafted |
+| K-20 | `hobbies.work.text` | даяшы, Яндекс Жеткізу курьері | "официант" → "даяшы"; Kazakh brand name of Yandex Delivery? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-21 | `hobbies.title`, `hobbies.ach.*` | жетістіктер | OK? | ✔ owner, 05.12.2026 — correct as drafted |
+| K-22 | `camp.contact` | Базалық лагерьмен байланыс | Kept «Базалық лагерьмен байланыс» | ✔ owner, 05.12.2026 |
+| K-23 | `notfound.title` | Сіз жолдан адасып кеттіңіз | Changed → «Сіз жолдан адасып кеттіңіз» | ✔ owner, 05.12.2026 |
+| K-24 | `privacy.*` | (whole page) | Formal register for the privacy statement. | ✔ owner, 05.12.2026 — correct as drafted |
+| K-26 | `photo.*.alt` (13 keys) | Alt texts of the photos | Written from the owner's descriptions in `content/photos.md` — check place names (e.g. «Сәтбаев (Советов) шыңы»). | ✔ owner, 05.12.2026 — correct as drafted |
+| K-25 | `alt.subjects`, `alt.projects` | Үлкен Алматы көлі, Үлкен Алматы шыңы | Changed → full names «Үлкен Алматы көлі», «Үлкен Алматы шыңы» (altimeter label may wrap to 2 lines) | ✔ owner, 05.12.2026 |
 
 ## English — phrases to check
 

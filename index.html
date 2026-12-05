@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -351,9 +351,10 @@
         <!-- Mountains: the main, full-width block -->
         <article class="feature reveal" aria-labelledby="mountains-title">
           <!-- photos-mountains:start -->
-  <ul class="photo-strip photo-strip--2">
+  <ul class="photo-strip photo-strip--3">
             <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-turist-me.webp" type="image/webp"><img src="assets/img/mountains/peak-turist-me.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Галымжомарт на вершине пика Турист рядом с табличкой «Пик Турист, 3965 м», вокруг туман" data-i18n-alt="photo.peak-turist-me.alt"></picture></button></li>
             <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-malysh-me.webp" type="image/webp"><img src="assets/img/mountains/peak-malysh-me.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Галымжомарт со спины на пике Малыш: деревянная скамья с надписью «Малыш 3820 м» и заснеженные горы в облаках" data-i18n-alt="photo.peak-malysh-me.alt"></picture></button></li>
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/bukreev-with-brother.webp" type="image/webp"><img src="assets/img/mountains/bukreev-with-brother.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Галымжомарт с младшим братом на пике Букреева, позади заснеженные горы" data-i18n-alt="photo.bukreev-with-brother.alt"></picture></button></li>
           </ul>
   <!-- photos-mountains:end -->
           <div class="feature__story">
@@ -479,6 +480,7 @@
   <ul class="gallery__grid">
             <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/kosmostation-serpentine.webp" type="image/webp"><img src="assets/img/trails/kosmostation-serpentine.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Серпантин на спуске от Космостанции к Большому Алматинскому озеру, горы в вечернем свете" data-i18n-alt="photo.kosmostation-serpentine.alt"></picture></button></li>
             <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/bao-pipe-city-sunset.webp" type="image/webp"><img src="assets/img/trails/bao-pipe-city-sunset.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="На трубе при спуске с Большого Алматинского озера: силуэты гор, вдали огни города и закат" data-i18n-alt="photo.bao-pipe-city-sunset.alt"></picture></button></li>
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/kok-zhailau.webp" type="image/webp"><img src="assets/img/trails/kok-zhailau.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="Галымжомарт со спины на поляне Кок-Жайляу смотрит на горы; вокруг ельник, вдали заснеженные вершины" data-i18n-alt="photo.kok-zhailau.alt"></picture></button></li>
             <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/lesnaya-skazka-waterfall.webp" type="image/webp"><img src="assets/img/trails/lesnaya-skazka-waterfall.jpg" width="765" height="1360" loading="lazy" decoding="async" alt="Небольшой водопад в Лесной сказке" data-i18n-alt="photo.lesnaya-skazka-waterfall.alt"></picture></button></li>
           </ul>
   <!-- gallery-trails:end -->
@@ -600,7 +602,8 @@
     </section>
   </main>
 
-  <dialog class="lightbox" aria-label="Просмотр фотографии" data-i18n-aria-label="lightbox.label">
+  <dialog class="lightbox" aria-labelledby="lightbox-title">
+    <h2 class="visually-hidden" id="lightbox-title" data-i18n="lightbox.label">Просмотр фотографии</h2>
     <figure class="lightbox__figure"></figure>
     <button type="button" class="lightbox__btn lightbox__btn--close" aria-label="Закрыть" data-i18n-aria-label="lightbox.close">
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>

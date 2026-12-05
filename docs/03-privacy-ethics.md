@@ -78,8 +78,8 @@ mountain history and summits climbed (no dates of future trips), languages.
 ## 4. Permission log for other people
 | Photo / content | Person | Permission | How and when obtained |
 |---|---|---|---|
-| Photo #15 (Bukreev Peak) | Owner's younger brother (name not published) | **Pending** — not published | TODO(user): record consent (and parents' consent if under 18) with date and form |
-| Photo #2 (Kok-Zhailau) | Person seen from behind — not identified in the description | **Pending** — not published | TODO(user): confirm it is the owner |
+| Photo #15 (Bukreev Peak) | Owner's younger brother — adult, name not published | **Granted** — published as `bukreev-with-brother` | Consent given to the owner on 05.12.2026 (orally / in a private chat); alt text says only "with my younger brother" |
+| Photo #2 (Kok-Zhailau) | Person seen from behind = the owner himself | Not needed (owner) — published as `kok-zhailau` | Confirmed by the owner on 05.12.2026 |
 | Photo #6 (near the university) | Unknown passer-by, tiny in the background | Not needed — area cropped out | Cropped by `process-photos.js` (bottom 25 %) |
 
 If no permission is recorded, photos with other people are not published.

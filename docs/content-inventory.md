@@ -10,29 +10,29 @@ Automated parity: `node scripts/check-i18n.js` → kk = ru = en = 216 keys, no e
 
 | # | Block (i18n key prefix) | Page | Source of facts | KK | RU | EN |
 |---|---|---|---|---|---|---|
-| T-01 | Page titles + meta descriptions (`meta.*`) | all | profile §1 | draft | draft | draft |
-| T-02 | Skip link, new-tab hint (`a11y.*`); trilingual `<noscript>` notice (static) | all | — | draft | draft | draft |
-| T-03 | Navigation, burger labels (`nav.*`), language group label (`lang.*`) | all | — | draft | draft | draft |
-| T-04 | Name (`person.*`) | all | profile §1 | reviewed (from profile) | reviewed | reviewed |
-| T-05 | Hero: eyebrow, tagline, CTA (`hero.*`) | index | profile §1–2 | draft | draft | draft |
-| T-06 | About + quick facts (`about.*`, `facts.*`) | index | profile §1, §6, §9 | draft | draft | draft |
-| T-07 | Education trail (`edu.*`) | index | profile §2 | draft | draft | draft |
-| T-08 | Subjects (`subjects.*`) | index | profile §3 | draft | draft | draft |
-| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4–5 | draft | draft | draft |
-| T-10 | Mountains story, favourite places, quote (`mountains.*`) | index | profile §6 | draft | draft | draft |
-| T-11 | "My 15 peaks of Alatau" (`peaks.*`) | index | profile §6, §9 | draft | draft | draft |
-| T-12 | Karniznyi story (`story.*`) | index | profile §6 | draft | draft | draft |
-| T-13 | Other hobbies, work experience, achievements (`hobbies.*`) | index | profile §7–10 | draft | draft | draft |
-| T-14 | Galleries "From the trails", "Stars over Alatau", lightbox (`gallery.*`, `lightbox.*`) | index | profile §7 | draft | draft | draft |
-| T-15 | Future plans (`plans.*`) | index | profile §11 | draft | draft | draft |
-| T-16 | Camps and altimeter short names (`camp.*`, `alt.*`, `unit.m`) | index | Section C | draft | draft | draft |
-| T-17 | Contact text, links, form labels, placeholders (`contact.*`, `form.*`) | index | profile §12 | draft | draft | draft |
-| T-18 | Form validation and status messages (`form.error.*`, `form.status.*`) | index | — | draft | draft | draft |
-| T-19 | Footer (`footer.*`) | all | — | draft | draft | draft |
-| T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | draft | draft | draft |
-| T-21 | 404 page (`notfound.*`) | 404 | — | draft | draft | draft |
+| T-01 | Page titles + meta descriptions (`meta.*`) | all | profile §1 | reviewed | draft | draft |
+| T-02 | Skip link, new-tab hint (`a11y.*`); trilingual `<noscript>` notice (static) | all | — | reviewed | draft | draft |
+| T-03 | Navigation, burger labels (`nav.*`), language group label (`lang.*`) | all | — | reviewed | draft | draft |
+| T-04 | Name (`person.*`) | all | profile §1 | reviewed | reviewed | reviewed |
+| T-05 | Hero: eyebrow, tagline, CTA (`hero.*`) | index | profile §1–2 | reviewed | draft | draft |
+| T-06 | About + quick facts (`about.*`, `facts.*`) | index | profile §1, §6, §9 | reviewed | draft | draft |
+| T-07 | Education trail (`edu.*`) | index | profile §2 | reviewed | draft | draft |
+| T-08 | Subjects (`subjects.*`) | index | profile §3 | reviewed | draft | draft |
+| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4–5 | reviewed | draft | draft |
+| T-10 | Mountains story, favourite places, quote (`mountains.*`) | index | profile §6 | reviewed | draft | draft |
+| T-11 | "My 15 peaks of Alatau" (`peaks.*`) | index | profile §6, §9 | reviewed | draft | draft |
+| T-12 | Karniznyi story (`story.*`) | index | profile §6 | reviewed | draft | draft |
+| T-13 | Other hobbies, work experience, achievements (`hobbies.*`) | index | profile §7–10 | reviewed | draft | draft |
+| T-14 | Galleries "From the trails", "Stars over Alatau", lightbox (`gallery.*`, `lightbox.*`) | index | profile §7 | reviewed | draft | draft |
+| T-15 | Future plans (`plans.*`) | index | profile §11 | reviewed | draft | draft |
+| T-16 | Camps and altimeter short names (`camp.*`, `alt.*`, `unit.m`) | index | Section C | reviewed | draft | draft |
+| T-17 | Contact text, links, form labels, placeholders (`contact.*`, `form.*`) | index | profile §12 | reviewed | draft | draft |
+| T-18 | Form validation and status messages (`form.error.*`, `form.status.*`) | index | — | reviewed | draft | draft |
+| T-19 | Footer (`footer.*`) | all | — | reviewed | draft | draft |
+| T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | reviewed | draft | draft |
+| T-21 | 404 page (`notfound.*`) | 404 | — | reviewed | draft | draft |
 
-KK review list for the owner (native speaker): `docs/translation-review.md`. TODO(user): after review, change KK/RU/EN status to `reviewed`.
+KK reviewed by the owner (native speaker) on 05.12.2026 — decisions in `docs/translation-review.md`. RU/EN: TODO(user) — set to `reviewed` after reading them.
 
 ## B. Assets
 
@@ -45,8 +45,8 @@ KK review list for the owner (native speaker): `docs/translation-review.md`. TOD
 | A-05 | Font "Unbounded" (headings) | Web font (CDN) | Google Fonts | The Unbounded Project Authors | SIL OFL 1.1 | done — `cyrillic-ext` verified |
 | A-06 | Font "Manrope" (body) | Web font (CDN) | Google Fonts | The Manrope Project Authors (Mikhail Sharanda) | SIL OFL 1.1 | done — `cyrillic-ext` verified |
 | A-07 | 13 personal photos (see section D) | JPEG + WebP | Taken by the owner (or of the owner on his phone) — `content/photos.md`, processed by `scripts/process-photos.js` from `content/photos.json` | Owner (Galymzhomart Bekmuratov) | © Owner, all rights reserved | published |
-| A-08 | Photo #2 Kok-Zhailau | — | Owner | Owner | — | withheld: a person seen from behind is not mentioned in the description — owner to confirm it is him |
-| A-09 | Photo #15 with the younger brother (Bukreev Peak) | — | Owner | Owner + brother | — | withheld: brother's consent pending (docs/03 §4) |
+| A-08 | Photo #2 Kok-Zhailau | JPEG + WebP | Owner | Owner | © Owner | published — the person from behind is the owner (confirmed 05.12.2026) |
+| A-09 | Photo #15 with the younger brother (Bukreev Peak) | JPEG + WebP | Owner | Owner + brother | © Owner; published with the brother's consent (docs/03 §4) | published |
 | A-10 | Photos with other people | — | — | — | Not published by owner's decision (profile §7) | omitted |
 | A-11 | `sharp` 0.33.5 (dev only, not shipped) | npm package | npmjs.com | Lovell Fuller & contributors | Apache-2.0 | used by `process-photos.js` |
 | A-12 | `http-server` 14.1.1 (dev only, via npx) | npm package | npmjs.com | http-party | MIT | used for local preview |
@@ -88,14 +88,14 @@ with the owner's real summits (Big Almaty Peak, Pik Turist, Karniznyi).
 
 ## D. Photos (source: `content/photos.md`, mapping: `content/photos.json`)
 
-All photos: owner and copyright — Galymzhomart Bekmuratov. Processed 05.12.2026: auto-rotated, longest side ≤ 1600 px
+All photos: owner and copyright — Galymzhomart Bekmuratov. Processed 05.12.2026 (15 of 15 published): auto-rotated, longest side ≤ 1600 px
 (portrait 800 px), WebP + JPEG ≤ 200 KB, all metadata removed (EXIF incl. GPS, date, device; script verifies 0 bytes left).
 Every photo was checked visually for other people, car plates and documents.
 
 | # | Raw file (real name) | Published id | Placement | People / privacy check | Status |
 |---|---|---|---|---|---|
 | 1 | IMG_0746.JPG | peak-malysh-me | Mountains block | Owner from behind | published |
-| 2 | IMG_3520.JPG | kok-zhailau | (Trails gallery) | Person from behind, not mentioned in the description | **withheld** — owner to confirm |
+| 2 | IMG_3520.JPG | kok-zhailau | Trails gallery | Person from behind = the owner (confirmed 05.12.2026) | published |
 | 3 | IMG_5459.JPG | kosmostation-serpentine | Trails gallery | Buildings far away, no people visible | published |
 | 4 | IMG_5480.JPG | bao-pipe-city-sunset | Trails gallery | No people | published |
 | 5 | IMG_5564.JPG | peak-turist-me | Mountains block (main) | Owner; summit sign "3965 м" = altitude source | published |
@@ -108,6 +108,6 @@ Every photo was checked visually for other people, car plates and documents.
 | 12 | IMG_20261018_084548.jpg | karniznyi-satpaev-view | Karniznyi story | No people | published |
 | 13 | IMG_20261018_085832.jpg | karniznyi-selfie | Karniznyi story | Owner (selfie) | published |
 | 14 | IMG_20261019_142958.jpg | bao-pipe-glowing-peak | Stars gallery (first) | No people visible | published |
-| 15 | Букреева1-18.jpeg (dictated as "Букреева 1-18.jpg") | bukreev-with-brother | — | Owner + younger brother | **withheld** — consent pending |
+| 15 | Букреева1-18.jpeg (dictated as "Букреева 1-18.jpg") | bukreev-with-brother | Mountains block | Owner + younger brother (adult); no other people | published — consent 05.12.2026 |
 
 Name check: files #1–#5 and #11 have upper-case `.JPG` (dictated `.jpg`) — same files; #15 differs in name (no space) and extension (`.jpeg`).
