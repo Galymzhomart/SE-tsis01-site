@@ -1,0 +1,60 @@
+# 03 — Content, Privacy and Ethics Review
+
+Principle: **publish the minimum that achieves the goal** (introduce the student professionally) and
+**never publish anything that cannot be verified as true** by the student.
+Facts come only from `content/profile.md`; any value still marked `TODO(user)` is not published.
+
+## 1. Classification of personal details
+
+Legend: **Public** — shown on the website · **Private** — known to the author/teacher only, kept out of the site and repo · **Omitted** — not collected at all.
+
+| # | Personal detail | Class | Where / why |
+|---|---|---|---|
+| P-01 | Full name (first + last) | Public | Hero, page title — required to identify the author. |
+| P-02 | Short professional intro / tagline | Public | Hero — written by the student. |
+| P-03 | University (KBTU), faculty, major, year of study | Public | Education — required by the assignment. |
+| P-04 | Previous high school name and city | Public | Education — required by the assignment. |
+| P-05 | High school graduation years | Public or Omitted (student's choice in profile) | Years alone are low-risk; can be omitted. |
+| P-06 | Completed subject names + what was learned | Public | Subjects — required; descriptions must be accurate. |
+| P-07 | Grades, GPA, transcripts, diplomas, certificates as scans | **Omitted** | Explicitly forbidden by the assignment. Achievements are described in text only. |
+| P-08 | Projects, skills, public GitHub repositories | Public | Only repositories the student marked as safe (no secrets inside). |
+| P-09 | Hobbies (mountain hiking), routes completed | Public | Without exact dates/times of future trips (location-safety). |
+| P-10 | Achievements, extracurricular activities | Public | Only real ones listed in the profile. |
+| P-11 | Future study / career plans | Public | General direction only. |
+| P-12 | Public e-mail address | Public | Contact — preferably a separate address used only for the site. |
+| P-13 | GitHub / LinkedIn URLs | Public (if marked yes) | Professional links. |
+| P-14 | City of residence (city level only) | Public or Omitted | City is low-risk; never district/street. |
+| P-15 | Own photos | Public after EXIF removal | Only photos marked in the profile; GPS/camera metadata stripped. |
+| P-16 | Photos with other people | Public **only with recorded permission** | Otherwise excluded or cropped/blurred. |
+| P-17 | Phone number | **Omitted** | Forbidden by the assignment. |
+| P-18 | Home address | **Omitted** | Forbidden by the assignment. |
+| P-19 | IIN / student ID / passport data | **Omitted** | Forbidden; identity-theft risk. |
+| P-20 | Date of birth / exact age | **Omitted** | Identity-theft risk; not needed. |
+| P-21 | Surname & name for the submission e-mail and report title | Private | In `01_Report.pdf` only, not a secret but not needed beyond the site's name. |
+| P-22 | Hosting / GitHub / e-mail account credentials | Private (secret) | Never in the repository or submission (assignment rule). |
+| P-23 | Personal social media (Instagram, VK, etc.) | Omitted | Not professional; increases exposure. |
+
+## 2. Privacy and ethical risk assessment
+
+| Risk | Description | Likelihood | Impact | Controls in this project |
+|---|---|---|---|---|
+| **Oversharing** | Too many personal details (location, schedule, family, faces of friends, EXIF GPS in photos) enable profiling, stalking or social engineering. | Medium | High | Classification table above; only city-level location; EXIF stripped by the `sharp` pipeline (no metadata is copied by default) and verified by a script; no future trip dates; repo-wide search for phone/IIN/date patterns before release. |
+| **Copyright** | Using images, icons, fonts, text or code without a licence. | Low | Medium | Mountains and icons are original inline SVG drawn for this site; only the student's own photos; fonts from Google Fonts under SIL OFL 1.1; every asset listed with source/owner/licence in `content-inventory.md`; site code under MIT, content © student. |
+| **False claims** | AI-generated text can invent achievements, skills, dates or numbers; mountain altitudes may be inaccurate. | Medium | High | Hard rule: facts only from `content/profile.md`; visible `TODO(user)` markers instead of guesses; student reviews all three languages; altitudes written with "≈" and sourced in the content inventory, or removed if uncertain. |
+| **Bias in generated text** | AI text may be generic, overly self-promotional, culturally inaccurate (esp. Kazakh), gendered or stereotyped. | Medium | Medium | Neutral, factual tone; no superlatives that cannot be proven; Kazakh text reviewed by the student (`translation-review.md`); no assumptions about gender or nationality beyond the profile. |
+| **Account security** | Compromise of GitHub / InfinityFree / e-mail accounts → defacement or leak. | Low | High | Strong unique passwords + 2FA on GitHub and e-mail; no credentials in repo (secret search, `.gitignore`); no passwords in submission; FTP credentials not stored in the project; HTTPS only. |
+| **Visitor privacy** | Collecting visitor data without consent. | Low | Medium | No analytics, cookies or trackers; form uses `mailto:` and stores nothing; `localStorage` holds only the language code; documented on `privacy.html`. |
+| **Third-party requests** | Google Fonts requests expose visitor IP to Google. | Medium | Low | Disclosed on the privacy page; option to self-host fonts in a later iteration (backlog). |
+
+## 3. Contact method without unnecessary personal data
+- The site shows **one public e-mail address** (ideally a dedicated one) plus optional GitHub and LinkedIn.
+- The contact form does **not** send data to any server: it validates input in the browser and opens the visitor's own mail client via `mailto:` with the subject and text pre-filled. The visitor decides whether to send it.
+- No phone, messenger number or address is published.
+- To reduce spam harvesting, the address is placed in the dictionaries/JS and the page; the risk is accepted (low impact) and documented.
+
+## 4. Permission log for other people
+| Photo / content | Person | Permission | How and when obtained |
+|---|---|---|---|
+| TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+
+If no permission is recorded, photos with other people are not published.

@@ -1,0 +1,65 @@
+# 02 — Product Backlog and Iteration Plan
+
+Prioritisation: **MoSCoW** (Must / Should / Could / Won't). Estimates in hours (h) for one developer + AI assistant.
+Status values: `todo` · `in progress` · `done` · `dropped`.
+
+## 1. Backlog
+
+| ID | Item | Links | MoSCoW | Est. | Iteration | Status |
+|---|---|---|---|---|---|---|
+| B-01 | Requirements, risks, user stories, AC | T1 | Must | 0.3 h | 1 | done |
+| B-02 | Privacy & ethics review, content inventory, profile template | T2 | Must | 0.2 h | 1 | done |
+| B-03 | Sitemap, wireframes, architecture, UML (Mermaid), design decisions | T3 | Must | 0.3 h | 1 | todo |
+| B-04 | Page skeleton: semantic HTML for index / privacy / 404, header, nav, footer, skip link | FR-01, FR-12, NFR-03 | Must | 0.3 h | 1 | todo |
+| B-05 | Design system: CSS tokens, typography (Kazakh-safe fonts), layout, "Alatau" hero SVG | NFR-01, NFR-07 | Must | 0.4 h | 1 | todo |
+| B-06 | Content sections from `content/profile.md` (RU first) | FR-04 – FR-08 | Must | 0.3 h | 1 | todo |
+| B-07 | i18n engine (`js/i18n.js`) + RU dictionary + KK/EN skeleton | FR-02, FR-03 | Must | 0.3 h | 1 | todo |
+| B-08 | Contact form with validation + `mailto:` + professional links | FR-09, FR-10 | Must | 0.2 h | 1 | todo |
+| B-09 | Privacy page and custom 404 | FR-11, FR-13 | Must | 0.1 h | 1 | todo |
+| B-10 | Complete KK and EN dictionaries + translation review list | FR-02, NFR-09 | Must | 0.4 h | 2 | todo |
+| B-11 | `scripts/check-i18n.js` key-parity check | NFR-07 | Must | 0.1 h | 2 | todo |
+| B-12 | Photo pipeline: resize, WebP + JPEG, strip EXIF (sharp) | FR-07, NFR-04, NFR-06 | Must | 0.2 h | 2 | todo |
+| B-13 | Burger menu, altitude indicator, scroll-spy, reveal animations, reduced motion | FR-12, FR-14, NFR-03 | Should | 0.3 h | 2 | todo |
+| B-14 | Refactoring pass: remove duplication, dead code, placeholders | NFR-07 | Must | 0.2 h | 2 | todo |
+| B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | todo |
+| B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | todo |
+| B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | todo |
+| B-18 | Agentic code review + decisions (≥3 accepted, 1 corrected, 1 rejected) | T7 | Must | 0.3 h | 2 | todo |
+| B-19 | README, AGENTS.md, LICENSE, release zip | T4, T8 | Must | 0.2 h | 2 | todo |
+| B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | todo |
+| B-21 | Report, AI evidence, demo file, reflection | Submission | Must | 0.4 h | 2 | todo |
+| B-22 | Dark/light theme toggle | — | Could | 0.3 h | — | todo |
+| B-23 | Print stylesheet for the CV-like main page | — | Could | 0.1 h | — | todo |
+| B-24 | Additional language (e.g. Turkish) | — | Won't (this release) | — | — | dropped |
+| B-25 | Login / private photo area | — | Won't (no private content; no cosmetic login) | — | — | dropped |
+| B-26 | Analytics / visitor counter | NFR-04 | Won't (privacy) | — | — | dropped |
+
+## 2. Iterations
+
+### Iteration 1 — MVP (Checkpoints 1–3)
+**Goal:** a usable local version in Russian with the full structure, design and working language-switch mechanism.
+Items: B-01 … B-09.
+**Definition of done:** site opens locally (`npx http-server`), all sections show real facts from `content/profile.md`
+(no invented content), the RU dictionary is complete, the KK/EN skeleton exists, tag `v0.1-first-output` is created.
+
+### Iteration 2 — Polish, quality and launch (Checkpoints 4–7)
+**Goal:** complete three-language experience, responsive and accessible, tested, reviewed and deployed over HTTPS.
+Items: B-10 … B-21.
+**Definition of done:** check-i18n passes, ≥ 12 tests executed with traceability, review decisions documented,
+public HTTPS URL works in all three languages, tag `v1.0`, submission package complete.
+
+## 3. Changes after supervision checkpoints
+
+| Supervision checkpoint | Date | Teacher / TA feedback | Change made to backlog or product | Commit |
+|---|---|---|---|---|
+| #01 Requirements approval | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+| #02 Design approval | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+| #03 Prototype review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+| #04 Quality review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+| #05 Launch review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+
+## 4. Changes made by the developer during the work
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-05 | Python-based tooling replaced with Node v24 (`npx http-server`, `sharp`, Node check scripts). | Python is not in PATH on the development machine (C-07). |
+| 2026-12-05 | `screenshots/` folder excluded from git and from the release zip. | Screenshots are personal evidence for the report, not site content. |
