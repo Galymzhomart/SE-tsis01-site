@@ -180,10 +180,6 @@
       }
 
       const recipient = form.getAttribute('data-recipient');
-      if (!recipient) {
-        setMessage(status, 'form.status.noRecipient');
-        return;
-      }
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
       const subject = t('form.mail.subject').replace('{name}', name);
@@ -193,9 +189,56 @@
     });
   }
 
+  /* ---------- Gallery lightbox ----------
+     Native <dialog>.showModal() gives the focus trap, Esc-to-close and an inert
+     background for free; we add arrow-key navigation and return focus on close. */
+  function initLightbox() {
+    const dialog = document.querySelector('.lightbox');
+    const buttons = Array.from(document.querySelectorAll('.gallery__open'));
+    if (!dialog || !buttons.length || typeof dialog.showModal !== 'function') return;
+    const figure = dialog.querySelector('.lightbox__figure');
+    let group = [];
+    let index = 0;
+    let opener = null;
+
+    function show(i) {
+      index = (i + group.length) % group.length;
+      const thumb = group[index].querySelector('img');
+      const img = document.createElement('img');
+      img.src = thumb.currentSrc || thumb.src;
+      img.alt = thumb.alt;
+      img.className = 'lightbox__img';
+      figure.replaceChildren(img);
+      dialog.classList.toggle('lightbox--single', group.length < 2);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        group = buttons.filter((b) => b.dataset.gallery === btn.dataset.gallery);
+        opener = btn;
+        show(group.indexOf(btn));
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('.lightbox__btn--close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.lightbox__btn--prev').addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.lightbox__btn--next').addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+    // Click on the dark backdrop (outside the image and buttons) closes the dialog.
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { figure.replaceChildren(); if (opener) opener.focus(); });
+    // Keep the alt text in the current language while the dialog is open.
+    document.addEventListener('i18n:change', () => { if (dialog.open) show(index); });
+  }
+
   initMenu();
   initScroll();
   initReveal();
   initParallax();
   initForm();
+  initLightbox();
 }());

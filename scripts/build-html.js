@@ -174,6 +174,43 @@ function syncText(html, dict, file) {
   return html;
 }
 
+/* ---------- Photos (from scripts/process-photos.js manifests) ---------- */
+function readManifest(gallery) {
+  const file = path.join(ROOT, 'assets', 'img', gallery, 'manifest.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+}
+
+const picture = (gallery, photo, altKey, loading) =>
+  `<picture><source srcset="assets/img/${gallery}/${photo.id}.webp" type="image/webp">` +
+  `<img src="assets/img/${gallery}/${photo.id}.jpg" width="${photo.width}" height="${photo.height}" ` +
+  `loading="${loading}" decoding="async" alt="" data-i18n-alt="${altKey}"></picture>`;
+
+// Gallery: thumbnails are buttons that open the lightbox (js/main.js).
+// Without photos: decorative empty frames + a short note (no placeholder text).
+function galleryHtml(gallery) {
+  const photos = readManifest(gallery);
+  if (!photos.length) {
+    return `<div class="gallery__empty">
+            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
+            <p data-i18n="gallery.${gallery}.empty"></p>
+          </div>`;
+  }
+  const items = photos.map((p) =>
+    `<li class="gallery__item"><button type="button" class="gallery__open" data-gallery="${gallery}">` +
+    `${picture(gallery, p, `gallery.${gallery}.${p.id}.alt`, 'lazy')}</button></li>`);
+  return `<ul class="gallery__grid">\n            ${items.join('\n            ')}\n          </ul>`;
+}
+
+function portraitHtml() {
+  const [photo] = readManifest('portrait');
+  if (!photo) {
+    return `<div class="portrait portrait--empty" aria-hidden="true">
+              <svg class="icon" focusable="false"><use href="#i-mountain"></use></svg>
+            </div>`;
+  }
+  return `<figure class="portrait">${picture('portrait', photo, 'about.portrait.alt', 'lazy')}</figure>`;
+}
+
 function build() {
   const ru = loadDictionary('ru');
   const icons = read('partials/icons.svg');
@@ -188,6 +225,9 @@ function build() {
     html = inject(html, 'shared-header', fill(header));
     html = inject(html, 'shared-footer', fill(footer));
     html = inject(html, 'hero-svg', hero);
+    html = inject(html, 'portrait', portraitHtml());
+    html = inject(html, 'gallery-trails', galleryHtml('trails'));
+    html = inject(html, 'gallery-stars', galleryHtml('stars'));
     html = syncText(html, ru, file);
     out[file] = html;
   }

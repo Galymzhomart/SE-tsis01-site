@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title.index">Галымжомарт Бекмуратов — студент Information Systems, КБТУ</title>
-  <meta name="description" content="Личный сайт Галымжомарта Бекмуратова: образование в КБТУ, пройденные предметы, проекты, навыки, хобби и планы — в виде маршрута восхождения в горы Алатау." data-i18n-content="meta.description.index">
+  <meta name="description" content="Личный сайт Галымжомарта Бекмуратова: учёба в КБТУ, пройденные предметы, проекты, навыки, горы Алатау и планы — в виде маршрута восхождения." data-i18n-content="meta.description.index">
   <meta name="theme-color" content="#0E1A2B">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +39,10 @@
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   </svg>
   <!-- icons:end -->
 
@@ -64,7 +68,7 @@
           <li><a class="nav__link" href="#education" data-i18n="nav.education">Образование</a></li>
           <li><a class="nav__link" href="#subjects" data-i18n="nav.subjects">Предметы</a></li>
           <li><a class="nav__link" href="#projects" data-i18n="nav.projects">Проекты</a></li>
-          <li><a class="nav__link" href="#hobbies" data-i18n="nav.hobbies">Хобби</a></li>
+          <li><a class="nav__link" href="#hobbies" data-i18n="nav.hobbies">Горы и хобби</a></li>
           <li><a class="nav__link" href="#plans" data-i18n="nav.plans">Планы</a></li>
           <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Контакты</a></li>
         </ul>
@@ -85,7 +89,7 @@
 
   <main id="main" tabindex="-1">
     <!-- ===== Hero — Almaty ≈850 m ===== -->
-    <section class="hero" id="top" data-camp="camp.start" data-alt="850" aria-labelledby="hero-title">
+    <section class="hero" id="top" data-camp="alt.start" data-alt="850" aria-labelledby="hero-title">
       <!-- hero-svg:start -->
   <svg class="hero__scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <defs>
@@ -107,7 +111,7 @@
       <div class="hero__content container">
         <p class="hero__eyebrow" data-i18n="hero.eyebrow">КБТУ · Information Systems · 3 курс</p>
         <h1 class="hero__title" id="hero-title" data-i18n="person.name">Галымжомарт Бекмуратов</h1>
-        <p class="hero__tagline" data-i18n="hero.tagline">Студент Information Systems в КБТУ. Учусь строить ML-решения — и хожу в горы Алатау.</p>
+        <p class="hero__tagline" data-i18n="hero.tagline">Студент Information Systems в КБТУ. Иду в Machine Learning — и в горы Алатау.</p>
         <a class="btn btn--primary" href="#about">
           <span data-i18n="hero.cta">Начать восхождение</span>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
@@ -116,7 +120,7 @@
     </section>
 
     <!-- ===== About — Almaty ===== -->
-    <section class="camp camp--about" id="about" data-camp="camp.start" data-alt="850" aria-labelledby="about-title">
+    <section class="camp camp--about" id="about" data-camp="alt.start" data-alt="850" aria-labelledby="about-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
@@ -126,16 +130,36 @@
           </p>
           <h2 class="camp__title" id="about-title" data-i18n="about.title">Обо мне</h2>
         </div>
-        <div class="prose reveal">
-          <p data-i18n="about.p1">Меня зовут Галымжомарт — это имя мне дала бабушка со стороны папы. Я родился и вырос в Алматы и сейчас учусь на 3 курсе Information Systems в КБТУ.</p>
-          <p data-i18n="about.p2">Я не интроверт и не экстраверт, а что-то между: среди интровертов я экстраверт, а среди экстравертов быстро трачу энергию и становлюсь интровертом.</p>
-          <p data-i18n="about.p3">Чтобы мысли складывались по порядку, я веду заметки в блокноте.</p>
+        <div class="about">
+          <div class="prose reveal">
+            <p data-i18n="about.p1">Меня зовут Галымжомарт — это имя мне дала бабушка со стороны папы. Я родился и вырос в Алматы и сейчас учусь на 3 курсе Information Systems в КБТУ.</p>
+            <p data-i18n="about.p2">Я не интроверт и не экстраверт, а что-то между: среди интровертов я экстраверт, а среди экстравертов быстро трачу энергию и становлюсь интровертом.</p>
+            <p data-i18n="about.p3">Чтобы мысли складывались по порядку, я веду заметки в блокноте.</p>
+            <p data-i18n="about.languages">Языки: казахский — родной, русский — свободно, английский — B1.</p>
+          </div>
+          <aside class="about__aside reveal">
+            <!-- portrait:start -->
+  <div class="portrait portrait--empty" aria-hidden="true">
+              <svg class="icon" focusable="false"><use href="#i-mountain"></use></svg>
+            </div>
+  <!-- portrait:end -->
+            <div class="facts">
+              <h3 class="facts__title" data-i18n="facts.title">Коротко</h3>
+              <ul class="facts__list">
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="facts.city">Алматы</span></li>
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg><span data-i18n="facts.study">КБТУ · Information Systems · 3 курс</span></li>
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span data-i18n="facts.langs">ҚАЗ · РУС · ENG</span></li>
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg><span data-i18n="facts.peaks">7 из 15 вершин Алатау</span></li>
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg><span><span data-i18n="facts.record">Рекорд — пик Турист</span> · ≈ 3 954 <span data-i18n="unit.m">м</span></span></li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ===== Education — Medeu ≈1690 m ===== -->
-    <section class="camp camp--education" id="education" data-camp="camp.education" data-alt="1690" aria-labelledby="education-title">
+    <section class="camp camp--education" id="education" data-camp="alt.education" data-alt="1690" aria-labelledby="education-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
@@ -145,35 +169,36 @@
           </p>
           <h2 class="camp__title" id="education-title" data-i18n="edu.title">Образование</h2>
         </div>
+        <!-- Chronological, top to bottom — like a trail going up. -->
         <ol class="trail">
           <li class="trail__item reveal">
-            <p class="trail__period" data-i18n="edu.kbtu.period">Сейчас · 3 курс</p>
-            <h3 class="trail__title" data-i18n="edu.kbtu.title">Казахстанско-Британский технический университет (КБТУ)</h3>
-            <p class="trail__meta" data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии (SITE)</p>
-            <p class="trail__meta" data-i18n="edu.kbtu.major">Специальность: Information Systems</p>
-            <p data-i18n="edu.kbtu.text">Выбрал Information Systems, чтобы сфокусироваться на программировании и прикладных IT-системах.</p>
+            <p class="trail__period" data-i18n="edu.g59.period">До 8 класса</p>
+            <h3 class="trail__title" data-i18n="edu.g59.title">Гимназия №59, Алматы</h3>
           </li>
           <li class="trail__item reveal">
             <p class="trail__period" data-i18n="edu.g172.period">Выпуск</p>
             <h3 class="trail__title" data-i18n="edu.g172.title">Гимназия №172, Алматы</h3>
             <p data-i18n="edu.g172.text">Сильной стороной со школы была математика.</p>
           </li>
-          <li class="trail__item reveal">
-            <p class="trail__period" data-i18n="edu.g59.period">До 8 класса</p>
-            <h3 class="trail__title" data-i18n="edu.g59.title">Гимназия №59, Алматы</h3>
+          <li class="trail__item trail__item--now reveal">
+            <p class="trail__period" data-i18n="edu.kbtu.period">Сейчас · 3 курс</p>
+            <h3 class="trail__title" data-i18n="edu.kbtu.title">Казахстанско-Британский технический университет (КБТУ)</h3>
+            <p class="trail__meta" data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии (SITE)</p>
+            <p class="trail__meta" data-i18n="edu.kbtu.major">Специальность: Information Systems</p>
+            <p data-i18n="edu.kbtu.text">Выбрал Information Systems, чтобы сфокусироваться на программировании и прикладных IT-системах.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===== Subjects — Shymbulak ≈2260 m ===== -->
-    <section class="camp camp--subjects" id="subjects" data-camp="camp.subjects" data-alt="2260" aria-labelledby="subjects-title">
+    <!-- ===== Subjects — Big Almaty Lake ≈2510 m ===== -->
+    <section class="camp camp--subjects" id="subjects" data-camp="alt.subjects" data-alt="2510" aria-labelledby="subjects-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compass"></use></svg>
-            <span data-i18n="camp.subjects">Лагерь II · Шымбулак</span>
-            <span class="camp-badge__alt">≈ 2 260 <span data-i18n="unit.m">м</span></span>
+            <span data-i18n="camp.subjects">Лагерь II · Большое Алматинское озеро</span>
+            <span class="camp-badge__alt">≈ 2 510 <span data-i18n="unit.m">м</span></span>
           </p>
           <h2 class="camp__title" id="subjects-title" data-i18n="subjects.title">Пройденные предметы</h2>
           <p class="camp__lead" data-i18n="subjects.lead">Курсы, которые повлияли на меня больше всего. Без оценок — только то, чему я научился.</p>
@@ -186,9 +211,8 @@
           </li>
           <li class="card reveal">
             <h3 class="card__title" data-i18n="subjects.oop.name">Объектно-ориентированное программирование</h3>
-            <p data-i18n="subjects.oop.text">Очень понравился. Кроме кода делал UML-диаграммы — use case и class.</p>
-            <p data-i18n="subjects.oop.lang">TODO(user): язык программирования на курсе</p>
-            <ul class="tags"><li class="tag">UML</li></ul>
+            <p data-i18n="subjects.oop.text">Очень понравился. Втроём сделали на Java демо-версию университетской информационной системы — расписание, оценки, транскрипт. Также рисовал UML-диаграммы: use case и class.</p>
+            <ul class="tags"><li class="tag">Java</li><li class="tag">UML</li></ul>
           </li>
           <li class="card reveal">
             <h3 class="card__title" data-i18n="subjects.web.name">Веб-разработка</h3>
@@ -207,14 +231,14 @@
       </div>
     </section>
 
-    <!-- ===== Projects & skills — Big Almaty Lake ≈2510 m ===== -->
-    <section class="camp camp--projects" id="projects" data-camp="camp.projects" data-alt="2510" aria-labelledby="projects-title">
+    <!-- ===== Projects & skills — Big Almaty Peak ≈3680 m ===== -->
+    <section class="camp camp--projects" id="projects" data-camp="alt.projects" data-alt="3680" aria-labelledby="projects-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-backpack"></use></svg>
-            <span data-i18n="camp.projects">Лагерь III · Большое Алматинское озеро</span>
-            <span class="camp-badge__alt">≈ 2 510 <span data-i18n="unit.m">м</span></span>
+            <span data-i18n="camp.projects">Лагерь III · Большой Алматинский пик</span>
+            <span class="camp-badge__alt">≈ 3 680 <span data-i18n="unit.m">м</span></span>
           </p>
           <h2 class="camp__title" id="projects-title" data-i18n="projects.title">Проекты и навыки</h2>
           <p class="camp__lead" data-i18n="projects.lead">Все проекты, кроме этого сайта, командные — здесь описана только моя роль. Ссылки на командные репозитории не публикую без согласия команды.</p>
@@ -229,22 +253,35 @@
           </li>
           <li class="card reveal">
             <h3 class="card__title" data-i18n="projects.dates.name">Сервис идей для свиданий</h3>
-            <p data-i18n="projects.dates.text">Командный веб-проект: пара вводит свои вкусы, а сервис рекомендует, где и как провести свидание. По идее похож на купонный сервис, но для пар.</p>
+            <p data-i18n="projects.dates.text">Командный веб-проект: пара вводит свои вкусы, а сервис рекомендует, где и как провести свидание.</p>
             <p class="card__label" data-i18n="projects.roleLabel">Моя роль</p>
-            <p data-i18n="projects.dates.role">TODO(user): моя роль в проекте</p>
+            <p data-i18n="projects.dates.role">Frontend-часть на Angular.</p>
             <ul class="tags"><li class="tag">Angular</li><li class="tag">Django REST</li></ul>
+          </li>
+          <li class="card reveal">
+            <h3 class="card__title" data-i18n="projects.uni.name">Учебная информационная система университета</h3>
+            <p data-i18n="projects.uni.text">Командный проект на Java по курсу ООП (3 человека): расписание, оценки, транскрипт — учебный аналог студенческого портала.</p>
+            <p class="card__label" data-i18n="projects.roleLabel">Моя роль</p>
+            <p data-i18n="projects.role.member">Участник команды.</p>
+            <ul class="tags"><li class="tag">Java</li><li class="tag">OOP</li></ul>
           </li>
           <li class="card reveal">
             <p class="card__status" data-i18n="projects.status.wip">В процессе</p>
             <h3 class="card__title" data-i18n="projects.ml.name">Прогноз по банковскому датасету</h3>
             <p data-i18n="projects.ml.text">Командный учебный проект: модель классификации предсказывает, возьмёт ли клиент банка кредит.</p>
             <p class="card__label" data-i18n="projects.roleLabel">Моя роль</p>
-            <p data-i18n="projects.ml.role">TODO(user): моя роль в проекте</p>
+            <p data-i18n="projects.role.member">Участник команды.</p>
           </li>
-          <li class="card reveal">
+          <li class="card card--wide reveal">
             <h3 class="card__title" data-i18n="projects.site.name">Этот сайт — «Алатау»</h3>
             <p data-i18n="projects.site.text">Личный проект по курсу Software Engineering: сайт на трёх языках, сделанный с помощью Claude Code (vibe coding) — от требований и UML до тестов и публикации.</p>
-            <p data-i18n="projects.site.link">TODO(user): ссылка на репозиторий GitHub</p>
+            <p>
+              <a class="link-ext" href="https://github.com/Galymzhomart/SE-tsis01-site" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>
+                <span data-i18n="projects.site.link">Исходный код на GitHub</span>
+                <span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span>
+              </a>
+            </p>
             <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Claude Code</li></ul>
           </li>
         </ul>
@@ -254,9 +291,9 @@
           <p class="camp__lead" data-i18n="skills.note">Без «экспертных» уровней — только то, что могу честно показать.</p>
           <div class="skills__groups">
             <div class="skills__group">
-              <h4 data-i18n="skills.tech">Языки и технологии</h4>
+              <h4 data-i18n="skills.tech">Технологии</h4>
               <ul class="chips">
-                <li class="chip">Python</li><li class="chip">pandas</li><li class="chip">SQL</li>
+                <li class="chip">Python</li><li class="chip">pandas</li><li class="chip">SQL</li><li class="chip">Java</li>
                 <li class="chip">JavaScript</li><li class="chip">HTML/CSS</li><li class="chip">Angular</li>
                 <li class="chip">Django REST</li><li class="chip">Git</li><li class="chip">Excel</li>
               </ul>
@@ -265,7 +302,7 @@
               <h4 data-i18n="skills.approaches">Подходы</h4>
               <ul class="chips">
                 <li class="chip" data-i18n="skills.a.uml">UML-диаграммы (use case, class)</li>
-                <li class="chip" data-i18n="skills.a.db">Работа с базами данных</li>
+                <li class="chip" data-i18n="skills.a.db">Проектирование баз данных</li>
                 <li class="chip" data-i18n="skills.a.ai">AI-assisted разработка (Claude, ChatGPT)</li>
                 <li class="chip" data-i18n="skills.a.team">Координация команды</li>
               </ul>
@@ -280,8 +317,8 @@
             <div class="skills__group">
               <h4 data-i18n="skills.languages">Языки</h4>
               <ul class="chips">
+                <li class="chip" data-i18n="skills.l.kk">Казахский — родной</li>
                 <li class="chip" data-i18n="skills.l.ru">Русский — свободно</li>
-                <li class="chip" data-i18n="skills.l.kk">Казахский — TODO(user): уровень</li>
                 <li class="chip" data-i18n="skills.l.en">Английский — B1</li>
               </ul>
             </div>
@@ -290,66 +327,156 @@
       </div>
     </section>
 
-    <!-- ===== Hobbies — Talgar Pass ≈3160 m ===== -->
-    <section class="camp camp--hobbies" id="hobbies" data-camp="camp.hobbies" data-alt="3160" aria-labelledby="hobbies-title">
+    <!-- ===== Mountains, hobbies & achievements — Pik Turist ≈3954 m (personal record) ===== -->
+    <section class="camp camp--hobbies" id="hobbies" data-camp="alt.hobbies" data-alt="3954" aria-labelledby="hobbies-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg>
-            <span data-i18n="camp.hobbies">Лагерь IV · Талгарский перевал</span>
-            <span class="camp-badge__alt">≈ 3 160 <span data-i18n="unit.m">м</span></span>
+            <span data-i18n="camp.hobbies">Лагерь IV · пик Турист</span>
+            <span class="camp-badge__alt">≈ 3 954 <span data-i18n="unit.m">м</span></span>
+            <span class="camp-badge__note" data-i18n="camp.hobbies.note">мой рекорд</span>
           </p>
-          <h2 class="camp__title" id="hobbies-title" data-i18n="hobbies.title">Хобби, достижения и внеучебное</h2>
+          <h2 class="camp__title" id="hobbies-title" data-i18n="hobbies.title">Горы, хобби и достижения</h2>
         </div>
+
+        <!-- Mountains: the main, full-width block -->
+        <article class="feature reveal" aria-labelledby="mountains-title">
+          <div class="feature__story">
+            <h3 class="feature__title" id="mountains-title" data-i18n="mountains.title">Как я пришёл в горы</h3>
+            <p data-i18n="mountains.p1">Около трёх лет назад, в 11 классе, в день первого снега в Алматы, после подготовительных курсов мне захотелось в горы. Я пошёл от Медеу и поднялся до Горельника — и мне очень понравилось.</p>
+            <p data-i18n="mountains.p2">Тем же летом, после 11 класса, мы с братом сходили на Большое Алматинское озеро.</p>
+            <p data-i18n="mountains.favorites">Любимые места — за красоту и атмосферу: Большое Алматинское озеро, поляна Терра, Кок-Жайляу и Лесная сказка.</p>
+            <p data-i18n="mountains.best">Лучшие моменты в горах — разговоры с друзьями по душам во время восхождения.</p>
+          </div>
+
+          <div class="peaks">
+            <h3 class="feature__title" data-i18n="peaks.title">Мои 15 вершин Алатау</h3>
+            <p class="peaks__lead" data-i18n="peaks.lead">Личный проект из трёх уровней — бронзового, серебряного и золотого.</p>
+
+            <div class="peaks__level peaks__level--bronze">
+              <div class="peaks__head">
+                <h4 data-i18n="peaks.bronze">Бронзовый уровень</h4>
+                <p class="peaks__count">5 / 5 <span data-i18n="peaks.done">пройдено</span></p>
+              </div>
+              <div class="peaks__bar" aria-hidden="true"><span class="peaks__fill peaks__fill--5"></span></div>
+              <ul class="peaks__list">
+                <li><span data-i18n="peaks.bukreev">Пик Букреева</span><span class="peaks__alt">≈ 3 010 <span data-i18n="unit.m">м</span></span></li>
+                <li><span data-i18n="peaks.furmanov">Пик Фурманова</span><span class="peaks__alt">≈ 3 053 <span data-i18n="unit.m">м</span></span></li>
+                <li><span data-i18n="peaks.kumbel">Пик Кумбель</span><span class="peaks__alt">≈ 3 200 <span data-i18n="unit.m">м</span></span></li>
+                <li><span data-i18n="peaks.chimbulak">Пик Чимбулачка</span><span class="peaks__alt">≈ 3 450 <span data-i18n="unit.m">м</span></span></li>
+                <li><span data-i18n="peaks.bap">Большой Алматинский пик</span><span class="peaks__alt">≈ 3 680 <span data-i18n="unit.m">м</span></span></li>
+              </ul>
+            </div>
+
+            <div class="peaks__level peaks__level--silver">
+              <div class="peaks__head">
+                <h4 data-i18n="peaks.silver">Серебряный уровень</h4>
+                <p class="peaks__count">2 / 5 <span data-i18n="peaks.done">пройдено</span></p>
+              </div>
+              <div class="peaks__bar" aria-hidden="true"><span class="peaks__fill peaks__fill--2"></span></div>
+              <ul class="peaks__list">
+                <li><span data-i18n="peaks.titov">Пик Титова</span><span class="peaks__alt">≈ 3 871 <span data-i18n="unit.m">м</span></span></li>
+                <li class="peaks__record"><span data-i18n="peaks.turist">Пик Турист — моя самая высокая вершина</span><span class="peaks__alt">≈ 3 954 <span data-i18n="unit.m">м</span></span></li>
+              </ul>
+            </div>
+
+            <div class="peaks__level peaks__level--gold">
+              <div class="peaks__head">
+                <h4 data-i18n="peaks.gold">Золотой уровень</h4>
+                <p class="peaks__count">0 / 5 · <span data-i18n="peaks.gold.text">Впереди.</span></p>
+              </div>
+              <div class="peaks__bar" aria-hidden="true"><span class="peaks__fill peaks__fill--0"></span></div>
+            </div>
+
+            <p class="peaks__extra" data-i18n="peaks.extra">Вне списка проекта поднимался ещё на пик Малыш и пик Три брата.</p>
+          </div>
+
+          <blockquote class="quote">
+            <p data-i18n="mountains.quote">В горах все равны: нет старших и младших, нет деления на парней и девушек. Поэтому там легко говорить по душам и общаться со всеми.</p>
+          </blockquote>
+        </article>
+
+        <!-- Karniznyi story: highlighted card linking to Plans -->
+        <article class="story reveal" aria-labelledby="story-title">
+          <div class="story__alt" aria-hidden="true">
+            <span class="story__peak">≈ 4 075 <span data-i18n="unit.m">м</span></span>
+            <span class="story__left" data-i18n="story.left">осталось ≈ 200 м</span>
+          </div>
+          <div class="story__body">
+            <p class="story__kicker" data-i18n="story.kicker">Следующая вершина</p>
+            <h3 class="story__title" id="story-title" data-i18n="story.title">Карнизный: 200 метров до вершины</h3>
+            <p data-i18n="story.p1">Пик Бауыржана Момышулы, его ещё называют Карнизным. Мы шли около 20 часов — без сна и без ночёвки — и развернулись примерно в 200 метрах от вершины.</p>
+            <p data-i18n="story.p2">В горах силы нужно рассчитывать не только на подъём, но и на спуск. Если бы мы пошли дальше, спуск занял бы ещё больше времени. Повернуть назад было осознанным решением.</p>
+            <p class="story__accent" data-i18n="story.p3">Карнизный — моя следующая цель. Я вернусь.</p>
+            <a class="btn btn--ghost" href="#plans">
+              <span data-i18n="story.link">Следующая вершина — в «Планах»</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+        </article>
+
+        <h3 class="subhead reveal" data-i18n="hobbies.more">Не только горы</h3>
         <ul class="grid grid--3">
           <li class="card card--icon reveal">
-            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.mountains.name">Горы</h3>
-            <p data-i18n="hobbies.mountains.text">Хожу в горы Алматы — Заилийский Алатау. Поэтому этот сайт и устроен как маршрут восхождения.</p>
-            <p data-i18n="hobbies.mountains.todo">TODO(user): любимые места и маршруты, как начал</p>
+            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg>
+            <h4 class="card__title" data-i18n="hobbies.photo.name">Фотография</h4>
+            <p data-i18n="hobbies.photo.text">В походах снимаю всё: горы, природу, а ещё видео. Ночью фотографирую звёздное небо на телефон с длинной выдержкой.</p>
           </li>
           <li class="card card--icon reveal">
-            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.photo.name">Фотография</h3>
-            <p data-i18n="hobbies.photo.text">Люблю фотографировать.</p>
-            <p data-i18n="hobbies.photo.todo">TODO(user): что снимаю</p>
+            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg>
+            <h4 class="card__title" data-i18n="hobbies.ach.name">Достижения</h4>
+            <p data-i18n="hobbies.ach.peaks">«Мои 15 вершин Алатау»: бронзовый уровень — 5 из 5, серебряный — 2 из 5.</p>
+            <p data-i18n="hobbies.ach.gym">Тимлид командного проекта GYM Booking System.</p>
+          </li>
+          <li class="card card--icon reveal">
+            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-backpack"></use></svg>
+            <h4 class="card__title" data-i18n="hobbies.work.name">Опыт работы</h4>
+            <p data-i18n="hobbies.work.text">Летом после 10 класса работал официантом, летом после 1 курса — около месяца курьером Яндекс Доставки. Опыта по профессии пока нет: во время учёбы я сосредоточен на учёбе.</p>
           </li>
           <li class="card card--icon reveal">
             <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-music"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.music.name">Музыка</h3>
+            <h4 class="card__title" data-i18n="hobbies.music.name">Музыка</h4>
             <p data-i18n="hobbies.music.text">Меломан.</p>
-            <p data-i18n="hobbies.music.todo">TODO(user): любимые жанры или исполнители</p>
           </li>
           <li class="card card--icon reveal">
             <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-notebook"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.notes.name">Блокнот</h3>
+            <h4 class="card__title" data-i18n="hobbies.notes.name">Блокнот</h4>
             <p data-i18n="hobbies.notes.text">Веду заметки — так организую мысли.</p>
           </li>
           <li class="card card--icon reveal">
             <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-ball"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.sport.name">Спорт</h3>
+            <h4 class="card__title" data-i18n="hobbies.sport.name">Спорт</h4>
             <p data-i18n="hobbies.sport.text">Занимался волейболом, планирую начать ходить в зал.</p>
-          </li>
-          <li class="card card--icon reveal">
-            <svg class="icon card__icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg>
-            <h3 class="card__title" data-i18n="hobbies.achievements">Достижения и внеучебное</h3>
-            <p data-i18n="hobbies.ach.gym">Тимлид командного проекта GYM Booking System.</p>
-            <p data-i18n="hobbies.ach.todo">TODO(user): другие достижения, внеучебная активность или опыт работы</p>
           </li>
         </ul>
 
-        <div class="gallery reveal">
-          <h3 class="gallery__title" data-i18n="gallery.title">С маршрутов</h3>
-          <div class="gallery__placeholder">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg>
-            <p data-i18n="gallery.todo">TODO(user): здесь появятся фотографии из гор</p>
+        <div class="gallery gallery--trails reveal">
+          <h3 class="gallery__title" data-i18n="gallery.trails.title">С маршрутов</h3>
+          <p class="camp__lead" data-i18n="gallery.trails.lead">Горы и природа с моих походов — только пейзажи, без людей.</p>
+          <!-- gallery-trails:start -->
+  <div class="gallery__empty">
+            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
+            <p data-i18n="gallery.trails.empty">Фотографии с маршрутов скоро появятся здесь.</p>
           </div>
+  <!-- gallery-trails:end -->
+        </div>
+
+        <div class="gallery gallery--stars reveal">
+          <h3 class="gallery__title" data-i18n="gallery.stars.title">Звёзды над Алатау</h3>
+          <p class="camp__lead" data-i18n="gallery.stars.lead">Ночное небо над горами, снятое на телефон с выдержкой от 20 секунд до минуты. Только мои кадры и пейзажи — людей на фото я не публикую.</p>
+          <!-- gallery-stars:start -->
+  <div class="gallery__empty">
+            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
+            <p data-i18n="gallery.stars.empty">Ночные кадры появятся здесь после следующего выхода в горы.</p>
+          </div>
+  <!-- gallery-stars:end -->
         </div>
       </div>
     </section>
 
-    <!-- ===== Plans — Talgar Peak ≈4979 m (summit) ===== -->
-    <section class="camp camp--plans" id="plans" data-camp="camp.plans" data-alt="4979" aria-labelledby="plans-title">
+    <!-- ===== Plans — next summit: Karniznyi ≈4075 m ===== -->
+    <section class="camp camp--plans camp--light" id="plans" data-camp="alt.plans" data-alt="4075" aria-labelledby="plans-title">
       <svg class="summit" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0 0H1440V96L1310 70 1210 104 1080 52 980 92 860 40 760 84 700 18 640 70 520 34 420 96 300 62 180 108 80 80 0 112Z"/>
       </svg>
@@ -357,30 +484,35 @@
         <div class="camp__head reveal">
           <p class="camp-badge">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg>
-            <span data-i18n="camp.plans">Вершина · пик Талгар</span>
-            <span class="camp-badge__alt">≈ 4 979 <span data-i18n="unit.m">м</span></span>
+            <span data-i18n="camp.plans">Следующая вершина · Карнизный</span>
+            <span class="camp-badge__alt">≈ 4 075 <span data-i18n="unit.m">м</span></span>
+            <span class="camp-badge__note" data-i18n="camp.plans.note">пик Бауыржана Момышулы</span>
           </p>
           <h2 class="camp__title" id="plans-title" data-i18n="plans.title">Планы на будущее</h2>
         </div>
-        <ul class="grid grid--3">
+        <ul class="grid grid--2">
           <li class="card reveal">
             <h3 class="card__title" data-i18n="plans.direction.name">Направление</h3>
-            <p data-i18n="plans.direction.text">Машинное обучение: оно тесно связано с математикой, и это моё будущее направление.</p>
+            <p data-i18n="plans.direction.text">Machine Learning и Deep Learning; возможно, Mobile Engineering.</p>
           </li>
           <li class="card reveal">
-            <h3 class="card__title" data-i18n="plans.skills.name">Ближайший шаг</h3>
-            <p data-i18n="plans.skills.text">Довести Python, pandas, SQL и Git до сильного уровня.</p>
+            <h3 class="card__title" data-i18n="plans.after.name">После КБТУ</h3>
+            <p data-i18n="plans.after.text">Начать работать или поступить в магистратуру — пока решаю.</p>
           </li>
           <li class="card reveal">
-            <h3 class="card__title" data-i18n="plans.details.name">Учёба и карьера</h3>
-            <p data-i18n="plans.details.todo">TODO(user): планы по учёбе, формат работы, ближайшие цели</p>
+            <h3 class="card__title" data-i18n="plans.next.name">Ближайший шаг</h3>
+            <p data-i18n="plans.next.text">Изучить рынок — какие роли и навыки сейчас востребованы — и выбрать точную цель. Параллельно довожу Python, pandas, SQL и Git до сильного уровня.</p>
+          </li>
+          <li class="card reveal">
+            <h3 class="card__title" data-i18n="plans.mountains.name">В горах</h3>
+            <p data-i18n="plans.mountains.text">Следующая вершина — Карнизный, дальше — серебряный уровень «15 вершин Алатау».</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== Contact — base-camp radio ===== -->
-    <section class="camp camp--contact" id="contact" data-camp="camp.contact" aria-labelledby="contact-title">
+    <!-- ===== Contact — radio to base camp ===== -->
+    <section class="camp camp--contact camp--light" id="contact" data-camp="alt.contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
@@ -391,7 +523,7 @@
           <p class="camp__lead" data-i18n="contact.lead">Напишите мне по поводу учёбы, проектов или стажировки. Форма ничего не отправляет и не хранит — она откроет ваш почтовый клиент с готовым письмом.</p>
         </div>
         <div class="contact">
-          <form class="form reveal" id="contact-form" data-recipient="" novalidate>
+          <form class="form reveal" id="contact-form" data-recipient="g_bekmuratov@kbtu.kz" novalidate>
             <div class="field">
               <label class="field__label" for="cf-name" data-i18n="form.name">Имя</label>
               <input class="field__input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error" placeholder="Как к вам обращаться" data-i18n-placeholder="form.name.ph">
@@ -417,17 +549,25 @@
           <div class="contact__aside reveal">
             <h3 class="contact__title" data-i18n="contact.links">Профессиональные ссылки</h3>
             <ul class="links">
-              <li class="links__item">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
-                <span data-i18n="contact.email.todo">TODO(user): публичный email</span>
+              <li>
+                <a class="links__item" href="mailto:g_bekmuratov@kbtu.kz">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+                  <span class="links__text"><span class="links__label" data-i18n="contact.email">Университетская почта</span><span class="links__value">g_bekmuratov@kbtu.kz</span></span>
+                </a>
               </li>
-              <li class="links__item">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>
-                <span data-i18n="contact.github.todo">TODO(user): GitHub</span>
+              <li>
+                <a class="links__item" href="https://github.com/Galymzhomart" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>
+                  <span class="links__text"><span class="links__label" data-i18n="contact.github">GitHub</span><span class="links__value">github.com/Galymzhomart</span></span>
+                  <span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span>
+                </a>
               </li>
-              <li class="links__item">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>
-                <span data-i18n="contact.linkedin.todo">TODO(user): LinkedIn (если есть)</span>
+              <li>
+                <a class="links__item" href="https://www.linkedin.com/in/galymzhomart-bekmuratov-8b60b7423/" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>
+                  <span class="links__text"><span class="links__label" data-i18n="contact.linkedin">LinkedIn</span><span class="links__value">galymzhomart-bekmuratov</span></span>
+                  <span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span>
+                </a>
               </li>
             </ul>
             <p><a class="link" href="privacy.html" data-i18n="contact.privacyLink">Как сайт обращается с данными</a></p>
@@ -436,6 +576,20 @@
       </div>
     </section>
   </main>
+
+  <dialog class="lightbox" aria-label="Просмотр фотографии" data-i18n-aria-label="lightbox.label">
+    <figure class="lightbox__figure"></figure>
+    <button type="button" class="lightbox__btn lightbox__btn--close" aria-label="Закрыть" data-i18n-aria-label="lightbox.close">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__btn--prev" aria-label="Предыдущее фото" data-i18n-aria-label="lightbox.prev">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg>
+    </button>
+    <button type="button" class="lightbox__btn lightbox__btn--next" aria-label="Следующее фото" data-i18n-aria-label="lightbox.next">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+    </button>
+  </dialog>
+
 
   <!-- shared-footer:start -->
   <footer class="site-footer">
