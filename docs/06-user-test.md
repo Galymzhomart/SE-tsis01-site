@@ -42,5 +42,5 @@ Site: **https://galymzhomart.freedev.app** · Build on the server: release from 
 
 ## 5. Evidence
 
-- Screenshot of the received e-mail in Outlook (21:12) with the sender's name and address hidden — `screenshots/` (owner) → for `01_Report` launch evidence. TODO(user): insert into the report.
+- Screenshot of the received e-mail in Outlook (21:12) with the sender's name and address hidden — `screenshots/user-test-email.png` (shown in `01_Report`, chapter 8).
 - Live-site check at the time of the test: `docs/evidence/live-check.txt` (23/23).

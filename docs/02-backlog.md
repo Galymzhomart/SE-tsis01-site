@@ -48,15 +48,22 @@ Items: B-10 … B-21.
 **Definition of done:** check-i18n passes, ≥ 12 tests executed with traceability, review decisions documented,
 public HTTPS URL works in all three languages, tag `v1.0`, submission package complete.
 
-## 3. Changes after supervision checkpoints
+## 3. Changes after supervision checkpoints (self-review)
 
-| Supervision checkpoint | Date | Teacher / TA feedback | Change made to backlog or product | Commit |
-|---|---|---|---|---|
-| #01 Requirements approval | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| #02 Design approval | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| #03 Prototype review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| #04 Quality review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| #05 Launch review | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+**No supervision meetings with the teacher or TAs took place before the submission** (the project was completed on 05.12.2026),
+so there is no teacher feedback to record. Instead, after each of the 7 checkpoints the owner reviewed the result himself
+(with a separate Claude chat acting as a mentor) and requested changes. Those self-review changes are recorded below and in
+`docs/ai-log.md` / `03_AI_Evidence.pdf`.
+
+| After checkpoint | Date | Owner's self-review finding | Change made to backlog or product |
+|---|---|---|---|
+| CP1 Requirements | 05.12.2026 | Planned camp altitudes were not monotonic | Camps re-assigned so the altitude only grows (DD-05) |
+| CP2 Design | 05.12.2026 | Profile still incomplete | Owner completed `content/profile.md` via an interview; CP3 allowed to start with visible placeholders |
+| CP3 First version | 05.12.2026 | Design review a–i: tagline over the snow, reversed timeline, empty About column, small mountains card, galleries, altimeter label, spacing, Java, real links | All nine changes implemented in CP4 |
+| CP4 Three languages | 05.12.2026 | Camps should be the owner's real summits; Pik Turist = 3965 m (summit sign on own photo); younger brother → «інімен»; photos to publish | Route changed, altitude sourced from photo #5, 15 photos processed, KK review applied |
+| CP5 Testing | 05.12.2026 | Two failed tests must be explained with evidence, tests must not be weakened; release and deployment before the review; false photo statement found on the live site | Evidence + mutation checks; DEF-09 (fonts) found while proving; deployment; DEF-16 fixed |
+| CP6 Code review | 05.12.2026 | 15 findings reviewed one by one | 13 accepted, 2 corrected (NFR-06 re-measured, dated photo names removed), 2 rejected with reasons |
+| CP7 Release | 05.12.2026 | Report must contain a design concept; reflection written by the owner; own AI evidence (9 exchanges) | Design concept chapter, reflection inserted unchanged, report refers to the owner's `03_AI_Evidence.pdf` |
 
 ## 4. Changes made by the developer during the work
 | Date | Change | Reason |

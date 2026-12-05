@@ -2,7 +2,7 @@
 
 Principle: **publish the minimum that achieves the goal** (introduce the student professionally) and
 **never publish anything that cannot be verified as true** by the student.
-Facts come only from `content/profile.md`; any value still marked `TODO(user)` is not published.
+Facts come only from `content/profile.md`; any value not yet confirmed by the owner is not published.
 
 ## 1. Classification of personal details
 
@@ -63,7 +63,7 @@ mountain history and summits climbed (no dates of future trips), languages.
 |---|---|---|---|---|
 | **Oversharing** | Too many personal details (location, schedule, family, faces of friends, EXIF GPS in photos) enable profiling, stalking or social engineering. | Medium | High | Classification table above; only city-level location; EXIF stripped by the `sharp` pipeline (no metadata is copied by default) and verified by a script; no future trip dates; repo-wide search for phone/IIN/date patterns before release. |
 | **Copyright** | Using images, icons, fonts, text or code without a licence. | Low | Medium | Mountains and icons are original inline SVG drawn for this site; only the student's own photos; fonts from Google Fonts under SIL OFL 1.1; every asset listed with source/owner/licence in `content-inventory.md`; site code under MIT, content © student. |
-| **False claims** | AI-generated text can invent achievements, skills, dates or numbers; mountain altitudes may be inaccurate. | Medium | High | Hard rule: facts only from `content/profile.md`; visible `TODO(user)` markers instead of guesses; student reviews all three languages; altitudes written with "≈" and sourced in the content inventory, or removed if uncertain. |
+| **False claims** | AI-generated text can invent achievements, skills, dates or numbers; mountain altitudes may be inaccurate. | Medium | High | Hard rule: facts only from `content/profile.md`; visible placeholder markers (to be filled by the owner) instead of guesses; student reviews all three languages; altitudes written with "≈" and sourced in the content inventory, or removed if uncertain. |
 | **Bias in generated text** | AI text may be generic, overly self-promotional, culturally inaccurate (esp. Kazakh), gendered or stereotyped. | Medium | Medium | Neutral, factual tone; no superlatives that cannot be proven; Kazakh text reviewed by the student (`translation-review.md`); no assumptions about gender or nationality beyond the profile. |
 | **Account security** | Compromise of GitHub / InfinityFree / e-mail accounts → defacement or leak. | Low | High | Strong unique passwords + 2FA on GitHub and e-mail; no credentials in repo (secret search, `.gitignore`); no passwords in submission; FTP credentials not stored in the project; HTTPS only. |
 | **Visitor privacy** | Collecting visitor data without consent. | Low | Medium | No analytics, cookies or trackers; form uses `mailto:` and stores nothing; `localStorage` holds only the language code; documented on `privacy.html`. |

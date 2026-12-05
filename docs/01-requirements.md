@@ -2,7 +2,7 @@
 
 Project: **"Alatau" — vibe-coded personal website** (Software Engineering, TSIS #01, KBTU)
 Version: 1.0 (baseline for Checkpoint #01 — Requirements approval)
-Owner: TODO(user) — student, 3rd year, Information Systems, KBTU
+Owner: Galymzhomart Bekmuratov — student, 3rd year, Information Systems, KBTU
 Source of facts about the owner: `content/profile.md` (nothing else).
 
 ---
@@ -57,7 +57,7 @@ traceable AI-assisted ("vibe-coding") engineering process.
 ## 6. Risks
 | ID | Risk | Probability | Impact | Mitigation |
 |---|---|---|---|---|
-| R-01 | AI invents facts about the student (false claims). | Medium | High | Single source of truth `content/profile.md`; visible `TODO(user)` markers; manual review before release. |
+| R-01 | AI invents facts about the student (false claims). | Medium | High | Single source of truth `content/profile.md`; visible placeholder markers (to be filled by the owner); manual review before release. |
 | R-02 | Poor or literal Kazakh translation. | High | Medium | `docs/translation-review.md` lists uncertain phrases; student reviews every KK string; key-parity script. |
 | R-03 | Oversharing / privacy leak (EXIF GPS, phone, address). | Medium | High | Privacy classification table, EXIF stripping script, repo-wide secret/PII search before release. |
 | R-04 | InfinityFree limitations (SSL issuance delay, `.htaccess` directives ignored, anti-bot JS challenge). | Medium | Medium | Issue SSL early; test HTTPS; keep HTTP→HTTPS redirect commented until SSL is active; document limitations in `04_Demo.txt`. |

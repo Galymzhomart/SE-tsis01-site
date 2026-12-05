@@ -41,7 +41,7 @@ content/profile.md, content/photos.md|json    ← source of truth for facts and 
 scripts/                                      ← build, checks, tests, release (Node)
 docs/                                         ← requirements, backlog, privacy, design, tests, review, deploy guide, AI log
 diagrams/*.mmd (+ rendered/)                  ← Mermaid UML: use case, sequence (language switch), component
-submission/                                   ← 01_Report.html, 03_AI_Evidence.html, 04_Demo.txt
+submission/                                   ← 01_Report.html (→ PDF), 04_Demo.txt; 03_AI_Evidence.pdf is prepared by the owner
 ```
 
 ## Commands
@@ -57,7 +57,7 @@ submission/                                   ← 01_Report.html, 03_AI_Evidence
 | `npm run check:live` | Checks of the deployed HTTPS site in a real Chrome |
 | `npm run photos` | Process `assets/img/raw/` per `content/photos.json` (needs the private `content/photos.local.json`) |
 | `npm run release` | Build `release/site-release.zip` (allow-listed site files only) |
-| `npm run report` | Build `submission/01_Report.html` and `submission/03_AI_Evidence.html` from the docs |
+| `npm run report` | Build `submission/01_Report.html` from the docs |
 | `npm run diagrams` | Render `diagrams/*.mmd` to SVG |
 
 Edit texts only in `js/i18n/*.js` (all three languages), then `npm run build`. Never edit the generated parts of the HTML by hand.
@@ -73,7 +73,7 @@ Step-by-step guide with troubleshooting: [`docs/deploy-infinityfree.md`](docs/de
 [Requirements](docs/01-requirements.md) · [Backlog](docs/02-backlog.md) · [Privacy & ethics](docs/03-privacy-ethics.md) ·
 [Design](docs/04-design.md) · [Design concept](docs/08-design-concept.md) · [Tests & traceability](docs/05-tests.md) ·
 [User test](docs/06-user-test.md) · [Code review](docs/07-code-review.md) · [Content inventory](docs/content-inventory.md) ·
-[Translation review](docs/translation-review.md) · [AI log](docs/ai-log.md) · [Initial prompt](docs/00-initial-prompt.md) ·
+[Translation review](docs/translation-review.md) · [AI log](docs/ai-log.md) · [AI exchanges (developer log)](docs/ai-evidence.md) · [Initial prompt](docs/00-initial-prompt.md) ·
 Agent instructions: [AGENTS.md](AGENTS.md)
 
 ## License

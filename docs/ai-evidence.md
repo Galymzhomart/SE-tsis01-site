@@ -1,4 +1,6 @@
-# AI Evidence — meaningful exchanges
+# AI Evidence — developer's log of meaningful exchanges
+
+> The **submitted** AI evidence is `03_AI_Evidence.pdf`, prepared by the owner in a separate Claude chat (9 exchanges, the owner's evaluations and screenshots). This file is the developer agent's own record of the same work and stays in the repository as a log.
 
 **Vibe-coding platform:** Claude Code (CLI agent on Windows 11, PowerShell/Git Bash) — **model: Claude Opus 5.5** (`claude-opus-5-5`), shown in the session.
 Additional tool: a separate Claude chat (same model family) for the profile interview (voice answers → `content/profile.md`).

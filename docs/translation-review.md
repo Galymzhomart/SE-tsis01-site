@@ -45,10 +45,10 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 
 | # | Key | EN draft | Why it is flagged | Owner decision |
 |---|---|---|---|---|
-| E-01 | `hero.tagline` | Heading into Machine Learning — and up into the Alatau mountains. | Wordplay keeps the RU double meaning. | TODO(user) |
-| E-02 | `camp.hobbies`, `peaks.turist` | Pik Turist | Transliteration vs "Tourist Peak". | TODO(user) |
-| E-03 | `mountains.favorites` | Terra meadow, Kok-Zhailau, Lesnaya Skazka | Kept local names (transliteration). | TODO(user) |
-| E-04 | `hobbies.work.text` | …during my studies I focus on studying. | Slight repetition, intentional for clarity. | TODO(user) |
+| E-01 | `hero.tagline` | Heading into Machine Learning — and up into the Alatau mountains. | Wordplay keeps the RU double meaning. | ✔ owner, 05.12.2026 — correct |
+| E-02 | `camp.hobbies`, `peaks.turist` | Pik Turist | Transliteration vs "Tourist Peak". | ✔ owner, 05.12.2026 — correct |
+| E-03 | `mountains.favorites` | Terra meadow, Kok-Zhailau, Lesnaya Skazka | Kept local names (transliteration). | ✔ owner, 05.12.2026 — correct |
+| E-04 | `hobbies.work.text` | …during my studies I focus on studying. | Slight repetition, intentional for clarity. | ✔ owner, 05.12.2026 — correct |
 
 ## Terminology (consistent across languages)
 

@@ -4,35 +4,35 @@ Two parts: (A) every text block × 3 languages with translation status, (B) ever
 (C) fact check of altitudes used on the site.
 Status legend: `—` not started · `draft` AI draft, not reviewed · `reviewed` checked by the owner · `final` approved for release.
 Facts source: `content/profile.md` version 2 (interview completed 05.12.2026).
-Automated parity: `node scripts/check-i18n.js` → kk = ru = en = 216 keys, no empty/TODO values (05.12.2026).
+Automated parity: `node scripts/check-i18n.js` → kk = ru = en = 230 keys, no empty or placeholder values (05.12.2026, final).
 
 ## A. Text blocks
 
 | # | Block (i18n key prefix) | Page | Source of facts | KK | RU | EN |
 |---|---|---|---|---|---|---|
-| T-01 | Page titles + meta descriptions (`meta.*`) | all | profile §1 | reviewed | draft | draft |
-| T-02 | Skip link, new-tab hint (`a11y.*`); trilingual `<noscript>` notice (static) | all | — | reviewed | draft | draft |
-| T-03 | Navigation, burger labels (`nav.*`), language group label (`lang.*`) | all | — | reviewed | draft | draft |
+| T-01 | Page titles + meta descriptions (`meta.*`) | all | profile §1 | reviewed | reviewed | reviewed |
+| T-02 | Skip link, new-tab hint (`a11y.*`); trilingual `<noscript>` notice (static) | all | — | reviewed | reviewed | reviewed |
+| T-03 | Navigation, burger labels (`nav.*`), language group label (`lang.*`) | all | — | reviewed | reviewed | reviewed |
 | T-04 | Name (`person.*`) | all | profile §1 | reviewed | reviewed | reviewed |
-| T-05 | Hero: eyebrow, tagline, CTA (`hero.*`) | index | profile §1–2 | reviewed | draft | draft |
-| T-06 | About + quick facts (`about.*`, `facts.*`) | index | profile §1, §6, §9 | reviewed | draft | draft |
-| T-07 | Education trail (`edu.*`) | index | profile §2 | reviewed | draft | draft |
-| T-08 | Subjects (`subjects.*`) | index | profile §3 | reviewed | draft | draft |
-| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4–5 | reviewed | draft | draft |
-| T-10 | Mountains story, favourite places, quote (`mountains.*`) | index | profile §6 | reviewed | draft | draft |
-| T-11 | "My 15 peaks of Alatau" (`peaks.*`) | index | profile §6, §9 | reviewed | draft | draft |
-| T-12 | Karniznyi story (`story.*`) | index | profile §6 | reviewed | draft | draft |
-| T-13 | Other hobbies, work experience, achievements (`hobbies.*`) | index | profile §7–10 | reviewed | draft | draft |
-| T-14 | Galleries "From the trails", "Stars over Alatau", lightbox (`gallery.*`, `lightbox.*`) | index | profile §7 | reviewed | draft | draft |
-| T-15 | Future plans (`plans.*`) | index | profile §11 | reviewed | draft | draft |
-| T-16 | Camps and altimeter short names (`camp.*`, `alt.*`, `unit.m`) | index | Section C | reviewed | draft | draft |
-| T-17 | Contact text, links, form labels, placeholders (`contact.*`, `form.*`) | index | profile §12 | reviewed | draft | draft |
-| T-18 | Form validation and status messages (`form.error.*`, `form.status.*`) | index | — | reviewed | draft | draft |
-| T-19 | Footer (`footer.*`) | all | — | reviewed | draft | draft |
-| T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | reviewed | draft | draft |
-| T-21 | 404 page (`notfound.*`) | 404 | — | reviewed | draft | draft |
+| T-05 | Hero: eyebrow, tagline, CTA (`hero.*`) | index | profile §1–2 | reviewed | reviewed | reviewed |
+| T-06 | About + quick facts (`about.*`, `facts.*`) | index | profile §1, §6, §9 | reviewed | reviewed | reviewed |
+| T-07 | Education trail (`edu.*`) | index | profile §2 | reviewed | reviewed | reviewed |
+| T-08 | Subjects (`subjects.*`) | index | profile §3 | reviewed | reviewed | reviewed |
+| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4–5 | reviewed | reviewed | reviewed |
+| T-10 | Mountains story, favourite places, quote (`mountains.*`) | index | profile §6 | reviewed | reviewed | reviewed |
+| T-11 | "My 15 peaks of Alatau" (`peaks.*`) | index | profile §6, §9 | reviewed | reviewed | reviewed |
+| T-12 | Karniznyi story (`story.*`) | index | profile §6 | reviewed | reviewed | reviewed |
+| T-13 | Other hobbies, work experience, achievements (`hobbies.*`) | index | profile §7–10 | reviewed | reviewed | reviewed |
+| T-14 | Galleries "From the trails", "Stars over Alatau", lightbox (`gallery.*`, `lightbox.*`) | index | profile §7 | reviewed | reviewed | reviewed |
+| T-15 | Future plans (`plans.*`) | index | profile §11 | reviewed | reviewed | reviewed |
+| T-16 | Camps and altimeter short names (`camp.*`, `alt.*`, `unit.m`) | index | Section C | reviewed | reviewed | reviewed |
+| T-17 | Contact text, links, form labels, placeholders (`contact.*`, `form.*`) | index | profile §12 | reviewed | reviewed | reviewed |
+| T-18 | Form validation and status messages (`form.error.*`, `form.status.*`) | index | — | reviewed | reviewed | reviewed |
+| T-19 | Footer (`footer.*`) | all | — | reviewed | reviewed | reviewed |
+| T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | reviewed | reviewed | reviewed |
+| T-21 | 404 page (`notfound.*`) | 404 | — | reviewed | reviewed | reviewed |
 
-KK reviewed by the owner (native speaker) on 05.12.2026 (incl. the texts changed later: K-27 after DEF-16, K-28 after the code review) — decisions in `docs/translation-review.md`. RU/EN: TODO(user) — set to `reviewed` after reading them.
+KK reviewed by the owner (native speaker) on 05.12.2026 (incl. the texts changed later: K-27 after DEF-16, K-28 after the code review) — decisions in `docs/translation-review.md`. RU and EN reviewed by the owner on 05.12.2026.
 
 ## B. Assets
 

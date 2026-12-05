@@ -51,7 +51,7 @@ figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; }
 <tr><th>Website</th><td>https://galymzhomart.freedev.app</td></tr>
 <tr><th>Repository</th><td>https://github.com/Galymzhomart/SE-tsis01-site</td></tr>
 <tr><th>Release</th><td><code>f0e9702ef06f060f6b9eb9ea43ad2b076d8b13ce</code> (tag <code>v1.0</code>)</td></tr>
-<tr><th>AI platform</th><td>Claude Code · Claude Opus 5.5</td></tr>
+<tr><th>AI platform</th><td>Claude Code · Claude Opus 5.5 — AI evidence: 03_AI_Evidence.pdf</td></tr>
 <tr><th>Date</th><td>05.12.2026</td></tr>
 </table>
 <h2>Contents</h2><ol class="toc"><li><a href="#overview">Overview</a></li><li><a href="#requirements">Requirements baseline</a></li><li><a href="#backlog">Backlog and iterations</a></li><li><a href="#ethics">Content, privacy and ethics</a></li><li><a href="#concept">Design concept</a></li><li><a href="#design">Software design and UML</a></li><li><a href="#tests">Testing, traceability, security</a></li><li><a href="#usertest">User test with another person</a></li><li><a href="#review">Agentic code review</a></li><li><a href="#launch">Launch evidence</a></li><li><a href="#reflection">Reflection</a></li></ol>
@@ -66,6 +66,7 @@ agentic code review → deployment on InfinityFree with HTTPS.</p>
 <tr><th>Final release</th><td><code>f0e9702ef06f060f6b9eb9ea43ad2b076d8b13ce</code> (tag <code>v1.0</code>)</td></tr>
 <tr><th>Launch</th><td>05.12.2026 20:45 (first deployment); updated after DEF-16 and after the code review; production check 27/27 at 22:36</td></tr>
 <tr><th>Vibe-coding platform</th><td>Claude Code (CLI agent) · Claude Opus 5.5; profile interview in a separate Claude chat</td></tr>
+<tr><th>AI evidence</th><td>Submitted separately as <strong>03_AI_Evidence.pdf</strong> (9 meaningful exchanges with exact prompts, responses, the owner's evaluation and screenshots). Complete AI usage log in the repository: <code>docs/ai-log.md</code>; developer's exchange log: <code>docs/ai-evidence.md</code></td></tr>
 <tr><th>Stack</th><td>HTML + CSS + vanilla JavaScript, no framework; Node scripts for build, photos, tests, release</td></tr>
 <tr><th>Exact initial prompt</th><td><code>docs/00-initial-prompt.md</code>; first usable output: tag <code>v0.1-first-output</code></td></tr>
 </table>
@@ -75,7 +76,7 @@ agentic code review → deployment on InfinityFree with HTTPS.</p>
 <h2>01 — Requirements Baseline</h2>
 <p>Project: <strong>&quot;Alatau&quot; — vibe-coded personal website</strong> (Software Engineering, TSIS #01, KBTU)
 Version: 1.0 (baseline for Checkpoint #01 — Requirements approval)
-Owner: TODO(user) — student, 3rd year, Information Systems, KBTU
+Owner: Galymzhomart Bekmuratov — student, 3rd year, Information Systems, KBTU
 Source of facts about the owner: <code>content/profile.md</code> (nothing else).</p>
 <hr>
 <h3>1. Vision</h3>
@@ -190,7 +191,7 @@ traceable AI-assisted (&quot;vibe-coding&quot;) engineering process.</p>
 <td>AI invents facts about the student (false claims).</td>
 <td>Medium</td>
 <td>High</td>
-<td>Single source of truth <code>content/profile.md</code>; visible <code>TODO(user)</code> markers; manual review before release.</td>
+<td>Single source of truth <code>content/profile.md</code>; visible placeholder markers (to be filled by the owner); manual review before release.</td>
 </tr>
 <tr>
 <td>R-02</td>
@@ -788,51 +789,61 @@ Items: B-01 … B-09.
 Items: B-10 … B-21.
 <strong>Definition of done:</strong> check-i18n passes, ≥ 12 tests executed with traceability, review decisions documented,
 public HTTPS URL works in all three languages, tag <code>v1.0</code>, submission package complete.</p>
-<h3>3. Changes after supervision checkpoints</h3>
+<h3>3. Changes after supervision checkpoints (self-review)</h3>
+<p><strong>No supervision meetings with the teacher or TAs took place before the submission</strong> (the project was completed on 05.12.2026),
+so there is no teacher feedback to record. Instead, after each of the 7 checkpoints the owner reviewed the result himself
+(with a separate Claude chat acting as a mentor) and requested changes. Those self-review changes are recorded below and in
+<code>docs/ai-log.md</code> / <code>03_AI_Evidence.pdf</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Supervision checkpoint</th>
+<th>After checkpoint</th>
 <th>Date</th>
-<th>Teacher / TA feedback</th>
+<th>Owner&#39;s self-review finding</th>
 <th>Change made to backlog or product</th>
-<th>Commit</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>#01 Requirements approval</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td>CP1 Requirements</td>
+<td>05.12.2026</td>
+<td>Planned camp altitudes were not monotonic</td>
+<td>Camps re-assigned so the altitude only grows (DD-05)</td>
 </tr>
 <tr>
-<td>#02 Design approval</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td>CP2 Design</td>
+<td>05.12.2026</td>
+<td>Profile still incomplete</td>
+<td>Owner completed <code>content/profile.md</code> via an interview; CP3 allowed to start with visible placeholders</td>
 </tr>
 <tr>
-<td>#03 Prototype review</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td>CP3 First version</td>
+<td>05.12.2026</td>
+<td>Design review a–i: tagline over the snow, reversed timeline, empty About column, small mountains card, galleries, altimeter label, spacing, Java, real links</td>
+<td>All nine changes implemented in CP4</td>
 </tr>
 <tr>
-<td>#04 Quality review</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td>CP4 Three languages</td>
+<td>05.12.2026</td>
+<td>Camps should be the owner&#39;s real summits; Pik Turist = 3965 m (summit sign on own photo); younger brother → «інімен»; photos to publish</td>
+<td>Route changed, altitude sourced from photo #5, 15 photos processed, KK review applied</td>
 </tr>
 <tr>
-<td>#05 Launch review</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td>CP5 Testing</td>
+<td>05.12.2026</td>
+<td>Two failed tests must be explained with evidence, tests must not be weakened; release and deployment before the review; false photo statement found on the live site</td>
+<td>Evidence + mutation checks; DEF-09 (fonts) found while proving; deployment; DEF-16 fixed</td>
+</tr>
+<tr>
+<td>CP6 Code review</td>
+<td>05.12.2026</td>
+<td>15 findings reviewed one by one</td>
+<td>13 accepted, 2 corrected (NFR-06 re-measured, dated photo names removed), 2 rejected with reasons</td>
+</tr>
+<tr>
+<td>CP7 Release</td>
+<td>05.12.2026</td>
+<td>Report must contain a design concept; reflection written by the owner; own AI evidence (9 exchanges)</td>
+<td>Design concept chapter, reflection inserted unchanged, report refers to the owner&#39;s <code>03_AI_Evidence.pdf</code></td>
 </tr>
 </tbody></table>
 <h3>4. Changes made by the developer during the work</h3>
@@ -901,7 +912,7 @@ public HTTPS URL works in all three languages, tag <code>v1.0</code>, submission
 <h2>03 — Content, Privacy and Ethics Review</h2>
 <p>Principle: <strong>publish the minimum that achieves the goal</strong> (introduce the student professionally) and
 <strong>never publish anything that cannot be verified as true</strong> by the student.
-Facts come only from <code>content/profile.md</code>; any value still marked <code>TODO(user)</code> is not published.</p>
+Facts come only from <code>content/profile.md</code>; any value not yet confirmed by the owner is not published.</p>
 <h3>1. Classification of personal details</h3>
 <p>Legend: <strong>Public</strong> — shown on the website · <strong>Private</strong> — known to the author/teacher only, kept out of the site and repo · <strong>Omitted</strong> — not collected at all.</p>
 <table>
@@ -1165,7 +1176,7 @@ mountain history and summits climbed (no dates of future trips), languages.</p>
 <td>AI-generated text can invent achievements, skills, dates or numbers; mountain altitudes may be inaccurate.</td>
 <td>Medium</td>
 <td>High</td>
-<td>Hard rule: facts only from <code>content/profile.md</code>; visible <code>TODO(user)</code> markers instead of guesses; student reviews all three languages; altitudes written with &quot;≈&quot; and sourced in the content inventory, or removed if uncertain.</td>
+<td>Hard rule: facts only from <code>content/profile.md</code>; visible placeholder markers (to be filled by the owner) instead of guesses; student reviews all three languages; altitudes written with &quot;≈&quot; and sourced in the content inventory, or removed if uncertain.</td>
 </tr>
 <tr>
 <td><strong>Bias in generated text</strong></td>
@@ -1267,7 +1278,7 @@ mountain history and summits climbed (no dates of future trips), languages.</p>
 (C) fact check of altitudes used on the site.
 Status legend: <code>—</code> not started · <code>draft</code> AI draft, not reviewed · <code>reviewed</code> checked by the owner · <code>final</code> approved for release.
 Facts source: <code>content/profile.md</code> version 2 (interview completed 05.12.2026).
-Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216 keys, no empty/TODO values (05.12.2026).</p>
+Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 230 keys, no empty or placeholder values (05.12.2026, final).</p>
 <h4>A. Text blocks</h4>
 <table>
 <thead>
@@ -1287,8 +1298,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>all</td>
 <td>profile §1</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-02</td>
@@ -1296,8 +1307,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>all</td>
 <td>—</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-03</td>
@@ -1305,8 +1316,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>all</td>
 <td>—</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-04</td>
@@ -1323,8 +1334,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §1–2</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-06</td>
@@ -1332,8 +1343,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §1, §6, §9</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-07</td>
@@ -1341,8 +1352,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §2</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-08</td>
@@ -1350,8 +1361,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §3</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-09</td>
@@ -1359,8 +1370,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §4–5</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-10</td>
@@ -1368,8 +1379,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §6</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-11</td>
@@ -1377,8 +1388,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §6, §9</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-12</td>
@@ -1386,8 +1397,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §6</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-13</td>
@@ -1395,8 +1406,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §7–10</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-14</td>
@@ -1404,8 +1415,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §7</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-15</td>
@@ -1413,8 +1424,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §11</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-16</td>
@@ -1422,8 +1433,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>Section C</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-17</td>
@@ -1431,8 +1442,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>profile §12</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-18</td>
@@ -1440,8 +1451,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>index</td>
 <td>—</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-19</td>
@@ -1449,8 +1460,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>all</td>
 <td>—</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-20</td>
@@ -1458,8 +1469,8 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>privacy</td>
 <td>docs/03</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 <tr>
 <td>T-21</td>
@@ -1467,11 +1478,11 @@ Automated parity: <code>node scripts/check-i18n.js</code> → kk = ru = en = 216
 <td>404</td>
 <td>—</td>
 <td>reviewed</td>
-<td>draft</td>
-<td>draft</td>
+<td>reviewed</td>
+<td>reviewed</td>
 </tr>
 </tbody></table>
-<p>KK reviewed by the owner (native speaker) on 05.12.2026 (incl. the texts changed later: K-27 after DEF-16, K-28 after the code review) — decisions in <code>docs/translation-review.md</code>. RU/EN: TODO(user) — set to <code>reviewed</code> after reading them.</p>
+<p>KK reviewed by the owner (native speaker) on 05.12.2026 (incl. the texts changed later: K-27 after DEF-16, K-28 after the code review) — decisions in <code>docs/translation-review.md</code>. RU and EN reviewed by the owner on 05.12.2026.</p>
 <h4>B. Assets</h4>
 <table>
 <thead>
@@ -2101,28 +2112,28 @@ Automated check: <code>node scripts/check-i18n.js</code> (same 216 keys in all t
 <td><code>hero.tagline</code></td>
 <td>Heading into Machine Learning — and up into the Alatau mountains.</td>
 <td>Wordplay keeps the RU double meaning.</td>
-<td>TODO(user)</td>
+<td>✔ owner, 05.12.2026 — correct</td>
 </tr>
 <tr>
 <td>E-02</td>
 <td><code>camp.hobbies</code>, <code>peaks.turist</code></td>
 <td>Pik Turist</td>
 <td>Transliteration vs &quot;Tourist Peak&quot;.</td>
-<td>TODO(user)</td>
+<td>✔ owner, 05.12.2026 — correct</td>
 </tr>
 <tr>
 <td>E-03</td>
 <td><code>mountains.favorites</code></td>
 <td>Terra meadow, Kok-Zhailau, Lesnaya Skazka</td>
 <td>Kept local names (transliteration).</td>
-<td>TODO(user)</td>
+<td>✔ owner, 05.12.2026 — correct</td>
 </tr>
 <tr>
 <td>E-04</td>
 <td><code>hobbies.work.text</code></td>
 <td>…during my studies I focus on studying.</td>
 <td>Slight repetition, intentional for clarity.</td>
-<td>TODO(user)</td>
+<td>✔ owner, 05.12.2026 — correct</td>
 </tr>
 </tbody></table>
 <h4>Terminology (consistent across languages)</h4>
@@ -3243,8 +3254,8 @@ Tested build: commit <code>b87056b</code> (local) · Live site: <a href="https:/
 <td>Screen reader spot check (optional)</td>
 <td>Windows Narrator (Ctrl+Win+Enter) or Android TalkBack: skip link, headings, language buttons, a photo</td>
 <td>Names and alt texts read in the chosen language</td>
-<td>TODO(user)</td>
-<td>TODO(user)</td>
+<td><strong>Not executed</strong> (optional test). Accessible names and alt texts are covered automatically by TC-08 and Lighthouse Accessibility 100</td>
+<td>⚠ Not run (optional)</td>
 </tr>
 </tbody></table>
 <h3>4. Traceability: acceptance criteria → tests → result</h3>
@@ -3632,7 +3643,7 @@ Content claims must be re-read whenever the content changes (added to the releas
 <tr>
 <td>Backup of source</td>
 <td>✅</td>
-<td>GitHub <code>Galymzhomart/SE-tsis01-site</code> (public), tags, release zip regenerated by <code>scripts/build-release.js</code>; raw photos kept locally by the owner (git-ignored) — TODO(user): keep a private copy of <code>assets/img/raw/</code> (e.g. personal cloud)</td>
+<td>GitHub <code>Galymzhomart/SE-tsis01-site</code> (public), tags, release zip regenerated by <code>scripts/build-release.js</code>; raw photos and <code>content/photos.local.json</code> are kept only on the owner&#39;s computer (git-ignored, never published); a second private copy is recommended</td>
 </tr>
 <tr>
 <td>Hosting limitations (re-upload)</td>
@@ -3771,7 +3782,7 @@ Language switching and photos are covered by automated tests (TC-02, TC-09) and 
 </tbody></table>
 <h3>5. Evidence</h3>
 <ul>
-<li>Screenshot of the received e-mail in Outlook (21:12) with the sender&#39;s name and address hidden — <code>screenshots/</code> (owner) → for <code>01_Report</code> launch evidence. TODO(user): insert into the report.</li>
+<li>Screenshot of the received e-mail in Outlook (21:12) with the sender&#39;s name and address hidden — <code>screenshots/user-test-email.png</code> (shown in <code>01_Report</code>, chapter 8).</li>
 <li>Live-site check at the time of the test: <code>docs/evidence/live-check.txt</code> (23/23).</li>
 </ul>
 <figure class="shot"><img src="../screenshots/user-test-email.png" alt="Screenshot: E-mail received from the tester via the live contact form (21:12), sender name and address hidden (file screenshots/user-test-email.png)"><figcaption>E-mail received from the tester via the live contact form (21:12), sender name and address hidden — <code>screenshots/user-test-email.png</code></figcaption></figure>
@@ -3805,7 +3816,7 @@ Language switching and photos are covered by automated tests (TC-02, TC-09) and 
 </tr>
 <tr>
 <td>Verification by the developer</td>
-<td>Key findings re-checked before deciding: RV-01 (no-JS submit → <code>index.html?name=Test&amp;email=a%40b.kz&amp;message=secret+text</code>), RV-02 (live site sets cookie <code>__test</code>), RV-03 (<code>main.js</code> blocked → <code>.reveal</code> blocks <code>opacity: 0</code>; a first attempt wrongly showed 0 hidden because <code>main.js</code> came from the cache — repeated with interception logging), RV-04 (<code>.htaccess</code> <code>FilesMatch</code> matches only file names), RV-05 (0 links in the footer partial), RV-06 (<code>wc -c</code> → 80 346 bytes), RV-11a (<code>&#39;…{name}&#39;.replace(&#39;{name}&#39;, &#39;A$\</code>B&#39;)<code> → corrupted), RV-15 (</code>TODO<code>in</code>photos.md`).</td>
+<td>Key findings re-checked before deciding: RV-01 (no-JS submit → <code>index.html?name=Test&amp;email=a%40b.kz&amp;message=secret+text</code>), RV-02 (live site sets cookie <code>__test</code>), RV-03 (<code>main.js</code> blocked → <code>.reveal</code> blocks <code>opacity: 0</code>; a first attempt wrongly showed 0 hidden because <code>main.js</code> came from the cache — repeated with interception logging), RV-04 (<code>.htaccess</code> <code>FilesMatch</code> matches only file names), RV-05 (0 links in the footer partial), RV-06 (<code>wc -c</code> → 80 346 bytes), RV-11a (a name containing <code>$</code> and a backtick corrupted the e-mail subject in a node check), RV-15 (an unresolved consent placeholder in <code>photos.md</code>).</td>
 </tr>
 <tr>
 <td>Decisions</td>
@@ -4186,7 +4197,7 @@ Re-measured on production after the re-upload: <strong>30.2 KB ≤ 32 KB</strong
 </tr>
 </tbody></table>
 <p>Reviewer&#39;s &quot;checked and found OK&quot;: no <code>innerHTML</code> (all text via <code>textContent</code>/<code>setAttribute</code>), <code>?lang=</code> whitelisted, <code>encodeURIComponent</code> in mailto; CSP without <code>unsafe-*</code>, no inline code; external links with <code>noopener noreferrer</code>; 30 published image files without metadata and ≤ 200 KB; no secrets or PII patterns in the repo, commit author = public university address; lightbox focus handling; menu ARIA; skip link, one <code>h1</code>, no skipped headings, landmarks; reduced motion; <code>localStorage</code> in try/catch; 404 with root-absolute paths; dictionaries in sync; contrast.
-The complete original report (problem, evidence, impact, suggestion for each finding) is preserved in the AI evidence (<code>submission/03_AI_Evidence</code>, exchange &quot;review&quot;).</p>
+The complete original report (problem, evidence, impact, suggestion for each finding) is preserved in the session transcript, the developer&#39;s log <code>docs/ai-evidence.md</code> (E6) and the submitted <code>03_AI_Evidence.pdf</code>.</p>
 
 </section>
 <section class="chapter-wrap" id="launch"><h2 class="chapter">10. Launch evidence</h2>

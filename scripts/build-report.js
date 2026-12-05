@@ -1,10 +1,10 @@
 'use strict';
-/* Builds the submission documents from the project docs (single source of truth):
-   submission/01_Report.html      — requirements, backlog, ethics, design (+ concept, rendered UML),
-                                    traceability, tests, user test, code review, launch evidence, reflection
-   submission/03_AI_Evidence.html — 7 meaningful exchanges + full AI log
-   Both are self-contained (diagrams and evidence images embedded as data URIs) and have a print
-   stylesheet: open in Chrome → Ctrl+P → "Save as PDF" (A4, margins default, background graphics on).
+/* Builds the report from the project docs (single source of truth):
+   submission/01_Report.html — requirements, backlog, ethics, design (+ concept, rendered UML),
+                               traceability, tests, user test, code review, launch evidence, reflection.
+   03_AI_Evidence.pdf is prepared by the owner separately (the report refers to it).
+   Self-contained (diagrams and evidence images embedded as data URIs; owner's screenshots linked
+   from ../screenshots/) with a print stylesheet: Chrome → Ctrl+P → "Save as PDF" (A4, background graphics on).
    Usage: node scripts/build-report.js */
 
 const { execSync } = require('child_process');
@@ -100,6 +100,7 @@ agentic code review → deployment on InfinityFree with HTTPS.</p>
 <tr><th>Final release</th><td>${commitNote}</td></tr>
 <tr><th>Launch</th><td>05.12.2026 20:45 (first deployment); updated after DEF-16 and after the code review; production check 27/27 at 22:36</td></tr>
 <tr><th>Vibe-coding platform</th><td>Claude Code (CLI agent) · Claude Opus 5.5; profile interview in a separate Claude chat</td></tr>
+<tr><th>AI evidence</th><td>Submitted separately as <strong>03_AI_Evidence.pdf</strong> (9 meaningful exchanges with exact prompts, responses, the owner's evaluation and screenshots). Complete AI usage log in the repository: <code>docs/ai-log.md</code>; developer's exchange log: <code>docs/ai-evidence.md</code></td></tr>
 <tr><th>Stack</th><td>HTML + CSS + vanilla JavaScript, no framework; Node scripts for build, photos, tests, release</td></tr>
 <tr><th>Exact initial prompt</th><td><code>docs/00-initial-prompt.md</code>; first usable output: tag <code>v0.1-first-output</code></td></tr>
 </table>
@@ -148,7 +149,7 @@ const cover = `<section class="cover">
 <tr><th>Website</th><td>https://galymzhomart.freedev.app</td></tr>
 <tr><th>Repository</th><td>https://github.com/Galymzhomart/SE-tsis01-site</td></tr>
 <tr><th>Release</th><td>${commitNote}</td></tr>
-<tr><th>AI platform</th><td>Claude Code · Claude Opus 5.5</td></tr>
+<tr><th>AI platform</th><td>Claude Code · Claude Opus 5.5 — AI evidence: 03_AI_Evidence.pdf</td></tr>
 <tr><th>Date</th><td>${today}</td></tr>
 </table>
 <h2>Contents</h2>${toc}
@@ -156,20 +157,9 @@ const cover = `<section class="cover">
 fs.writeFileSync(path.join(ROOT, 'submission', '01_Report.html'),
   page('Software Engineering — TSIS #01 — Bekmuratov Galymzhomart — Report', cover + chapters.map(([id, t, h]) => chapter(id, t, h)).join('\n')));
 
-/* ---------- 03_AI_Evidence ---------- */
-const aiCover = `<section class="cover">
-<h1>Software Engineering — TSIS #01 — Bekmuratov Galymzhomart</h1>
-<p class="sub">AI Evidence (03_AI_Evidence) — exact prompts, responses and evaluation</p>
-<table>
-<tr><th>Platform</th><td>Claude Code (CLI agent) · model Claude Opus 5.5 (<code>claude-opus-5-5</code>); independent sub-agent for the code review; separate Claude chat for the profile interview</td></tr>
-<tr><th>Exchanges</th><td>7 meaningful exchanges: planning, implementation (×2), testing, debugging, review, refactoring — plus the full log of 12 exchanges</td></tr>
-<tr><th>Date</th><td>${today}</td></tr>
-</table></section>`;
-fs.writeFileSync(path.join(ROOT, 'submission', '03_AI_Evidence.html'),
-  page('Software Engineering — TSIS #01 — Bekmuratov Galymzhomart — AI Evidence', aiCover +
-    chapter('exchanges', 'Meaningful exchanges', md('docs/ai-evidence.md', 1)) +
-    chapter('log', 'Appendix — complete AI usage log', md('docs/ai-log.md', 1)) +
-    chapter('prompt', 'Appendix — exact initial prompt', `<pre class="wrap">${read('docs/00-initial-prompt.md').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`)));
-
 const size = (f) => (fs.statSync(path.join(ROOT, 'submission', f)).size / 1024).toFixed(0);
-console.log(`submission/01_Report.html (${size('01_Report.html')} KB), submission/03_AI_Evidence.html (${size('03_AI_Evidence.html')} KB) — release: ${v1 ? 'v1.0' : 'HEAD (no v1.0 tag yet)'}`);
+const html = fs.readFileSync(path.join(ROOT, 'submission', '01_Report.html'), 'utf8');
+const todos = (html.match(/TODO\(user\)/g) || []).length;
+const missingShots = [...html.matchAll(/src="\.\.\/screenshots\/([^"]+)"/g)].map((m) => m[1]).filter((f) => !fs.existsSync(path.join(ROOT, 'screenshots', f)));
+console.log(`submission/01_Report.html (${size('01_Report.html')} KB) — release: ${v1 ? 'v1.0' : 'HEAD (no v1.0 tag yet)'}; ` +
+  `TODO(user): ${todos}; missing screenshots: ${missingShots.length ? missingShots.join(', ') : 'none'}`);
