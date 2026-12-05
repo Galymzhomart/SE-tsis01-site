@@ -38,7 +38,7 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────┐
-│ ▲ Name            Education Subjects Projects Hobbies Plans Contact  [ҚАЗ|РУС|ENG] │ ← sticky header
+│ ▲ Name            Education Subjects Projects Hobbies Plans Contact  [ҚАЗ|РУС|ENG] │ ← sticky
 ├──┬────────────────────────────────────────────────────────────────────────┤
 │▲ │  ·    ·        ·          (stars, dark pre-dawn sky)          ·          │
 │┃ │                                                                         │
@@ -49,8 +49,8 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
 │┃ │ ___/  \/\__/    \______/  \____/\________/  \__  parallax + fog)        │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
 │┃ │ ⛺ Camp 1 · Medeu ≈1690 m                                               │  EDUCATION
-│┃ │ ●── KBTU · faculty · major · year                                        │  timeline = trail
-│┃ │ ●── High school · city · years                                           │
+│┃ │ ●── Gymnasium №59 → ●── Gymnasium №172 (graduated)                       │  timeline = trail
+│┃ │ ●── KBTU · faculty · major · year (now)    (chronological, up the trail)│
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
 │┃ │ ⛺ Camp 2 · Big Almaty Lake ≈2510 m                                     │  SUBJECTS
 │┃ │ ┌────────┐ ┌────────┐ ┌────────┐                                         │  glass cards, 3 cols
@@ -132,7 +132,7 @@ Browser ──HTTPS──► InfinityFree (Apache) ──► static files from h
       ├── css/style.css          design tokens, layout, components, motion
       ├── js/i18n/ru.js kk.js en.js   window.I18N.<lang> = { key: "text", … }
       ├── js/i18n.js             language detection, apply translations, selector
-      └── js/main.js             (all pages) menu, scroll-spy, altitude indicator, reveal, parallax, form
+      └── js/main.js             (all pages) menu, altimeter, reveal, parallax, form, lightbox
 ```
 
 Layers:
