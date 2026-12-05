@@ -110,7 +110,7 @@ window.I18N.en = {
   'hobbies.title': 'Mountains, hobbies and achievements',
   'mountains.title': 'How I came to the mountains',
   'mountains.p1': 'About three years ago, in grade 11, on the day of the first snow in Almaty, I felt like going to the mountains after my preparatory classes. I walked up from Medeu to Gorelnik — and loved it.',
-  'mountains.p2': 'That summer, after grade 11, my brother and I hiked to Big Almaty Lake.',
+  'mountains.p2': 'That summer, after grade 11, my younger brother and I hiked to Big Almaty Lake.',
   'mountains.favorites': 'Favourite places — for their beauty and atmosphere: Big Almaty Lake, Terra meadow, Kok-Zhailau and Lesnaya Skazka.',
   'mountains.best': 'The best moments in the mountains are heart-to-heart talks with friends on the way up.',
   'mountains.quote': 'In the mountains everyone is equal: there are no seniors or juniors, no dividing into guys and girls. That is why it is easy to talk openly and get along with everyone there.',
@@ -217,7 +217,6 @@ window.I18N.en = {
   'notfound.text': 'This page does not exist (error 404). Go back to the start of the route — every camp is visible from there.',
   'notfound.home': 'Back to the home page',
 
-  'about.portrait.alt': 'Portrait: Galymzhomart Bekmuratov',
   'facts.title': 'In short',
   'facts.city': 'Almaty',
   'facts.study': 'KBTU · Information Systems · 3rd year',
@@ -238,5 +237,20 @@ window.I18N.en = {
   'lightbox.label': 'Photo viewer',
   'lightbox.close': 'Close',
   'lightbox.prev': 'Previous photo',
-  'lightbox.next': 'Next photo'
+  'lightbox.next': 'Next photo',
+
+  'edu.photo.caption': 'The mountains in the morning, near the university.',
+  'photo.portrait-bao-raincoat.alt': 'Galymzhomart in a yellow raincoat on the way up to Big Almaty Lake, looking at the view; spruces and mountains behind him',
+  'photo.mountains-near-university.alt': 'Snow-capped mountains in the morning, seen from the city near the university',
+  'photo.peak-turist-me.alt': 'Galymzhomart on the summit of Pik Turist next to the sign "Tourist peak, 3965 m", surrounded by fog',
+  'photo.peak-malysh-me.alt': 'Galymzhomart seen from behind on Malysh Peak: a wooden bench carved "Malysh 3820 m" and snowy mountains in the clouds',
+  'photo.karniznyi-night-start.alt': 'Start of the Karniznyi climb: after setting off at 2 a.m., beyond Big Almaty Lake — snowy mountains under the stars',
+  'photo.karniznyi-satpaev-view.alt': 'View of Satpayev (Sovetov) Peak on the way to Karniznyi',
+  'photo.karniznyi-selfie.alt': 'Galymzhomart\'s selfie on the way to Karniznyi with snowy peaks behind',
+  'photo.kosmostation-serpentine.alt': 'The winding road down from the Cosmostation towards Big Almaty Lake, mountains in the evening light',
+  'photo.bao-pipe-city-sunset.alt': 'On the pipeline coming down from Big Almaty Lake: mountain silhouettes, city lights and the sunset in the distance',
+  'photo.lesnaya-skazka-waterfall.alt': 'A small waterfall in Lesnaya Skazka',
+  'photo.bao-pipe-glowing-peak.alt': 'A night on the hike to Big Almaty Lake: stars, the pipeline and a mountain that seems to glow',
+  'photo.titov-night-stars.alt': 'Rocky mountains under a starry sky on the hike to Titov Peak',
+  'photo.bao-starry-sky.alt': 'Starry sky near Big Almaty Lake with spruce silhouettes below'
 };

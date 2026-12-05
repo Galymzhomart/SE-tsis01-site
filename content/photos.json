@@ -1,0 +1,21 @@
+{
+  "_comment": "Machine-readable mapping of content/photos.md. raw = file in assets/img/raw/<group>/, id = published name (no dates), maxSide = longest side in px, crop = fractions of the rotated image. Alt texts: key photo.<id>.alt in js/i18n/{kk,ru,en}.js. Group 'unpublished' is never processed.",
+  "photos": [
+    { "n": 7,  "raw": "IMG_20260627_155024.jpg", "id": "portrait-bao-raincoat",    "group": "portrait",  "maxSide": 800 },
+    { "n": 6,  "raw": "IMG_20260414_065840.jpg", "id": "mountains-near-university", "group": "education", "maxSide": 1200,
+      "crop": { "left": 0, "top": 0, "width": 1, "height": 0.75 }, "note": "bottom strip cropped: a passer-by in the park" },
+    { "n": 5,  "raw": "IMG_5564.JPG",            "id": "peak-turist-me",            "group": "mountains", "maxSide": 1600 },
+    { "n": 1,  "raw": "IMG_0746.JPG",            "id": "peak-malysh-me",            "group": "mountains", "maxSide": 1600 },
+    { "n": 11, "raw": "IMG_20261018_045929.jpg", "id": "karniznyi-night-start",     "group": "karniznyi", "maxSide": 1600 },
+    { "n": 12, "raw": "IMG_20261018_084548.jpg", "id": "karniznyi-satpaev-view",    "group": "karniznyi", "maxSide": 1600 },
+    { "n": 13, "raw": "IMG_20261018_085832.jpg", "id": "karniznyi-selfie",          "group": "karniznyi", "maxSide": 1600 },
+    { "n": 3,  "raw": "IMG_5459.JPG",            "id": "kosmostation-serpentine",   "group": "trails",    "maxSide": 1600 },
+    { "n": 4,  "raw": "IMG_5480.JPG",            "id": "bao-pipe-city-sunset",      "group": "trails",    "maxSide": 1600 },
+    { "n": 9,  "raw": "IMG_20260920_165227.jpg", "id": "lesnaya-skazka-waterfall",  "group": "trails",    "maxSide": 1600 },
+    { "n": 14, "raw": "IMG_20261019_142958.jpg", "id": "bao-pipe-glowing-peak",     "group": "stars",     "maxSide": 1600 },
+    { "n": 8,  "raw": "IMG_20260826_211803.jpg", "id": "titov-night-stars",         "group": "stars",     "maxSide": 1600 },
+    { "n": 10, "raw": "IMG_20261018_033619.jpg", "id": "bao-starry-sky",            "group": "stars",     "maxSide": 1600 },
+    { "n": 2,  "raw": "IMG_3520.JPG",            "id": "kok-zhailau",               "group": "unpublished", "note": "person seen from behind is not mentioned in photos.md — waiting for the owner to confirm it is him" },
+    { "n": 15, "raw": "Букреева1-18.jpeg",       "id": "bukreev-with-brother",      "group": "unpublished", "note": "waiting for the younger brother's (and, if under 18, parents') consent" }
+  ]
+}

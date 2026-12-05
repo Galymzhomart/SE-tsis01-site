@@ -180,25 +180,36 @@ function readManifest(gallery) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
 }
 
-const picture = (gallery, photo, altKey, loading) =>
-  `<picture><source srcset="assets/img/${gallery}/${photo.id}.webp" type="image/webp">` +
-  `<img src="assets/img/${gallery}/${photo.id}.jpg" width="${photo.width}" height="${photo.height}" ` +
-  `loading="${loading}" decoding="async" alt="" data-i18n-alt="${altKey}"></picture>`;
+// Every photo's alt text lives in the dictionaries as "photo.<id>.alt" (3 languages);
+// syncText() fails the build if the Russian key is missing.
+const picture = (group, photo) =>
+  `<picture><source srcset="assets/img/${group}/${photo.id}.webp" type="image/webp">` +
+  `<img src="assets/img/${group}/${photo.id}.jpg" width="${photo.width}" height="${photo.height}" ` +
+  `loading="lazy" decoding="async" alt="" data-i18n-alt="photo.${photo.id}.alt"></picture>`;
 
-// Gallery: thumbnails are buttons that open the lightbox (js/main.js).
-// Without photos: decorative empty frames + a short note (no placeholder text).
-function galleryHtml(gallery) {
-  const photos = readManifest(gallery);
+// A thumbnail is a button that opens the lightbox (js/main.js); data-gallery groups the arrows.
+const photoButton = (group, photo, cls = 'gallery__item') =>
+  `<li class="${cls}"><button type="button" class="gallery__open" data-gallery="${group}">` +
+  `${picture(group, photo)}</button></li>`;
+
+// Gallery: grid of photos, or decorative empty frames + a short note when there are none.
+function galleryHtml(group) {
+  const photos = readManifest(group);
   if (!photos.length) {
     return `<div class="gallery__empty">
             <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
-            <p data-i18n="gallery.${gallery}.empty"></p>
+            <p data-i18n="gallery.${group}.empty"></p>
           </div>`;
   }
-  const items = photos.map((p) =>
-    `<li class="gallery__item"><button type="button" class="gallery__open" data-gallery="${gallery}">` +
-    `${picture(gallery, p, `gallery.${gallery}.${p.id}.alt`, 'lazy')}</button></li>`);
-  return `<ul class="gallery__grid">\n            ${items.join('\n            ')}\n          </ul>`;
+  return `<ul class="gallery__grid">\n            ${photos.map((p) => photoButton(group, p)).join('\n            ')}\n          </ul>`;
+}
+
+// Photo strip inside a content block (mountains feature, Karniznyi story, education).
+function stripHtml(group) {
+  const photos = readManifest(group);
+  if (!photos.length) return '';
+  return `<ul class="photo-strip photo-strip--${photos.length}">\n            ` +
+    `${photos.map((p) => photoButton(group, p, 'photo-strip__item')).join('\n            ')}\n          </ul>`;
 }
 
 function portraitHtml() {
@@ -208,7 +219,7 @@ function portraitHtml() {
               <svg class="icon" focusable="false"><use href="#i-mountain"></use></svg>
             </div>`;
   }
-  return `<figure class="portrait">${picture('portrait', photo, 'about.portrait.alt', 'lazy')}</figure>`;
+  return `<figure class="portrait">${picture('portrait', photo)}</figure>`;
 }
 
 function build() {
@@ -226,6 +237,7 @@ function build() {
     html = inject(html, 'shared-footer', fill(footer));
     html = inject(html, 'hero-svg', hero);
     html = inject(html, 'portrait', portraitHtml());
+    for (const group of ['education', 'mountains', 'karniznyi']) html = inject(html, `photos-${group}`, stripHtml(group));
     html = inject(html, 'gallery-trails', galleryHtml('trails'));
     html = inject(html, 'gallery-stars', galleryHtml('stars'));
     html = syncText(html, ru, file);

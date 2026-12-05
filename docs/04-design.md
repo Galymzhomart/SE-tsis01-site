@@ -14,7 +14,7 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
    #top      #education   #subjects   #projects   #hobbies   #plans     #contact
    Almaty →  Medeu     →  Big Almaty → Big Almaty → Pik      → Karniznyi → Base-camp
    ≈850 m    ≈1690 m      Lake ≈2510   Peak ≈3680   Turist     (next       radio
-                                                    ≈3954 m    summit)
+                                                    ≈3965 m    summit)
                                                     (record)   ≈4075 m
                                 │
             footer on every page ├──► privacy.html  (privacy statement)
@@ -61,7 +61,7 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
 │┃ │ ┌──────────────┐ ┌──────────────┐   Skills: [chip][chip][chip]           │  2 cols + chips
 │┃ │ │project + link│ │project + link│                                        │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
-│┃ │ ⛺ Camp 4 · Pik Turist ≈3954 m (record)                                 │  HOBBIES
+│┃ │ ⛺ Camp 4 · Pik Turist ≈3965 m (record)                                 │  HOBBIES
 │┃ │ hobbies text │ achievements │ extracurricular                            │
 │┃ │ [photo] [photo] [photo]  ← gallery "from the routes"                    │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
@@ -276,7 +276,7 @@ Motion: reveal on scroll, gentle parallax of ridges, drifting fog — all disabl
 
 ### DD-05 — Monotonic altitude route on the owner's real summits
 Section order follows the assignment's content list; camps are the owner's real route so the altitude indicator only grows:
-Almaty ≈850 → Medeu ≈1690 → Big Almaty Lake ≈2510 → Big Almaty Peak ≈3680 → Pik Turist ≈3954 (personal record) →
+Almaty ≈850 → Medeu ≈1690 → Big Almaty Lake ≈2510 → Big Almaty Peak ≈3680 → Pik Turist ≈3965 (personal record) →
 Karniznyi ≈4075 (the next summit, turned back ≈200 m below the top). Trade-off: the summit section is a goal, not an achievement —
 stated explicitly on the page so the metaphor is not a false claim.
 

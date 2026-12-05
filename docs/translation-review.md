@@ -24,7 +24,7 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 | K-12 | `peaks.kumbel` | Күмбел шыңы | Spelling "Күмбел" vs "Кумбель". | TODO(user) |
 | K-13 | `peaks.extra` | Малыш шыңы, Үш ағайынды шыңы | "Три брата" → "Үш ағайынды"? | TODO(user) |
 | K-14 | `peaks.done` | бағындырылды | Shown after "5 / 5" — or "өтілді"? | TODO(user) |
-| K-15 | `mountains.p2` | ағаммен бірге | "с братом" — older brother (аға) or younger (іні)? The profile does not say. | TODO(user) |
+| K-15 | `mountains.p2` | інімен бірге | Younger brother → «інімен» (RU «с младшим братом», EN «my younger brother»). | ✔ owner, 05.12.2026 |
 | K-16 | `mountains.favorites` | Терра алаңы, Көкжайлау, Лесная сказка | Kazakh names of "поляна Терра" and "Лесная сказка" — keep Russian name or translate? | TODO(user) |
 | K-17 | `mountains.quote` | …ұл мен қыз деп бөлінбейді… жүрекжарды сөйлесу… | The quote is the owner's own words — please rewrite it the way you would say it. | TODO(user) |
 | K-18 | `story.p1`, `story.p2` | …ұйқысыз және түнемей…; Әрі қарай жүргенде, түсу одан да ұзаққа созылар еді. | Conditional mood and "без ночёвки" phrasing. | TODO(user) |
@@ -34,6 +34,7 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 | K-22 | `camp.contact` | Базалық лагерьмен байланыс | Metaphor — natural in Kazakh? | TODO(user) |
 | K-23 | `notfound.title` | Сіз соқпақтан адасып кеттіңіз | "Вы сошли с тропы" — "соқпақ" vs "сүрлеу"? | TODO(user) |
 | K-24 | `privacy.*` | (whole page) | Formal register for the privacy statement. | TODO(user) |
+| K-26 | `photo.*.alt` (13 keys) | Alt texts of the photos | Written from the owner's descriptions in `content/photos.md` — check place names (e.g. «Сәтбаев (Советов) шыңы»). | TODO(user) |
 | K-25 | `alt.subjects`, `alt.projects` | ҮАК, ҮАШ | Abbreviations for the altimeter label — understandable, or use full names? | TODO(user) |
 
 ## English — phrases to check

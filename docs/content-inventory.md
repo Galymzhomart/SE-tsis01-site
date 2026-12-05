@@ -44,9 +44,9 @@ KK review list for the owner (native speaker): `docs/translation-review.md`. TOD
 | A-04 | Favicon | SVG | Drawn for this site | Site author | MIT | done |
 | A-05 | Font "Unbounded" (headings) | Web font (CDN) | Google Fonts | The Unbounded Project Authors | SIL OFL 1.1 | done — `cyrillic-ext` verified |
 | A-06 | Font "Manrope" (body) | Web font (CDN) | Google Fonts | The Manrope Project Authors (Mikhail Sharanda) | SIL OFL 1.1 | done — `cyrillic-ext` verified |
-| A-07 | Portrait | JPEG + WebP | Owner's photo → `assets/img/raw/portrait/` → `scripts/process-photos.js` | Owner | © Owner, all rights reserved | waiting for photo (decorative frame shown) |
-| A-08 | Gallery "From the trails" (landscapes only) | JPEG + WebP | Owner's photos → `raw/trails/` | Owner | © Owner, all rights reserved | waiting for photos (decorative frames shown) |
-| A-09 | Gallery "Stars over Alatau" (night sky, phone long exposure) | JPEG + WebP | Owner's photos → `raw/stars/` | Owner | © Owner, all rights reserved | waiting for photos (decorative frames shown) |
+| A-07 | 13 personal photos (see section D) | JPEG + WebP | Taken by the owner (or of the owner on his phone) — `content/photos.md`, processed by `scripts/process-photos.js` from `content/photos.json` | Owner (Galymzhomart Bekmuratov) | © Owner, all rights reserved | published |
+| A-08 | Photo #2 Kok-Zhailau | — | Owner | Owner | — | withheld: a person seen from behind is not mentioned in the description — owner to confirm it is him |
+| A-09 | Photo #15 with the younger brother (Bukreev Peak) | — | Owner | Owner + brother | — | withheld: brother's consent pending (docs/03 §4) |
 | A-10 | Photos with other people | — | — | — | Not published by owner's decision (profile §7) | omitted |
 | A-11 | `sharp` 0.33.5 (dev only, not shipped) | npm package | npmjs.com | Lovell Fuller & contributors | Apache-2.0 | used by `process-photos.js` |
 | A-12 | `http-server` 14.1.1 (dev only, via npx) | npm package | npmjs.com | http-party | MIT | used for local preview |
@@ -67,7 +67,7 @@ All values are written with "≈". Checked on 05.12.2026.
 | Education | Medeu | 1 690 m | High | Wikipedia "Medeu" |
 | Subjects | Big Almaty Lake | 2 510 m | High | Wikipedia "Big Almaty Lake" |
 | Projects & skills | Big Almaty Peak | 3 680 m | High (one source: 3 681 m) | [tripster.ru](https://experience.tripster.ru/experience/88051/), [sxodim.com](https://sxodim.com/almaty/event/tur-voshozhdenie-na-bolshoy-almatinskiy-pik-i-bao), [advantour.com](https://www.advantour.com/rus/kazakhstan/almaty/big-almaty-lake.htm) |
-| Hobbies & achievements | Pik Turist (owner's record) | **3 954 m** | Medium — profile says ≈ 3 965 m; every source found says 3 954 m, so the sourced value is used. TODO(user): confirm. | [sxodim.com](https://sxodim.com/almaty/event/pohod-na-pik-turist), [wikiloc](https://es.wikiloc.com/waypoints/ViHgfi/pik-turist) |
+| Hobbies & achievements | Pik Turist (owner's record) | **3 965 m** | High for the site: 3965 m — the sign on the summit (owner's photo #5, `IMG_5564`, sign reads "Turis şyñy / Пик Турист / Tourist peak / 3965 м", published as `peak-turist-me`). Online sources give ≈ 3 954 m. | Owner's photo #5; online: [sxodim.com](https://sxodim.com/almaty/event/pohod-na-pik-turist), [wikiloc](https://es.wikiloc.com/waypoints/ViHgfi/pik-turist) (≈ 3 954 m) |
 | Plans (next summit) | Bauyrzhan Momyshuly Peak (Karniznyi) | 4 075 m | High | [adrenalinicsilence.kz](https://adrenalinicsilence.kz/en/portfolio-archive/karniznaya-mount-4075-m/), [sxodim.com](https://sxodim.com/almaty/event/voshozhdenie-na-pik-karniznyy) |
 | Contact | "Radio to base camp" | — | — | — |
 
@@ -81,7 +81,33 @@ Peaks in "My 15 peaks of Alatau" (shown with ≈):
 | Chimbulachka Peak | 3 450 m | Owner (profile §6) — not independently verified |
 | Big Almaty Peak | 3 680 m | Verified (see above) |
 | Titov Peak | 3 871 m | Owner (profile §6) — not independently verified |
-| Pik Turist | 3 954 m | Verified (see above) |
+| Pik Turist | 3 965 m | Summit sign on owner's photo #5 (online sources: ≈ 3 954 m) |
 
 Change log: CP1 draft used Shymbulak and Talgar Pass/Peak; CP2 swapped camps for a monotonic altitude; CP4 replaced the route
 with the owner's real summits (Big Almaty Peak, Pik Turist, Karniznyi).
+
+## D. Photos (source: `content/photos.md`, mapping: `content/photos.json`)
+
+All photos: owner and copyright — Galymzhomart Bekmuratov. Processed 05.12.2026: auto-rotated, longest side ≤ 1600 px
+(portrait 800 px), WebP + JPEG ≤ 200 KB, all metadata removed (EXIF incl. GPS, date, device; script verifies 0 bytes left).
+Every photo was checked visually for other people, car plates and documents.
+
+| # | Raw file (real name) | Published id | Placement | People / privacy check | Status |
+|---|---|---|---|---|---|
+| 1 | IMG_0746.JPG | peak-malysh-me | Mountains block | Owner from behind | published |
+| 2 | IMG_3520.JPG | kok-zhailau | (Trails gallery) | Person from behind, not mentioned in the description | **withheld** — owner to confirm |
+| 3 | IMG_5459.JPG | kosmostation-serpentine | Trails gallery | Buildings far away, no people visible | published |
+| 4 | IMG_5480.JPG | bao-pipe-city-sunset | Trails gallery | No people | published |
+| 5 | IMG_5564.JPG | peak-turist-me | Mountains block (main) | Owner; summit sign "3965 м" = altitude source | published |
+| 6 | IMG_20260414_065840.jpg | mountains-near-university | Education | A passer-by in the park (bottom-left) → bottom 25 % cropped | published (cropped) |
+| 7 | IMG_20260627_155024.jpg | portrait-bao-raincoat | About — main portrait | Owner; a car far away, plate unreadable | published |
+| 8 | IMG_20260826_211803.jpg | titov-night-stars | Stars gallery | No people | published |
+| 9 | IMG_20260920_165227.jpg | lesnaya-skazka-waterfall | Trails gallery | No people | published |
+| 10 | IMG_20261018_033619.jpg | bao-starry-sky | Stars gallery | No people | published |
+| 11 | IMG_20261018_045929.jpg | karniznyi-night-start | Karniznyi story | No people | published |
+| 12 | IMG_20261018_084548.jpg | karniznyi-satpaev-view | Karniznyi story | No people | published |
+| 13 | IMG_20261018_085832.jpg | karniznyi-selfie | Karniznyi story | Owner (selfie) | published |
+| 14 | IMG_20261019_142958.jpg | bao-pipe-glowing-peak | Stars gallery (first) | No people visible | published |
+| 15 | Букреева1-18.jpeg (dictated as "Букреева 1-18.jpg") | bukreev-with-brother | — | Owner + younger brother | **withheld** — consent pending |
+
+Name check: files #1–#5 and #11 have upper-case `.JPG` (dictated `.jpg`) — same files; #15 differs in name (no space) and extension (`.jpeg`).

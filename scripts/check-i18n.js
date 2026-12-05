@@ -18,7 +18,7 @@ const HTML = ['index.html', 'privacy.html', '404.html', 'partials/header.html', 
 const JS_KEYS = [
   'nav.close', 'unit.m', 'form.mail.subject', 'form.status.invalid', 'form.status.opening',
   'form.error.nameRequired', 'form.error.nameLong', 'form.error.emailRequired', 'form.error.emailInvalid',
-  'form.error.messageShort', 'form.error.messageLong', 'about.portrait.alt',
+  'form.error.messageShort', 'form.error.messageLong',
   'gallery.trails.empty', 'gallery.stars.empty'
 ];
 
@@ -52,7 +52,7 @@ for (const file of HTML) {
   }
 }
 for (const key of allKeys) {
-  if (!used.has(key) && !key.startsWith('gallery.trails.') && !key.startsWith('gallery.stars.')) {
+  if (!used.has(key)) {
     warnings.push(`unused   ${key}`);
   }
 }

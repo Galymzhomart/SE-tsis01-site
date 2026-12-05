@@ -139,9 +139,7 @@
           </div>
           <aside class="about__aside reveal">
             <!-- portrait:start -->
-  <div class="portrait portrait--empty" aria-hidden="true">
-              <svg class="icon" focusable="false"><use href="#i-mountain"></use></svg>
-            </div>
+  <figure class="portrait"><picture><source srcset="assets/img/portrait/portrait-bao-raincoat.webp" type="image/webp"><img src="assets/img/portrait/portrait-bao-raincoat.jpg" width="450" height="800" loading="lazy" decoding="async" alt="Галымжомарт в жёлтом дождевике на подъёме к Большому Алматинскому озеру смотрит на пейзаж; позади ели и горы" data-i18n-alt="photo.portrait-bao-raincoat.alt"></picture></figure>
   <!-- portrait:end -->
             <div class="facts">
               <h3 class="facts__title" data-i18n="facts.title">Коротко</h3>
@@ -150,7 +148,7 @@
                 <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg><span data-i18n="facts.study">КБТУ · Information Systems · 3 курс</span></li>
                 <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span data-i18n="facts.langs">ҚАЗ · РУС · ENG</span></li>
                 <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg><span data-i18n="facts.peaks">7 из 15 вершин Алатау</span></li>
-                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg><span><span data-i18n="facts.record">Рекорд — пик Турист</span> · ≈ 3 954 <span data-i18n="unit.m">м</span></span></li>
+                <li class="facts__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg><span><span data-i18n="facts.record">Рекорд — пик Турист</span> · ≈ 3 965 <span data-i18n="unit.m">м</span></span></li>
               </ul>
             </div>
           </aside>
@@ -169,6 +167,7 @@
           </p>
           <h2 class="camp__title" id="education-title" data-i18n="edu.title">Образование</h2>
         </div>
+        <div class="edu">
         <!-- Chronological, top to bottom — like a trail going up. -->
         <ol class="trail">
           <li class="trail__item reveal">
@@ -188,6 +187,15 @@
             <p data-i18n="edu.kbtu.text">Выбрал Information Systems, чтобы сфокусироваться на программировании и прикладных IT-системах.</p>
           </li>
         </ol>
+        <figure class="edu__photo reveal">
+          <!-- photos-education:start -->
+  <ul class="photo-strip photo-strip--1">
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="education"><picture><source srcset="assets/img/education/mountains-near-university.webp" type="image/webp"><img src="assets/img/education/mountains-near-university.jpg" width="1200" height="1195" loading="lazy" decoding="async" alt="Заснеженные горы утром — вид из города рядом с университетом" data-i18n-alt="photo.mountains-near-university.alt"></picture></button></li>
+          </ul>
+  <!-- photos-education:end -->
+          <figcaption data-i18n="edu.photo.caption">Горы утром — вид рядом с университетом.</figcaption>
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -327,14 +335,14 @@
       </div>
     </section>
 
-    <!-- ===== Mountains, hobbies & achievements — Pik Turist ≈3954 m (personal record) ===== -->
-    <section class="camp camp--hobbies" id="hobbies" data-camp="alt.hobbies" data-alt="3954" aria-labelledby="hobbies-title">
+    <!-- ===== Mountains, hobbies & achievements — Pik Turist ≈3965 m (personal record) ===== -->
+    <section class="camp camp--hobbies" id="hobbies" data-camp="alt.hobbies" data-alt="3965" aria-labelledby="hobbies-title">
       <div class="container">
         <div class="camp__head reveal">
           <p class="camp-badge">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg>
             <span data-i18n="camp.hobbies">Лагерь IV · пик Турист</span>
-            <span class="camp-badge__alt">≈ 3 954 <span data-i18n="unit.m">м</span></span>
+            <span class="camp-badge__alt">≈ 3 965 <span data-i18n="unit.m">м</span></span>
             <span class="camp-badge__note" data-i18n="camp.hobbies.note">мой рекорд</span>
           </p>
           <h2 class="camp__title" id="hobbies-title" data-i18n="hobbies.title">Горы, хобби и достижения</h2>
@@ -342,10 +350,16 @@
 
         <!-- Mountains: the main, full-width block -->
         <article class="feature reveal" aria-labelledby="mountains-title">
+          <!-- photos-mountains:start -->
+  <ul class="photo-strip photo-strip--2">
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-turist-me.webp" type="image/webp"><img src="assets/img/mountains/peak-turist-me.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Галымжомарт на вершине пика Турист рядом с табличкой «Пик Турист, 3965 м», вокруг туман" data-i18n-alt="photo.peak-turist-me.alt"></picture></button></li>
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-malysh-me.webp" type="image/webp"><img src="assets/img/mountains/peak-malysh-me.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Галымжомарт со спины на пике Малыш: деревянная скамья с надписью «Малыш 3820 м» и заснеженные горы в облаках" data-i18n-alt="photo.peak-malysh-me.alt"></picture></button></li>
+          </ul>
+  <!-- photos-mountains:end -->
           <div class="feature__story">
             <h3 class="feature__title" id="mountains-title" data-i18n="mountains.title">Как я пришёл в горы</h3>
             <p data-i18n="mountains.p1">Около трёх лет назад, в 11 классе, в день первого снега в Алматы, после подготовительных курсов мне захотелось в горы. Я пошёл от Медеу и поднялся до Горельника — и мне очень понравилось.</p>
-            <p data-i18n="mountains.p2">Тем же летом, после 11 класса, мы с братом сходили на Большое Алматинское озеро.</p>
+            <p data-i18n="mountains.p2">Тем же летом, после 11 класса, мы с младшим братом сходили на Большое Алматинское озеро.</p>
             <p data-i18n="mountains.favorites">Любимые места — за красоту и атмосферу: Большое Алматинское озеро, поляна Терра, Кок-Жайляу и Лесная сказка.</p>
             <p data-i18n="mountains.best">Лучшие моменты в горах — разговоры с друзьями по душам во время восхождения.</p>
           </div>
@@ -377,7 +391,7 @@
               <div class="peaks__bar" aria-hidden="true"><span class="peaks__fill peaks__fill--2"></span></div>
               <ul class="peaks__list">
                 <li><span data-i18n="peaks.titov">Пик Титова</span><span class="peaks__alt">≈ 3 871 <span data-i18n="unit.m">м</span></span></li>
-                <li class="peaks__record"><span data-i18n="peaks.turist">Пик Турист — моя самая высокая вершина</span><span class="peaks__alt">≈ 3 954 <span data-i18n="unit.m">м</span></span></li>
+                <li class="peaks__record"><span data-i18n="peaks.turist">Пик Турист — моя самая высокая вершина</span><span class="peaks__alt">≈ 3 965 <span data-i18n="unit.m">м</span></span></li>
               </ul>
             </div>
 
@@ -409,6 +423,13 @@
             <p data-i18n="story.p1">Пик Бауыржана Момышулы, его ещё называют Карнизным. Мы шли около 20 часов — без сна и без ночёвки — и развернулись примерно в 200 метрах от вершины.</p>
             <p data-i18n="story.p2">В горах силы нужно рассчитывать не только на подъём, но и на спуск. Если бы мы пошли дальше, спуск занял бы ещё больше времени. Повернуть назад было осознанным решением.</p>
             <p class="story__accent" data-i18n="story.p3">Карнизный — моя следующая цель. Я вернусь.</p>
+            <!-- photos-karniznyi:start -->
+  <ul class="photo-strip photo-strip--3">
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-night-start.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-night-start.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Начало восхождения на Карнизный: после старта в 2 часа ночи, дальше Большого Алматинского озера — заснеженные горы под звёздами" data-i18n-alt="photo.karniznyi-night-start.alt"></picture></button></li>
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-satpaev-view.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-satpaev-view.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Вид на пик Сатпаева (Советов) по пути на Карнизный" data-i18n-alt="photo.karniznyi-satpaev-view.alt"></picture></button></li>
+            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-selfie.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-selfie.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Селфи Галымжомарта по пути на Карнизный на фоне заснеженных вершин" data-i18n-alt="photo.karniznyi-selfie.alt"></picture></button></li>
+          </ul>
+  <!-- photos-karniznyi:end -->
             <a class="btn btn--ghost" href="#plans">
               <span data-i18n="story.link">Следующая вершина — в «Планах»</span>
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
@@ -455,10 +476,11 @@
           <h3 class="gallery__title" data-i18n="gallery.trails.title">С маршрутов</h3>
           <p class="camp__lead" data-i18n="gallery.trails.lead">Горы и природа с моих походов — только пейзажи, без людей.</p>
           <!-- gallery-trails:start -->
-  <div class="gallery__empty">
-            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
-            <p data-i18n="gallery.trails.empty">Фотографии с маршрутов скоро появятся здесь.</p>
-          </div>
+  <ul class="gallery__grid">
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/kosmostation-serpentine.webp" type="image/webp"><img src="assets/img/trails/kosmostation-serpentine.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Серпантин на спуске от Космостанции к Большому Алматинскому озеру, горы в вечернем свете" data-i18n-alt="photo.kosmostation-serpentine.alt"></picture></button></li>
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/bao-pipe-city-sunset.webp" type="image/webp"><img src="assets/img/trails/bao-pipe-city-sunset.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="На трубе при спуске с Большого Алматинского озера: силуэты гор, вдали огни города и закат" data-i18n-alt="photo.bao-pipe-city-sunset.alt"></picture></button></li>
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/lesnaya-skazka-waterfall.webp" type="image/webp"><img src="assets/img/trails/lesnaya-skazka-waterfall.jpg" width="765" height="1360" loading="lazy" decoding="async" alt="Небольшой водопад в Лесной сказке" data-i18n-alt="photo.lesnaya-skazka-waterfall.alt"></picture></button></li>
+          </ul>
   <!-- gallery-trails:end -->
         </div>
 
@@ -466,10 +488,11 @@
           <h3 class="gallery__title" data-i18n="gallery.stars.title">Звёзды над Алатау</h3>
           <p class="camp__lead" data-i18n="gallery.stars.lead">Ночное небо над горами, снятое на телефон с выдержкой от 20 секунд до минуты. Только мои кадры и пейзажи — людей на фото я не публикую.</p>
           <!-- gallery-stars:start -->
-  <div class="gallery__empty">
-            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
-            <p data-i18n="gallery.stars.empty">Ночные кадры появятся здесь после следующего выхода в горы.</p>
-          </div>
+  <ul class="gallery__grid">
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-pipe-glowing-peak.webp" type="image/webp"><img src="assets/img/stars/bao-pipe-glowing-peak.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Ночь в походе на Большое Алматинское озеро: звёзды, труба и гора, которая будто светится" data-i18n-alt="photo.bao-pipe-glowing-peak.alt"></picture></button></li>
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/titov-night-stars.webp" type="image/webp"><img src="assets/img/stars/titov-night-stars.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Скалистые горы под звёздным небом в походе на пик Титова" data-i18n-alt="photo.titov-night-stars.alt"></picture></button></li>
+            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-starry-sky.webp" type="image/webp"><img src="assets/img/stars/bao-starry-sky.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Звёздное небо в районе Большого Алматинского озера, внизу силуэты елей" data-i18n-alt="photo.bao-starry-sky.alt"></picture></button></li>
+          </ul>
   <!-- gallery-stars:end -->
         </div>
       </div>
