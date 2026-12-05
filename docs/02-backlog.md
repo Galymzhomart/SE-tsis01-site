@@ -1,4 +1,4 @@
-# 02 — Product Backlog and Iteration Plan
+done |done |done |done |done |done |# 02 — Product Backlog and Iteration Plan
 
 Prioritisation: **MoSCoW** (Must / Should / Could / Won't). Estimates in hours (h) for one developer + AI assistant.
 Status values: `todo` · `in progress` · `done` · `dropped`.
@@ -10,12 +10,12 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 | B-01 | Requirements, risks, user stories, AC | T1 | Must | 0.3 h | 1 | done |
 | B-02 | Privacy & ethics review, content inventory, profile template | T2 | Must | 0.2 h | 1 | done |
 | B-03 | Sitemap, wireframes, architecture, UML (Mermaid), design decisions | T3 | Must | 0.3 h | 1 | done |
-| B-04 | Page skeleton: semantic HTML for index / privacy / 404, header, nav, footer, skip link | FR-01, FR-12, NFR-03 | Must | 0.3 h | 1 | todo |
-| B-05 | Design system: CSS tokens, typography (Kazakh-safe fonts), layout, "Alatau" hero SVG | NFR-01, NFR-07 | Must | 0.4 h | 1 | todo |
-| B-06 | Content sections from `content/profile.md` (RU first) | FR-04 – FR-08 | Must | 0.3 h | 1 | todo |
-| B-07 | i18n engine (`js/i18n.js`) + RU dictionary + KK/EN skeleton | FR-02, FR-03 | Must | 0.3 h | 1 | todo |
-| B-08 | Contact form with validation + `mailto:` + professional links | FR-09, FR-10 | Must | 0.2 h | 1 | todo |
-| B-09 | Privacy page and custom 404 | FR-11, FR-13 | Must | 0.1 h | 1 | todo |
+| B-04 | Page skeleton: semantic HTML for index / privacy / 404, header, nav, footer, skip link | FR-01, FR-12, NFR-03 | Must | 0.3 h | 1 | done |
+| B-05 | Design system: CSS tokens, typography (Kazakh-safe fonts), layout, "Alatau" hero SVG | NFR-01, NFR-07 | Must | 0.4 h | 1 | done |
+| B-06 | Content sections from `content/profile.md` (RU first) | FR-04 – FR-08 | Must | 0.3 h | 1 | done |
+| B-07 | i18n engine (`js/i18n.js`) + RU dictionary + KK/EN skeleton | FR-02, FR-03 | Must | 0.3 h | 1 | done |
+| B-08 | Contact form with validation + `mailto:` + professional links | FR-09, FR-10 | Must | 0.2 h | 1 | done |
+| B-09 | Privacy page and custom 404 | FR-11, FR-13 | Must | 0.1 h | 1 | done |
 | B-10 | Complete KK and EN dictionaries + translation review list | FR-02, NFR-09 | Must | 0.4 h | 2 | todo |
 | B-11 | `scripts/check-i18n.js` key-parity check | NFR-07 | Must | 0.1 h | 2 | todo |
 | B-12 | Photo pipeline: resize, WebP + JPEG, strip EXIF (sharp) | FR-07, NFR-04, NFR-06 | Must | 0.2 h | 2 | todo |

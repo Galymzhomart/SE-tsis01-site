@@ -1,0 +1,14 @@
+{
+  "name": "alatau-personal-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three-language (KK/RU/EN) static personal website — Software Engineering TSIS #01, KBTU",
+  "license": "MIT",
+  "scripts": {
+    "serve": "npx -y http-server@14.1.1 -p 8000 -c-1",
+    "build": "node scripts/build-html.js",
+    "check:build": "node scripts/build-html.js --check",
+    "check:contrast": "node scripts/check-contrast.js",
+    "diagrams": "node scripts/render-diagrams.js"
+  }
+}

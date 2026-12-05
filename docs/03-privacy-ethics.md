@@ -34,6 +34,22 @@ Legend: **Public** — shown on the website · **Private** — known to the auth
 | P-22 | Hosting / GitHub / e-mail account credentials | Private (secret) | Never in the repository or submission (assignment rule). |
 | P-23 | Personal social media (Instagram, VK, etc.) | Omitted | Not professional; increases exposure. |
 
+### 1.1 Facts disclosed during the profile interview but deliberately omitted
+Source: `content/profile.md` → "Omitted on purpose" (interview with Claude, 05.12.2026). These are never used on the site.
+
+| # | Fact | Class | Reason |
+|---|---|---|---|
+| O-01 | UNT (ЕНТ) scores, mock-UNT mathematics result | Omitted | Exam results = grades (forbidden). Replaced by the qualitative statement "mathematics was a strong side". |
+| O-02 | Micro-district of the school | Omitted | Together with the school name it reveals the approximate home area. |
+| O-03 | Relocation, pandemic period | Omitted | Personal, unrelated to the site's purpose. |
+| O-04 | Story about a friend and his university | Omitted | Information about another person without consent. |
+| O-05 | Scholarship, how exams were passed | Omitted | Indirectly reveals grades. |
+| O-06 | Links to team GitHub repositories | Omitted | Shared work of a team; no consent from all members. Only the owner's role is described. |
+| O-07 | Kindergartens, dates | Omitted | Not needed for the site's purpose. |
+
+Published facts added from the profile: name story (given by paternal grandmother), born and raised in Almaty (city level),
+personality description, Gymnasium №172 (graduation) and Gymnasium №59 (until grade 8) — school names only, no districts.
+
 ## 2. Privacy and ethical risk assessment
 
 | Risk | Description | Likelihood | Impact | Controls in this project |

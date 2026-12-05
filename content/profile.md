@@ -1,82 +1,86 @@
 # Profile — single source of truth for facts about me
 
-> Rules:
-> - The AI agent may use ONLY facts written in this file. Anything missing stays `TODO(user)` on the site.
-> - Write each fact in the language you prefer (RU is fine) — translations are produced from here and reviewed in `docs/translation-review.md`.
-> - Do NOT write here: phone, home address, grades/GPA, ID/IIN, date of birth, documents. They will never be published.
-> - Replace every `TODO(user)` you want to fill. Delete lines you do not want published (or write `omit`).
-> - The "Publish?" column: `yes` = public on the site, `no` = keep private (not used).
+> Rules for the AI agent:
+> - Use ONLY facts written in this file. Anything marked `TODO(user)` stays as a visible TODO on the site until I fill it.
+> - Facts are written in Russian; translations (KK/EN) are produced from here and reviewed in `docs/translation-review.md`.
+> - Section "Omitted on purpose" lists things I told the AI but decided NOT to publish — use it for the privacy table in `docs/03-privacy-ethics.md`, never on the site.
+> - Source: interview with Claude (separate chat), 05.12.2026, voice answers transcribed.
 
-## 1. Identity
-| Field | Value | Publish? |
+---
+
+## 1. Имя и представление
+- Имя на сайте (RU): Галымжомарт Бекмуратов
+- Имя на сайте (EN, латиница): Galymzhomart Bekmuratov
+- Имя на сайте (KK): TODO(user) — подтвердить казахское написание
+- История имени (можно публиковать): имя мне дала бабушка со стороны папы.
+- Город: Алматы — родился и вырос здесь.
+- Tagline (черновик, одна строка для hero): «Студент Information Systems в КБТУ. Учусь строить ML-решения — и хожу в горы Алатау.»
+- Характер: я не интроверт и не экстраверт, а что-то между — «среди интровертов я экстраверт, а среди экстравертов быстро трачу энергию и становлюсь интровертом».
+- Что помогает думать: веду заметки в блокноте — так мысли в голове складываются по порядку.
+
+## 2. Образование
+- Университет: КБТУ (Казахстанско-Британский технический университет), Школа информационных технологий и инженерии (ШИТиИ / SITE).
+- Специальность: Information Systems, 3 курс.
+- Почему IS: хотел сфокусироваться на программировании и прикладных IT-системах.
+- Школа (выпуск): Гимназия №172, Алматы.
+- Ранее (до 8 класса): Гимназия №59, Алматы. (можно публиковать, опционально)
+- Сильная сторона со школы: математика (БЕЗ баллов и цифр).
+
+## 3. Пройденные предметы (учебное портфолио) — точные формулировки, без оценок
+- Базы данных — понравился больше всего; на его основе сделал командный проект GYM Booking System (тимлид).
+- Объектно-ориентированное программирование (ООП) — очень понравился. Язык: TODO(user) — подтвердить (JavaScript?). Также делал UML-диаграммы (use case, class).
+- Веб-разработка — Angular (frontend) + Django REST (backend); курс, на котором копнули глубже всего.
+- Machine Learning — нравится, потому что тесно связан с математикой; это моё будущее направление.
+- Алгоритмы и структуры данных (ADS) — сложный, но полезный курс.
+
+## 4. Проекты (все командные — указываю только СВОЮ роль, ссылки на командные репозитории НЕ публикуем)
+1. **GYM Booking System** — командный проект по курсу «Базы данных». Система бронирования персональных тренировок в спортзале.
+   Моя роль: тимлид. Продумал, каким должен быть сайт и как части будут сочетаться; разделил задачи между командой; сам собрал проект целиком и исправлял ошибки с помощью ИИ.
+   Подход: AI-assisted разработка — ИИ помогает анализировать, планировать и писать код, я направляю, проверяю и собираю.
+2. **Сервис идей для свиданий** — командный веб-проект (Angular + Django REST), по идее похож на купонный сервис, но для пар: пара вводит свои вкусы — сервис рекомендует, где и как провести свидание.
+   Моя роль: TODO(user)
+3. **ML: прогноз по банковскому датасету** (в процессе, командный учебный проект) — модель классификации предсказывает, возьмёт ли клиент банка кредит.
+   Моя роль: TODO(user) (можно оставить общим: «участник команды»)
+4. **Этот сайт («Алатау»)** — личный проект, сделан с помощью Claude Code (vibe coding) в рамках курса Software Engineering. Ссылка на GitHub: публиковать МОЖНО (TODO(user) — URL после создания репозитория).
+
+## 5. Навыки (без «экспертных» уровней — честно)
+- Языки и технологии: Python, pandas, SQL, JavaScript, HTML/CSS, Angular, Django REST, Git, Excel
+- Подходы: UML (use case, class diagrams), работа с базами данных, AI-assisted разработка (Claude, ChatGPT), координация команды
+- Сейчас прокачиваю: Python, pandas, SQL, Git — хочу довести до сильного уровня; машинное обучение.
+- Языки: русский (свободно), казахский TODO(user) (уровень?), английский — B1
+
+## 6. Хобби и интересы
+- Горы — хожу в горы Алматы (Заилийский Алатау). Подробности: TODO(user) — любимые места/маршруты, история, как начал.
+- Фотография — люблю фотографировать. Что снимаю: TODO(user)
+- Музыка — меломан. Любимые жанры/исполнители: TODO(user) (опционально)
+- Блокнот и заметки — так организую мысли.
+- Спорт — занимался волейболом; планирую начать ходить в зал.
+
+## 7. Достижения и внеучебное
+- Тимлид командного проекта GYM Booking System.
+- TODO(user) — другие достижения / внеучебная активность / опыт работы (если хочу публиковать)
+
+## 8. Планы на будущее
+- TODO(user) — подтвердить в интервью (направление: ML; формат работы; ближайшие цели)
+
+## 9. Контакты (только профессиональные)
+- Email для сайта: TODO(user) — отдельный публичный/учебный email, НЕ личный основной
+- GitHub: TODO(user)
+- LinkedIn: TODO(user) (если есть)
+- Телефон, адрес, соцсети с личной жизнью — НЕ публикуем.
+
+## 10. Фото
+- TODO(user) — положу в `assets/img/raw/` позже. На фото только я и пейзажи; если есть другие люди — их не публикуем без согласия.
+
+---
+
+## Omitted on purpose (для privacy-таблицы, НЕ для сайта)
+| Факт | Решение | Причина |
 |---|---|---|
-| Full name as shown on the site (e.g. "Aidos Serikbayev") | TODO(user) | yes |
-| Name in Kazakh spelling (if different) | TODO(user) | yes |
-| Name in Russian spelling (if different) | TODO(user) | yes |
-| One-line tagline (who you are, ≤ 15 words) | TODO(user) | yes |
-| Short intro (2–4 sentences about yourself) | TODO(user) | yes |
-| City to show (city only, e.g. "Almaty") or `omit` | TODO(user) | TODO(user) |
-| Hero photo of yourself? (file name in `assets/img/raw/` or `none`) | TODO(user) | TODO(user) |
-
-## 2. Education
-| Field | Value | Publish? |
-|---|---|---|
-| University | Kazakh-British Technical University (KBTU) | yes |
-| Faculty / school (e.g. "School of Information Technology and Engineering") | TODO(user) | yes |
-| Major (exact official name) | Information Systems — TODO(user): confirm exact name | yes |
-| Year of study / years (e.g. "3rd year, 2023–2027") | TODO(user) | yes |
-| Previous high school (name, city) | TODO(user) | yes |
-| High school years (e.g. "2012–2023") or `omit` | TODO(user) | TODO(user) |
-| High school notes (profile class, olympiads…) — only true facts | TODO(user) | TODO(user) |
-
-## 3. Completed subjects / learning portfolio
-List 4–8 completed KBTU subjects. For each: what you learned / built (1–2 sentences). NO grades.
-
-| Subject (official name) | What I learned or built | Link to own work (optional, only if public & safe) |
-|---|---|---|
-| TODO(user) | TODO(user) | |
-| TODO(user) | TODO(user) | |
-| TODO(user) | TODO(user) | |
-| TODO(user) | TODO(user) | |
-
-## 4. Projects and skills
-### Projects (2–4)
-| Project name | What it does / my role | Tech | Public link (GitHub etc.) or `none` |
-|---|---|---|---|
-| TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-
-### Skills (only what you can honestly defend)
-- Programming languages: TODO(user)
-- Frameworks / tools: TODO(user)
-- Spoken languages (and level, e.g. Kazakh — native): TODO(user)
-
-## 5. Hobbies, achievements, extracurricular
-- Mountain hiking: which routes/peaks you actually did (e.g. "Big Almaty Lake, 2024"): TODO(user)
-- Other hobbies: TODO(user)
-- Achievements (certificates, competitions, hackathons — only real, with year): TODO(user)
-- Extracurricular (clubs, volunteering, student organisations): TODO(user)
-
-## 6. Future plans
-- Study plans (e.g. master's degree, area): TODO(user)
-- Career plans (role / field you aim for): TODO(user)
-
-## 7. Contacts (only professional, public channels)
-| Channel | Value | Publish? |
-|---|---|---|
-| Public email for the site (recommended: a separate address, not your main one) | TODO(user) | yes |
-| GitHub URL | TODO(user) | TODO(user) |
-| LinkedIn URL | TODO(user) | TODO(user) |
-| Other (Telegram channel etc.) or `none` | TODO(user) | TODO(user) |
-
-## 8. Photos
-Put original photos into `assets/img/raw/` (this folder is git-ignored; EXIF/GPS is stripped during processing).
-
-| File name in raw/ | What is on it (for alt text) | Other people on it? | Their permission obtained? (yes + how/when) |
-|---|---|---|---|
-| TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-
-## 9. Submission metadata (not shown on the site)
-- Surname and name for the report title (Latin): TODO(user)
-- GitHub repository URL (public): TODO(user)
-- InfinityFree subdomain (after deployment): TODO(user)
+| Баллы ЕНТ, результат пробного ЕНТ по математике | omitted | Задание запрещает публиковать оценки/результаты экзаменов; вместо цифр — «математика — сильная сторона» |
+| Микрорайон школы | omitted | Вместе с названием школы раскрывает примерный район проживания |
+| Переезд, период пандемии | omitted | Личное, не относится к цели сайта |
+| История с другом и его университетом | omitted | Информация о другом человеке, нет его согласия |
+| Стипендия, как сдавал экзамены | omitted | Косвенно раскрывает оценки |
+| Ссылки на командные GitHub-репозитории | omitted | Это общий труд команды; без согласия всех участников не публикуем |
+| Детские сады, даты | omitted | Не нужно для цели сайта |

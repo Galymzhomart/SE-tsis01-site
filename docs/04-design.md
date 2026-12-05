@@ -142,7 +142,8 @@ Layers:
 | Presentation | `css/style.css`, inline SVG | Visual design, responsive layout, animation |
 | Behaviour | `js/i18n.js`, `js/main.js` | Language switching; UI interactions; form validation |
 | Server config | `.htaccess` | 404, headers, caching, (later) HTTPS redirect |
-| Tooling (not deployed) | `scripts/*.js` | i18n key parity, contrast, image processing, link check, release zip |
+| Shared partials (not deployed) | `partials/header.html`, `footer.html`, `icons.svg` | Written once, injected into all pages by `scripts/build-html.js` (removes the DD-01 duplication cost) |
+| Tooling (not deployed) | `scripts/*.js` | HTML pre-render (partials, hero SVG, RU default text), i18n key parity, contrast, image processing, link check, release zip |
 
 ### 3.1 Component structure
 
@@ -170,7 +171,7 @@ Layers:
 - **Header nav** with anchors (`#education`, `#subjects`, …). On `privacy.html` / `404.html` the same labels link to `index.html#…` so the visitor is never lost.
 - **Logo** (mountain mark + name) always returns to `index.html#top`.
 - **Scroll-spy** (IntersectionObserver) marks the active link with `aria-current="true"` and updates the altitude indicator.
-- **"Start the ascent ↓"** in the hero jumps to `#education`.
+- **"Start the ascent ↓"** in the hero jumps to `#about` (first camp after the hero).
 - **Smooth scrolling** via CSS `scroll-behavior: smooth`, disabled under `prefers-reduced-motion`.
 - **Mobile:** burger toggles the nav panel; Esc and link activation close it; focus returns to the burger.
 
