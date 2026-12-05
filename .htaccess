@@ -1,0 +1,53 @@
+# =====================================================================
+#  Alatau personal site — Apache configuration for InfinityFree (htdocs)
+#  Tested locally with scripts/serve-prod.js, which applies the same
+#  "Header always set" lines and the ErrorDocument below.
+# =====================================================================
+
+# --- Encoding and index ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+DirectoryIndex index.html
+Options -Indexes
+
+# --- Custom error page (root-absolute links inside 404.html) ---
+ErrorDocument 404 /404.html
+
+# --- HTTPS redirect ---
+# Enable AFTER the free SSL certificate is issued and active in the InfinityFree
+# control panel (SSL/TLS → certificate status "Active"); otherwise visitors get a
+# redirect loop or a certificate error.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  # No inline scripts or styles; only own files + Google Fonts. mailto: is a navigation, not a fetch.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # Enable together with the HTTPS redirect (browsers remember it for a year):
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# --- Caching of static files (file names are not fingerprinted → short CSS/JS cache) ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+
+# --- Never serve development files if they are uploaded by mistake ---
+<FilesMatch "(^\.|\.(md|json|mmd|log)$|^package(-lock)?\.json$)">
+  Require all denied
+</FilesMatch>

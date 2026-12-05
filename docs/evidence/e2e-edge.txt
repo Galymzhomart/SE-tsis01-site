@@ -1,0 +1,16 @@
+PASS  TC-01  Navigation: every header link reaches its section; links from privacy/404 lead to index sections  — 7 sections reached; privacy/404 nav + logo lead to index
+PASS  TC-02  Language switch KK/RU/EN on index, privacy and 404: all texts, title, meta, alt, aria-label  — 9 page×language combinations, every data-i18n* element equals its dictionary value
+PASS  TC-03  Language detection: browser kk-KZ → kk; choice remembered after reload; ?lang= overrides  — localStorage contains only: lang=en
+PASS  TC-04  Responsive 360/768/1280/1920: no horizontal scroll, body text ≥ 16 px, language selector visible  — 24 combinations (4 widths × 3 pages × 2 languages)
+PASS  TC-05  Mobile burger menu (360 px): aria-expanded, link closes menu, Esc closes and returns focus
+PASS  TC-06  Links: anchors exist, internal files 200, external links new tab + noopener, no failed asset requests  — 16 anchors, 2 internal files, 3 external links checked; 0 failed requests
+PASS  TC-07  Form validation in KK/RU/EN: errors, aria-invalid, focus, re-translation; valid input opens mailto  — 3 languages; mailto recipient g_bekmuratov@kbtu.kz
+PASS  TC-08  Accessibility: skip link first + visible, focus outline, one h1 and no skipped heading levels, alt, button names  — index.html: 15 img with alt; privacy.html: 0 img with alt; 404.html: 0 img with alt
+PASS  TC-09  Keyboard: language buttons, lightbox (Enter, arrows, Tab trap, Esc returns focus)  — EN alt shown: "A night on the hike to Big Almaty Lake: …"
+PASS  TC-10  prefers-reduced-motion: no reveal hiding, no parallax, no animations
+PASS  TC-11  Errors: missing URL → 404 page (status 404) with nav + languages; JS off → RU content + notice; missing dictionary → RU fallback  — 404 status + styled page; no-JS readable; kk.js blocked → stays RU with console warning
+PASS  TC-12  Security: headers from .htaccess, no CSP violations or JS errors, dev files and raw photos forbidden  — CSP without unsafe-*, 5 headers, 5 dev paths → 403, no inline scripts/handlers/styles
+PASS  TC-13  Performance: images ≤ 200 KB with width/height and lazy loading, JS ≤ 30 KB, page weight  — 15 images ok; engine JS 13.7 KB (+ dictionaries); initial load 138 KB incl. fonts
+PASS  TC-14  UTF-8 and Kazakh letters: charset header + meta; Ә Ғ Қ Ң Ө Ұ Ү Һ І rendered from dictionary  — all Kazakh letters present in KK text (Һһ not used by the content); web fonts report glyph support: true
+PASS  TC-15  No CSP violations and no uncaught JS errors during all tests  — 0 problems
+15/15 passed — Edg/158.0.4370.45 — 2026-12-05T14:57:05.802Z

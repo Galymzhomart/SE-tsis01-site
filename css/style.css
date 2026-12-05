@@ -492,7 +492,7 @@ main:focus { outline: none; }
   border-radius: 999px;
   background: rgba(143, 211, 232, 0.14);
   color: var(--glacier);
-  font-size: 0.85rem;
+  font-size: 0.875rem;  /* 14 px minimum for labels */
   font-weight: 600;
 }
 .chip {

@@ -49,7 +49,9 @@
     let ticking = false;
 
     const formatAlt = (meters) =>
-      `≈ ${new Intl.NumberFormat(I18N.lang).format(meters)} ${t('unit.m')}`;
+      // Same format as the static badges ("2 510") in every language: Intl has no
+      // Kazakh number data in some browsers and falls back to "2,510".
+      `≈ ${String(meters).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${t('unit.m')}`;
 
     function renderLabel() {
       if (!active || !campLabel) return;
