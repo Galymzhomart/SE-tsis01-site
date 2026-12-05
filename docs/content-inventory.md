@@ -1,63 +1,87 @@
 # Content Inventory
 
-Two parts: (A) every text block × 3 languages with translation status, (B) every asset with source, owner and licence.
-Status legend: `—` not started · `draft` AI draft, not reviewed · `reviewed` checked by the student · `final` approved for release.
+Two parts: (A) every text block × 3 languages with translation status, (B) every asset with source, owner and licence,
+(C) fact check of altitudes used on the site.
+Status legend: `—` not started · `draft` AI draft, not reviewed · `reviewed` checked by the owner · `final` approved for release.
+Facts source: `content/profile.md` version 2 (interview completed 05.12.2026).
+Automated parity: `node scripts/check-i18n.js` → kk = ru = en = 216 keys, no empty/TODO values (05.12.2026).
 
 ## A. Text blocks
 
 | # | Block (i18n key prefix) | Page | Source of facts | KK | RU | EN |
 |---|---|---|---|---|---|---|
-| T-01 | Page title + meta description (`meta.*`) | all | profile §1 | — | — | — |
-| T-02 | Skip link, noscript notice (`a11y.*`) | all | — | — | — | — |
-| T-03 | Navigation labels, burger aria-labels (`nav.*`) | all | — | — | — | — |
-| T-04 | Language selector labels (`lang.*`) | all | — | — | — | — |
-| T-05 | Hero: name, tagline, CTA (`hero.*`) | index | profile §1 | — | — | — |
-| T-06 | About / intro (`about.*`) | index | profile §1 | — | — | — |
-| T-07 | Education timeline (`edu.*`) | index | profile §2 | — | — | — |
-| T-08 | Subjects cards (`subjects.*`) | index | profile §3 | — | — | — |
-| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4 | — | — | — |
-| T-10 | Hobbies, achievements, extracurricular (`hobbies.*`) | index | profile §5 | — | — | — |
-| T-11 | Gallery captions + alt texts (`gallery.*`) | index | profile §8 | — | — | — |
-| T-12 | Future plans (`plans.*`) | index | profile §6 | — | — | — |
-| T-13 | Contact text, form labels, placeholders, buttons (`contact.*`) | index | profile §7 | — | — | — |
-| T-14 | Form validation messages (`form.error.*`) | index | — | — | — | — |
-| T-15 | Camp names + altitudes (`camp.*`) | index | Section C below | — | — | — |
-| T-16 | Footer, copyright, privacy link (`footer.*`) | all | — | — | — | — |
-| T-17 | Privacy statement (`privacy.*`) | privacy | docs/03 | — | — | — |
-| T-18 | 404 page (`notfound.*`) | 404 | — | — | — | — |
+| T-01 | Page titles + meta descriptions (`meta.*`) | all | profile §1 | draft | draft | draft |
+| T-02 | Skip link, new-tab hint (`a11y.*`); trilingual `<noscript>` notice (static) | all | — | draft | draft | draft |
+| T-03 | Navigation, burger labels (`nav.*`), language group label (`lang.*`) | all | — | draft | draft | draft |
+| T-04 | Name (`person.*`) | all | profile §1 | reviewed (from profile) | reviewed | reviewed |
+| T-05 | Hero: eyebrow, tagline, CTA (`hero.*`) | index | profile §1–2 | draft | draft | draft |
+| T-06 | About + quick facts (`about.*`, `facts.*`) | index | profile §1, §6, §9 | draft | draft | draft |
+| T-07 | Education trail (`edu.*`) | index | profile §2 | draft | draft | draft |
+| T-08 | Subjects (`subjects.*`) | index | profile §3 | draft | draft | draft |
+| T-09 | Projects & skills (`projects.*`, `skills.*`) | index | profile §4–5 | draft | draft | draft |
+| T-10 | Mountains story, favourite places, quote (`mountains.*`) | index | profile §6 | draft | draft | draft |
+| T-11 | "My 15 peaks of Alatau" (`peaks.*`) | index | profile §6, §9 | draft | draft | draft |
+| T-12 | Karniznyi story (`story.*`) | index | profile §6 | draft | draft | draft |
+| T-13 | Other hobbies, work experience, achievements (`hobbies.*`) | index | profile §7–10 | draft | draft | draft |
+| T-14 | Galleries "From the trails", "Stars over Alatau", lightbox (`gallery.*`, `lightbox.*`) | index | profile §7 | draft | draft | draft |
+| T-15 | Future plans (`plans.*`) | index | profile §11 | draft | draft | draft |
+| T-16 | Camps and altimeter short names (`camp.*`, `alt.*`, `unit.m`) | index | Section C | draft | draft | draft |
+| T-17 | Contact text, links, form labels, placeholders (`contact.*`, `form.*`) | index | profile §12 | draft | draft | draft |
+| T-18 | Form validation and status messages (`form.error.*`, `form.status.*`) | index | — | draft | draft | draft |
+| T-19 | Footer (`footer.*`) | all | — | draft | draft | draft |
+| T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | draft | draft | draft |
+| T-21 | 404 page (`notfound.*`) | 404 | — | draft | draft | draft |
+
+KK review list for the owner (native speaker): `docs/translation-review.md`. TODO(user): after review, change KK/RU/EN status to `reviewed`.
 
 ## B. Assets
 
 | # | Asset | Type | Source | Owner | Licence | Status |
 |---|---|---|---|---|---|---|
-| A-01 | Hero mountain silhouettes (3–5 layers, snow caps, stars, fog) | Inline SVG | Drawn by hand (code) for this site | Site author | MIT (as part of the code) | planned |
-| A-02 | Icons: flag, tent, compass, backpack, mail, GitHub, LinkedIn, burger | Inline SVG | Drawn for this site; GitHub/LinkedIn glyphs as simplified own outlines (logos are trademarks of their owners, used only to link to profiles) | Site author / trademark owners | MIT (code); trademarks nominative use | planned |
-| A-03 | Font "Unbounded" (headings) | Web font | Google Fonts | NL Design / Unbounded project | SIL Open Font License 1.1 | planned — Kazakh `cyrillic-ext` coverage to verify (CP3) |
-| A-04 | Font "Manrope" (body) | Web font | Google Fonts | Mikhail Sharanda | SIL Open Font License 1.1 | planned — Kazakh `cyrillic-ext` coverage to verify (CP3) |
-| A-05 | Personal photos (gallery, hero portrait) | JPEG/WebP | Student's own photos from `assets/img/raw/` (git-ignored), processed with `sharp`, EXIF removed | Student | © Student, all rights reserved | TODO(user): provide photos |
-| A-06 | Photos with other people | JPEG/WebP | Student | Student + persons pictured | Published only with permission (docs/03 §4) | TODO(user) |
-| A-07 | Favicon | SVG | Drawn for this site | Site author | MIT | planned |
-| A-08 | `sharp` (dev tool only, not shipped) | npm package | npmjs.com | Lovell Fuller & contributors | Apache-2.0 | planned |
-| A-09 | `http-server` (dev tool only, not shipped) | npm package | npmjs.com | http-party | MIT | planned |
-| A-10 | `html-validate` (dev tool only, not shipped) | npm package | npmjs.com | David Sveningsson | MIT | planned |
-| A-11 | Certificates / documents | — | — | — | Not published (privacy rule) | omitted |
+| A-01 | Hero mountain silhouettes (4 layers, snow caps, spruces, stars, dawn glow) | Inline SVG | Generated by own code `scripts/build-html.js` (seeded midpoint displacement) | Site author | MIT (code) | done |
+| A-02 | Summit ridge divider (Plans section) | Inline SVG | Hand-written path | Site author | MIT | done |
+| A-03 | Icons: mountain, map, compass, backpack, tent, flag, radio, camera, music, notebook, ball, award, mail, code, LinkedIn-style "in", pin, chat, arrows, chevrons, menu, close | Inline SVG sprite `partials/icons.svg` | Drawn for this site | Site author (LinkedIn is a trademark of its owner; nominative use for the profile link) | MIT | done |
+| A-04 | Favicon | SVG | Drawn for this site | Site author | MIT | done |
+| A-05 | Font "Unbounded" (headings) | Web font (CDN) | Google Fonts | The Unbounded Project Authors | SIL OFL 1.1 | done — `cyrillic-ext` verified |
+| A-06 | Font "Manrope" (body) | Web font (CDN) | Google Fonts | The Manrope Project Authors (Mikhail Sharanda) | SIL OFL 1.1 | done — `cyrillic-ext` verified |
+| A-07 | Portrait | JPEG + WebP | Owner's photo → `assets/img/raw/portrait/` → `scripts/process-photos.js` | Owner | © Owner, all rights reserved | waiting for photo (decorative frame shown) |
+| A-08 | Gallery "From the trails" (landscapes only) | JPEG + WebP | Owner's photos → `raw/trails/` | Owner | © Owner, all rights reserved | waiting for photos (decorative frames shown) |
+| A-09 | Gallery "Stars over Alatau" (night sky, phone long exposure) | JPEG + WebP | Owner's photos → `raw/stars/` | Owner | © Owner, all rights reserved | waiting for photos (decorative frames shown) |
+| A-10 | Photos with other people | — | — | — | Not published by owner's decision (profile §7) | omitted |
+| A-11 | `sharp` 0.33.5 (dev only, not shipped) | npm package | npmjs.com | Lovell Fuller & contributors | Apache-2.0 | used by `process-photos.js` |
+| A-12 | `http-server` 14.1.1 (dev only, via npx) | npm package | npmjs.com | http-party | MIT | used for local preview |
+| A-13 | `@mermaid-js/mermaid-cli` 11.4.2 (dev only, via npx) | npm package | npmjs.com | Mermaid contributors | MIT | renders `diagrams/*.mmd` |
+| A-14 | Certificates / documents | — | — | — | Not published (privacy rule) | omitted |
 
-No JavaScript libraries are shipped to visitors.
+No third-party JavaScript is shipped to visitors. Photo rules: max 1600 px, ≤ 200 KB per file, all metadata (EXIF/GPS/XMP/IPTC) removed —
+verified on synthetic test photos containing EXIF + GPS (286 bytes of EXIF in, 0 out).
 
-## C. Route "camps" and altitudes (fact check)
+## C. Camps and altitudes (fact check)
 
-Altitudes are written with "≈" and rounded. Sources to verify during Checkpoint 3; if a value cannot be confirmed it is removed from the site.
-Camps are assigned so that the altitude **only increases** along the page (section order unchanged) — decision by the student, 2026-12-05.
+Camps are assigned to the owner's real route so that altitude **only increases** (decision by the owner, 05.12.2026, Checkpoint 4).
+All values are written with "≈". Checked on 05.12.2026.
 
-| Camp (section) | Place | Approx. altitude | Source (to verify) | Confidence |
+| Section | Camp | ≈ Altitude on site | Verification | Sources |
 |---|---|---|---|---|
-| Start — Hero/About | Almaty (city centre; city spans ≈ 600–1 700 m) | ≈ 850 m | Wikipedia "Almaty" | Medium — city is on a slope, a single number is a simplification |
-| Education | Medeu (skating rink) | ≈ 1 690 m | Wikipedia "Medeu" | High |
-| Subjects | Shymbulak (ski resort base) | ≈ 2 260 m | Wikipedia "Shymbulak" | High |
-| Projects & Skills | Big Almaty Lake | ≈ 2 510 m | Wikipedia "Big Almaty Lake" | High |
-| Hobbies & Achievements | Talgar Pass | ≈ 3 160 m | Wikipedia "Talgar Pass" / Shymbulak resort | Medium |
-| Future plans — summit | Talgar Peak | ≈ 4 979 m | Wikipedia "Talgar (peak)" (4 973–4 979 m in different sources) | Medium |
-| Contact | "Base-camp radio" (no altitude) | — | — | — |
+| Hero / About | Almaty (city centre; the city spans ≈ 600–1 700 m) | 850 m | Medium — single number is a simplification | Wikipedia "Almaty" |
+| Education | Medeu | 1 690 m | High | Wikipedia "Medeu" |
+| Subjects | Big Almaty Lake | 2 510 m | High | Wikipedia "Big Almaty Lake" |
+| Projects & skills | Big Almaty Peak | 3 680 m | High (one source: 3 681 m) | [tripster.ru](https://experience.tripster.ru/experience/88051/), [sxodim.com](https://sxodim.com/almaty/event/tur-voshozhdenie-na-bolshoy-almatinskiy-pik-i-bao), [advantour.com](https://www.advantour.com/rus/kazakhstan/almaty/big-almaty-lake.htm) |
+| Hobbies & achievements | Pik Turist (owner's record) | **3 954 m** | Medium — profile says ≈ 3 965 m; every source found says 3 954 m, so the sourced value is used. TODO(user): confirm. | [sxodim.com](https://sxodim.com/almaty/event/pohod-na-pik-turist), [wikiloc](https://es.wikiloc.com/waypoints/ViHgfi/pik-turist) |
+| Plans (next summit) | Bauyrzhan Momyshuly Peak (Karniznyi) | 4 075 m | High | [adrenalinicsilence.kz](https://adrenalinicsilence.kz/en/portfolio-archive/karniznaya-mount-4075-m/), [sxodim.com](https://sxodim.com/almaty/event/voshozhdenie-na-pik-karniznyy) |
+| Contact | "Radio to base camp" | — | — | — |
 
-Change log: initial draft (CP1) had Projects = Talgar Pass and Hobbies = Big Almaty Lake, which made the altitude drop
-(3 160 → 2 510 m). Swapped camp names at CP2; section order kept.
+Peaks in "My 15 peaks of Alatau" (shown with ≈):
+
+| Peak | ≈ Altitude | Source |
+|---|---|---|
+| Bukreev Peak | 3 010 m | Owner (profile §6) — not independently verified |
+| Furmanov Peak | 3 053 m | Owner (profile §6) — not independently verified |
+| Kumbel Peak | 3 200 m | Owner (profile §6) — not independently verified |
+| Chimbulachka Peak | 3 450 m | Owner (profile §6) — not independently verified |
+| Big Almaty Peak | 3 680 m | Verified (see above) |
+| Titov Peak | 3 871 m | Owner (profile §6) — not independently verified |
+| Pik Turist | 3 954 m | Verified (see above) |
+
+Change log: CP1 draft used Shymbulak and Talgar Pass/Peak; CP2 swapped camps for a monotonic altitude; CP4 replaced the route
+with the owner's real summits (Big Almaty Peak, Pik Turist, Karniznyi).

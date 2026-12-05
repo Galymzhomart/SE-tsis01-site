@@ -16,11 +16,11 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 | B-07 | i18n engine (`js/i18n.js`) + RU dictionary + KK/EN skeleton | FR-02, FR-03 | Must | 0.3 h | 1 | done |
 | B-08 | Contact form with validation + `mailto:` + professional links | FR-09, FR-10 | Must | 0.2 h | 1 | done |
 | B-09 | Privacy page and custom 404 | FR-11, FR-13 | Must | 0.1 h | 1 | done |
-| B-10 | Complete KK and EN dictionaries + translation review list | FR-02, NFR-09 | Must | 0.4 h | 2 | todo |
-| B-11 | `scripts/check-i18n.js` key-parity check | NFR-07 | Must | 0.1 h | 2 | todo |
-| B-12 | Photo pipeline: resize, WebP + JPEG, strip EXIF (sharp) | FR-07, NFR-04, NFR-06 | Must | 0.2 h | 2 | todo |
-| B-13 | Burger menu, altitude indicator, scroll-spy, reveal animations, reduced motion | FR-12, FR-14, NFR-03 | Should | 0.3 h | 2 | todo |
-| B-14 | Refactoring pass: remove duplication, dead code, placeholders | NFR-07 | Must | 0.2 h | 2 | todo |
+| B-10 | Complete KK and EN dictionaries + translation review list | FR-02, NFR-09 | Must | 0.4 h | 2 | done |
+| B-11 | `scripts/check-i18n.js` key-parity check | NFR-07 | Must | 0.1 h | 2 | done |
+| B-12 | Photo pipeline: resize, WebP + JPEG, strip EXIF (sharp) | FR-07, NFR-04, NFR-06 | Must | 0.2 h | 2 | done |
+| B-13 | Burger menu, altitude indicator, scroll-spy, reveal animations, reduced motion | FR-12, FR-14, NFR-03 | Should | 0.3 h | 2 | done |
+| B-14 | Refactoring pass: remove duplication, dead code, placeholders | NFR-07 | Must | 0.2 h | 2 | done |
 | B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | todo |
 | B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | todo |
 | B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | todo |
@@ -63,3 +63,6 @@ public HTTPS URL works in all three languages, tag `v1.0`, submission package co
 |---|---|---|
 | 2026-12-05 | Python-based tooling replaced with Node v24 (`npx http-server`, `sharp`, Node check scripts). | Python is not in PATH on the development machine (C-07). |
 | 2026-12-05 | `screenshots/` folder excluded from git and from the release zip. | Screenshots are personal evidence for the report, not site content. |
+| 2026-12-05 | Camps re-assigned to the owner's real summits (Big Almaty Peak, Pik Turist, Karniznyi as the next summit). | Owner's request; honest metaphor based on real climbs. |
+| 2026-12-05 | Owner's design review of v0.1 (a–i): hero text only on the sky, chronological education trail, two-column About with portrait frame and quick facts, full-width mountains block with "15 peaks" progress bars and quote, Karniznyi story card, two galleries with lightbox, 2-line altimeter label, tighter spacing, Java tag, real contact links. | Usability and visual feedback after viewing the first output in the browser. |
+| 2026-12-05 | Pik Turist altitude shown as ≈ 3 954 m (sources) instead of ≈ 3 965 m (profile) — pending owner confirmation. | False-claims rule: figures must be sourced. |

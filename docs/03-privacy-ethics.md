@@ -46,9 +46,16 @@ Source: `content/profile.md` → "Omitted on purpose" (interview with Claude, 05
 | O-05 | Scholarship, how exams were passed | Omitted | Indirectly reveals grades. |
 | O-06 | Links to team GitHub repositories | Omitted | Shared work of a team; no consent from all members. Only the owner's role is described. |
 | O-07 | Kindergartens, dates | Omitted | Not needed for the site's purpose. |
+| O-08 | Name of the restaurant where the owner worked | Omitted | Not needed; only "waiter" is published. |
+| O-09 | Photos with friends | Omitted | Other people; the site shows only the owner's landscapes. |
+| O-10 | Names of the brother and friends | Omitted | Other people (the brother is mentioned only as "with my brother"). |
+| O-11 | Badge price and scoring rules of "15 peaks of Alatau" | Omitted | Not relevant to the site's purpose. |
 
 Published facts added from the profile: name story (given by paternal grandmother), born and raised in Almaty (city level),
 personality description, Gymnasium №172 (graduation) and Gymnasium №59 (until grade 8) — school names only, no districts.
+Version 2 of the profile added: university e-mail `g_bekmuratov@kbtu.kz` (professional, chosen by the owner instead of a personal
+address), GitHub and LinkedIn URLs, summer jobs (waiter, ~1 month Yandex Delivery courier — no employer names or dates),
+mountain history and summits climbed (no dates of future trips), languages.
 
 ## 2. Privacy and ethical risk assessment
 

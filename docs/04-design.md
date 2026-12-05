@@ -12,9 +12,10 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
                          │ index.html  (one-page route) │
                          └──────────────┬───────────────┘
    #top      #education   #subjects   #projects   #hobbies   #plans     #contact
-   Almaty →  Medeu     →  Shymbulak → Big Almaty → Talgar  → Talgar  →  Base-camp
-   ≈850 m    ≈1690 m      ≈2260 m     Lake ≈2510   Pass      Peak       radio
-                                                   ≈3160 m   ≈4979 m
+   Almaty →  Medeu     →  Big Almaty → Big Almaty → Pik      → Karniznyi → Base-camp
+   ≈850 m    ≈1690 m      Lake ≈2510   Peak ≈3680   Turist     (next       radio
+                                                    ≈3954 m    summit)
+                                                    (record)   ≈4075 m
                                 │
             footer on every page ├──► privacy.html  (privacy statement)
                                 └──► 404.html      (served by .htaccess ErrorDocument)
@@ -51,20 +52,20 @@ Inputs: `docs/01-requirements.md` (FR/NFR/AC), `docs/03-privacy-ethics.md`, `doc
 │┃ │ ●── KBTU · faculty · major · year                                        │  timeline = trail
 │┃ │ ●── High school · city · years                                           │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
-│┃ │ ⛺ Camp 2 · Shymbulak ≈2260 m                                           │  SUBJECTS
+│┃ │ ⛺ Camp 2 · Big Almaty Lake ≈2510 m                                     │  SUBJECTS
 │┃ │ ┌────────┐ ┌────────┐ ┌────────┐                                         │  glass cards, 3 cols
 │┃ │ │subject │ │subject │ │subject │                                         │
 │┃ │ └────────┘ └────────┘ └────────┘                                         │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
-│┃ │ ⛺ Camp 3 · Big Almaty Lake ≈2510 m                                     │  PROJECTS & SKILLS
+│┃ │ ⛺ Camp 3 · Big Almaty Peak ≈3680 m                                     │  PROJECTS & SKILLS
 │┃ │ ┌──────────────┐ ┌──────────────┐   Skills: [chip][chip][chip]           │  2 cols + chips
 │┃ │ │project + link│ │project + link│                                        │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
-│┃ │ ⛺ Camp 4 · Talgar Pass ≈3160 m                                         │  HOBBIES
+│┃ │ ⛺ Camp 4 · Pik Turist ≈3954 m (record)                                 │  HOBBIES
 │┃ │ hobbies text │ achievements │ extracurricular                            │
 │┃ │ [photo] [photo] [photo]  ← gallery "from the routes"                    │
 │┃ ├─────────────────────────────────────────────────────────────────────────┤
-│┃ │ ⚑ Summit · Talgar Peak ≈4979 m       (sky gets lighter: dawn → morning) │  PLANS
+│┃ │ ⚑ Next summit · Karniznyi ≈4075 m    (sky gets lighter: dawn → morning) │  PLANS
 │┃ │ study plans │ career plans                                               │
 │▼ ├─────────────────────────────────────────────────────────────────────────┤
 │  │ 📻 Base-camp radio                                                       │  CONTACT
@@ -273,8 +274,20 @@ Motion: reveal on scroll, gentle parallax of ridges, drifting fog — all disabl
 | CSP | Must allow `fonts.googleapis.com` / `fonts.gstatic.com` | `'self'` only |
 **Trade-off accepted for now;** self-hosting is a backlog candidate for Iteration 2 if time allows.
 
-### DD-05 — Monotonic altitude route
-Camp names were re-assigned (Projects = Big Almaty Lake ≈2510 m, Hobbies = Talgar Pass ≈3160 m) so that the altitude indicator only grows; section order follows the assignment's content list.
+### DD-05 — Monotonic altitude route on the owner's real summits
+Section order follows the assignment's content list; camps are the owner's real route so the altitude indicator only grows:
+Almaty ≈850 → Medeu ≈1690 → Big Almaty Lake ≈2510 → Big Almaty Peak ≈3680 → Pik Turist ≈3954 (personal record) →
+Karniznyi ≈4075 (the next summit, turned back ≈200 m below the top). Trade-off: the summit section is a goal, not an achievement —
+stated explicitly on the page so the metaphor is not a false claim.
+
+### DD-06 — Native `<dialog>` for the photo lightbox instead of a library
+`showModal()` gives the focus trap, Esc-to-close and an inert background natively (no 3rd-party JS, ~40 lines in `main.js`).
+Trade-off: very old browsers without `<dialog>` simply do not open the lightbox — thumbnails stay visible (graceful degradation).
+
+### DD-07 — Build-time pre-rendering of shared parts (`scripts/build-html.js`)
+Header, footer, icon sprite, hero SVG, galleries and the Russian default text are injected into the HTML by a Node script that runs
+on the developer's machine, not on the server. The deployed site stays plain static files (C-01), while the source has no duplicated
+header/footer (removes the DD-01 cost) and works without JavaScript. `--check` mode detects pages that are out of date.
 
 ---
 
