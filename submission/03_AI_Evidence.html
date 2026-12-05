@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering — TSIS #01 — Bekmuratov Galymzhomart — AI Evidence</title>
+<style>
+:root { --ink: #0E1A2B; --muted: #4a5a6e; --line: #d5dde6; --accent: #155A75; --warm: #c45f24; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 11pt/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: #fff; }
+main { max-width: 190mm; margin: 0 auto; padding: 12mm 10mm; }
+h1, h2, h3, h4, h5 { line-height: 1.25; color: var(--ink); }
+h2.chapter { font-size: 18pt; border-bottom: 3px solid var(--accent); padding-bottom: 4px; margin-top: 0; }
+h2 { font-size: 15pt; } h3 { font-size: 13pt; margin-top: 1.4em; } h4 { font-size: 11.5pt; } h5 { font-size: 11pt; }
+a { color: var(--accent); }
+code { font: 9.5pt Consolas, monospace; background: #f2f5f8; padding: 0 3px; border-radius: 3px; }
+pre { background: #f2f5f8; padding: 3px; overflow-x: auto; font-size: 5.8pt; line-height: 1.25; white-space: pre; }
+pre.wrap { white-space: pre-wrap; font-size: 8.5pt; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 8.5pt; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+th { background: #eef3f7; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 4px solid var(--warm); background: #fff7f1; font-size: 10pt; }
+figure { margin: 10px 0 18px; text-align: center; }
+figure img { max-width: 100%; border: 1px solid var(--line); }
+figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; }
+.shot { border: 2px dashed #b7c3cf; padding: 10px; border-radius: 6px; }
+.shot img { min-height: 40px; }
+.cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 26pt; margin: 0 0 6mm; }
+.cover .sub { font-size: 14pt; color: var(--muted); }
+.cover table { font-size: 10.5pt; margin-top: 12mm; }
+.toc li { margin: 2px 0; }
+.chapter-wrap { page-break-before: always; }
+.note { font-size: 9.5pt; color: var(--muted); }
+.reflection p { font-size: 11pt; text-align: justify; }
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  main { padding: 0; max-width: none; }
+  a { color: var(--ink); text-decoration: none; }
+  tr, figure, blockquote, pre { page-break-inside: avoid; }
+  h2, h3, h4 { page-break-after: avoid; }
+}</style>
+</head>
+<body><main>
+<section class="cover">
+<h1>Software Engineering — TSIS #01 — Bekmuratov Galymzhomart</h1>
+<p class="sub">AI Evidence (03_AI_Evidence) — exact prompts, responses and evaluation</p>
+<table>
+<tr><th>Platform</th><td>Claude Code (CLI agent) · model Claude Opus 5.5 (<code>claude-opus-5-5</code>); independent sub-agent for the code review; separate Claude chat for the profile interview</td></tr>
+<tr><th>Exchanges</th><td>7 meaningful exchanges: planning, implementation (×2), testing, debugging, review, refactoring — plus the full log of 12 exchanges</td></tr>
+<tr><th>Date</th><td>05.12.2026</td></tr>
+</table></section><section class="chapter-wrap" id="exchanges"><h2 class="chapter">Meaningful exchanges</h2>
+<h2>AI Evidence — meaningful exchanges</h2>
+<p><strong>Vibe-coding platform:</strong> Claude Code (CLI agent on Windows 11, PowerShell/Git Bash) — <strong>model: Claude Opus 5.5</strong> (<code>claude-opus-5-5</code>), shown in the session.
+Additional tool: a separate Claude chat (same model family) for the profile interview (voice answers → <code>content/profile.md</code>).
+<strong>Context engineering:</strong> every exchange started from the master prompt (<code>docs/00-initial-prompt.md</code>: requirements, checkpoints, rules,
+stack, design), the repository map and the relevant files (<code>content/profile.md</code>, <code>docs/01-requirements.md</code>, test reports), not from vague prompts.
+<strong>How to read:</strong> the prompt is quoted exactly (original language, Russian). The response is summarised; the complete response is in the
+session screenshot of the same exchange (<code>screenshots/</code>) and in the Claude Code session transcript. Full log of all 12 exchanges: <code>docs/ai-log.md</code>.</p>
+<hr>
+<h3>E1 — Planning (Checkpoint 1) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>Прочитай файл MASTER_PROMPT_TSIS01.md полностью и выполняй его с самого начала. Это твоё главное задание.</p>
+<p>Уточнения по моему окружению (Windows, PowerShell):</p>
+<ul>
+<li>Python не в PATH (он у меня в Anaconda). Используй Node v24 вместо Python: локальный сервер — npx http-server, обработка фото и удаление EXIF — sharp, скрипты проверок — на Node.</li>
+<li>Папка screenshots/ — для моих скриншотов. Добавь её в .gitignore и не включай в релизный zip.</li>
+</ul>
+</blockquote>
+<p>(The master prompt itself is stored verbatim in <code>docs/00-initial-prompt.md</code>.)</p>
+<p><strong>Response (essence):</strong> read the assignment PDF (55 slides — extracted with a Node PDF parser because no PDF renderer was installed) and the master prompt; restated the task in 6 points; created <code>docs/01-requirements.md</code> (audience, scope, exclusions, constraints, 9 risks, 14 FR, 10 NFR, 8 user stories, 19 Given/When/Then AC), <code>docs/02-backlog.md</code> (MoSCoW, 2 iterations, supervision-changes table), <code>docs/03-privacy-ethics.md</code> (23 personal details classified, risk assessment), <code>docs/content-inventory.md</code>, the <code>content/profile.md</code> template, <code>.gitignore</code>, git init and the first commit; pointed out that the planned camps&#39; altitudes were not monotonic and asked for a decision.</p>
+<p><strong>Output used:</strong> all files above (later refined). <strong>Problems found:</strong> PDF could not be rendered as images; altitude order of the camps dropped; facts about me unknown → <code>TODO(user)</code> markers. <strong>Changes made:</strong> tooling switched to Node; course PDF git-ignored (copyright). <strong>Verification:</strong> requirements compared with PDF tasks T1–T2; <code>cmp</code> proved the prompt copy is byte-identical.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> <code>screenshots/</code> — TODO(user) (CP1 chat with the plan and file list)</p>
+<hr>
+<h3>E2 — Implementation: first usable version (Checkpoint 3) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>Я заполнил content/profile.md (интервью с Claude в отдельном чате). Оставшиеся TODO(user) — это детали, которые я допишу в ближайшие 30 минут: хобби, планы, контакты, казахское написание имени. Начинай CHECKPOINT 3 сейчас: на месте TODO на сайте ставь аккуратные видимые заглушки, я обновлю профиль, и ты подтянешь изменения. Секцию omitted используй только для docs/03-privacy-ethics.md, не для сайта. дальше</p>
+</blockquote>
+<p><strong>Response (essence):</strong> generated the first version: <code>index.html</code>, <code>privacy.html</code>, <code>404.html</code>, <code>css/style.css</code>, <code>js/i18n.js</code> (detection <code>?lang=</code> → localStorage → browser → ru; <code>textContent</code> only; RU fallback), <code>js/main.js</code> (menu, altimeter, reveal, parallax, form → <code>mailto:</code>), RU dictionary + KK/EN interface skeleton, shared partials and <code>scripts/build-html.js</code> (partials, seeded SVG mountains, Russian default text for no-JS); visible TODO placeholders; explained the file structure and <code>i18n.js</code> in 10 points; tag <code>v0.1-first-output</code>.</p>
+<p><strong>Output used:</strong> the whole site skeleton (still the base of v1.0). <strong>Problems found:</strong> regex escapes lost when the build script was patched through a shell heredoc (<code>aria-label</code>, <code>meta description</code> empty, then duplicated); snow caps merged into a white band; semi-transparent mobile menu; altimeter scaled on the wrong axis. <strong>Changes made:</strong> all four fixed; <code>--check</code> mode added. <strong>Verification:</strong> headless Chrome screenshots at 1280/360 px, KK menu, EN 404, scripted form test.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (site desktop + mobile, explanation of <code>i18n.js</code>)</p>
+<hr>
+<h3>E3 — Implementation: real content, real summits and design review (Checkpoint 4) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt (two messages sent during the same turn):</strong></p>
+<blockquote>
+<p>Я обновил content/profile.md (версия 2, интервью завершено): казахское имя, языки (казахский родной — KK-перевод проверю сам), Java на ООП, роли в проектах, горы и проект «Мои 15 вершин Алатау», фотография, опыт, планы, контакты (email, GitHub, LinkedIn). Перечитай его и подтяни все изменения, TODO на сайте больше быть не должно.
+Также поменяй лагеря на МОИ реальные вершины (высота только растёт):</p>
+<ul>
+<li>Hero — Алматы ≈850 м</li>
+<li>Образование — Медеу ≈1690 м</li>
+<li>Предметы — Большое Алматинское озеро ≈2510 м</li>
+<li>Проекты — Большой Алматинский пик ≈3680 м</li>
+<li>Хобби и достижения — Пик Турист ≈3965 м (мой личный рекорд)</li>
+<li>Планы — Пик Бауыржана Момышулы (Карнизный) ≈4075 м — «следующая вершина»: 200 м недохода, вернусь
+Сделай отдельный блок-историю про Карнизный и галерею «Звёзды над Алатау» (место под мои ночные фото). Обнови content-inventory и ai-log. Фото положу в assets/img/raw/ — если их ещё нет, оставь аккуратные места под них. дальше</li>
+</ul>
+<p>Дополнение — правки дизайна (я посмотрел первую версию в браузере). Учти их вместе с обновлением профиля:
+a. Hero: подзаголовок налезает на снежные вершины и плохо читается — опусти слои гор ниже, текст должен быть только на небе. Tagline возьми новый из профиля.
+b. Образование: таймлайн в хронологическом порядке сверху вниз, как тропа вверх: Гимназия №59 → Гимназия №172 (выпуск) → КБТУ (сейчас). Сейчас порядок обратный и сбивает с толку.
+c. «Обо мне»: справа пусто — сделай две колонки: слева текст, справа место под мой портрет (рамка со скруглением; пока нет фото — аккуратная заглушка с иконкой, без TODO-текста) и карточка быстрых фактов: Алматы · КБТУ, IS, 3 курс · ҚАЗ/РУС/ENG · 7 вершин · рекорд — пик Турист ≈3965 м.
+d. Хобби: горы — главный блок на всю ширину, не маленькая карточка. Внутри: история первого выхода (первый снег, Медеу → Горельник), любимые места, прогресс «Мои 15 вершин Алатау» шкалами (бронза 5/5, серебро 2/5, золото 0/5) со списком моих вершин и высотами, цитата «В горах все равны…» крупно. История про Карнизный — выделенная карточка со ссылкой на «Планы».
+e. Фотография: две галереи — «С маршрутов» и «Звёзды над Алатау». Lightbox по клику: закрытие по Esc, стрелки, фокус-ловушка, alt на 3 языках. Пока фото нет — красивые заглушки.
+f. Альтиметр: подпись максимум в 2 строки — короткое имя + высота (например «БАО · ≈2510 м»).
+g. Убери слишком большие пустые отступы (особенно после «Навыков»).
+h. ООП — тег Java; в навыки добавь Java.
+i. Контакты: реальные ссылки (mailto, GitHub, LinkedIn), у внешних rel=&quot;noopener noreferrer&quot; и target=&quot;_blank&quot;.
+Затем продолжай CHECKPOINT 4 как запланировано.</p>
+</blockquote>
+<p><strong>Response (essence):</strong> complete KK/RU/EN dictionaries (216 keys, no TODO); checked the new altitudes online — Big Almaty Peak 3680 and Karniznyi 4075 confirmed, <strong>Pik Turist: every source said 3954 m</strong>, so it used 3954 and asked me; implemented a–i (scene height tied to the drawing so text stays on the sky — verified 18/18 viewport × language combinations; chronological trail; two-column About; full-width mountains block with progress bars and quote; Karniznyi card; two galleries with a native <code>&lt;dialog&gt;</code> lightbox; 2-line altimeter label; tighter spacing; Java; real links); added <code>check-i18n.js</code>, <code>process-photos.js</code>, <code>translation-review.md</code>; refactoring (dead TODO code, <code>.camp--light</code> modifier).</p>
+<p><strong>Output used:</strong> all of it. <strong>Problems found:</strong> the AI&#39;s altitude (3954) disagreed with mine (3965) — I later proved 3965 with the summit sign on my photo #5; story number wrapped in 3 lines; portrait frame too tall. <strong>Changes made:</strong> layout fixes; 3965 m with my photo as the source. <strong>Verification:</strong> hero overlap script, lightbox test on a scratch copy with synthetic EXIF/GPS photos (286 B → 0 B metadata).</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (KK hero, mountains block, mobile)</p>
+<hr>
+<h3>E4 — Testing (Checkpoint 5) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt (follow-up during Checkpoint 5):</strong></p>
+<blockquote>
+<p>Меняем порядок: после CHECKPOINT 5 сразу подготовь релиз для деплоя (часть CHECKPOINT 7): release/site-release.zip только с файлами сайта (без docs, scripts, content, raw, node_modules) и пошаговую инструкцию для InfinityFree (File Manager → htdocs → Upload &amp; Unzip → SSL → проверка HTTPS → когда включать редирект в .htaccess). Я задеплою, проведу тест с другим человеком на его телефоне уже на живом сайте, и потом перейдём к CHECKPOINT 6 (agentic review).</p>
+<p>И ещё про 2 упавших теста из 15: в итоге CHECKPOINT 5 объясни конкретно по каждому — что проверял тест, почему ты считаешь, что ошибка в тесте, а не на сайте, и что именно ты изменил в тесте. Покажи доказательство (например, ручную проверку того же поведения в браузере). Тесты нельзя ослаблять, чтобы они просто прошли.</p>
+</blockquote>
+<p><strong>Response (essence):</strong> E2E suite <code>scripts/test-site.js</code> (15 tests, Chrome + Edge, production-like server with the same headers as <code>.htaccess</code>), html-validate, contrast of 27 real pairs, Lighthouse; <code>docs/05-tests.md</code> with traceability AC-01…AC-19. For the two failures it produced an evidence script: TC-04 had counted a capitalised label (&quot;Келесі шың&quot;, 14.4 px) and a date line as body text — the rule was split (body ≥ 16 px, <strong>new</strong> rule labels ≥ 14 px, which immediately found real 13.6 px tags); TC-14 searched only capital &quot;Ұ&quot; — the KK text has 0 capital and 38 lower-case Ұ. Mutation checks proved both corrected tests still fail on real defects. Release zip (41 files, verified with Windows Expand-Archive) and the deployment guide.</p>
+<p><strong>Output used:</strong> tests, evidence, release, guide. <strong>Problems found:</strong> while proving TC-14, the glyph screenshot revealed <strong>DEF-09</strong> (see E5); Lighthouse found two accessibility defects the test missed (logo link without a name on mobile, label-in-name on ҚАЗ/РУС/ENG). <strong>Changes made:</strong> site fixes DEF-10…DEF-14; TC-08 strengthened. <strong>Verification:</strong> Chrome 158 + Edge 158 15/15; Lighthouse mobile 95/100/100/100.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (test table, evidence output)</p>
+<hr>
+<h3>E5 — Debugging: two defects found by checking, not by assuming · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt (defect I found on the live site):</strong></p>
+<blockquote>
+<p>Задеплоил на <a href="https://galymzhomart.freedev.app">https://galymzhomart.freedev.app</a> — 05.12.2026, 20:45. HTTPS работает («Подключение защищено» в Chrome, скриншот есть). Проверь живой сайт (HTTPS, заголовки, 404, языки, фото), заполни деплойные тесты и запиши дату запуска.</p>
+<p>Найденный мной дефект на живом сайте: privacy-страница (privacy.me.text) и, вероятно, gallery.stars.lead говорят «на фото только пейзажи, людей не публикую», но на сайте есть мои портреты и фото с братом (с его согласия). Это ложное утверждение. Исправь на 3 языках по смыслу: «Публикую только свои фотографии — пейзажи и фото себя. Одно фото с младшим братом опубликовано с его согласия; фото друзей не публикую. Метаданные, включая геолокацию, удалены». Проверь все словари на другие устаревшие фразы про фото. Запиши как дефект, найденный при ручной проверке живого сайта, пересобери release zip — я перезалью.</p>
+</blockquote>
+<p><strong>Response (essence):</strong> wrote <code>scripts/check-live.js</code> (real Chrome passes the hosting&#39;s JavaScript anti-bot page; curl cannot) — 23/23 after two script corrections (dot-files are dropped by the hosting proxy = not exposed; my own intentional 404 requests were being counted as console errors). Confirmed my defect and found a <strong>third</strong> false text (<code>gallery.trails.lead</code> &quot;no people&quot;, while photo #2 shows me); rewrote all three in KK/RU/EN; recorded <strong>DEF-16</strong> and the lesson &quot;tests compare texts with the dictionary, they cannot detect an untrue text&quot;.
+Earlier debugging in the same checkpoint (<strong>DEF-09</strong>): the Kazakh glyph screenshot rendered in a serif fallback → hypothesis &quot;the font files lack the glyphs although CSS declares the range&quot; → width-comparison test per glyph: Manrope missing 10/18, Unbounded 16/18 Kazakh letters, <code>document.fonts.check()</code> still <code>true</code> → 18 fonts measured → Geologica + Onest (18/18).</p>
+<p><strong>Output used:</strong> fixes, <code>check-live.js</code>, new fonts. <strong>Problems found:</strong> my CP2 font check was wrong (declaration instead of behaviour). <strong>Changes made:</strong> fonts, texts, release checklist step &quot;re-read content claims&quot;. <strong>Verification:</strong> live 23/23; new privacy text on production in 3 languages; the strengthened TC-14 fails on the old fonts and passes on the new.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (live privacy page, live-check output, kazakh-glyphs.png)</p>
+<hr>
+<h3>E6 — Agentic code review (Checkpoint 6) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code — an <strong>independent sub-agent</strong> (general-purpose agent, Claude Opus 5.5) that did not write the code.</p>
+<p><strong>Exact prompt to the reviewer (written by the developer agent, given verbatim):</strong></p>
+<blockquote>
+<p>You are an independent senior reviewer. You did NOT write this code. Perform a code review of a static personal website repository and report findings. You must NOT modify, create, delete or format any file in the repository, must NOT run git commands that change state (no commit, checkout, reset, stash, push), and must NOT run scripts that write into the repo (do NOT run scripts/build-html.js without --check, scripts/process-photos.js, scripts/build-release.js, scripts/test-site.js, scripts/check-live.js, scripts/evidence-test-defects.js — they write files). Read-only commands are fine (reading files, grep, <code>node scripts/check-i18n.js</code>, <code>node scripts/check-contrast.js</code>, <code>node scripts/build-html.js --check</code>, <code>npx html-validate index.html privacy.html 404.html</code>, <code>git log</code>).</p>
+<p>Repository: C:\projects\SE-tsis01-site (Windows; use the Read/Grep/Glob tools; Bash is Git Bash).</p>
+<p>Context (read these first): docs/01-requirements.md — functional (FR-01…FR-14) and non-functional (NFR-01…NFR-10) requirements, user stories and acceptance criteria AC-01…AC-19. docs/04-design.md — architecture and design decisions. docs/03-privacy-ethics.md — privacy rules (what must never be published). docs/05-tests.md — what has already been tested (do not just repeat passing tests; look for what they miss). Deployed files (what visitors get): index.html, privacy.html, 404.html, .htaccess, css/style.css, js/i18n.js, js/main.js, js/i18n/{kk,ru,en}.js, assets/. Note: the HTML pages are partly generated by scripts/build-html.js from partials/ and the dictionaries … review the source of truth (partials, dictionaries, scripts) as well as the output. …</p>
+<p>Review the code against: 1. Requirements … 2. Security: CSP and headers in .htaccess, XSS/injection risks in JS (innerHTML, URL handling, mailto construction, ?lang= handling), external links, information exposure, anything in the repo that should not be public … 3. Accessibility (WCAG 2.1 AA) … 4. Maintainability … Also look for correctness bugs (edge cases: localStorage blocked, unsupported browsers without <dialog>, very long names in the form, language switch while menu/lightbox open, resize behaviour, 404 page served from a nested URL, file:// usage).</p>
+<p>Rules for findings: Verify every finding by reading the actual code (quote the relevant line). Do not report speculative issues … Aim for 8–15 findings, ordered by severity … Do not report things already documented as accepted trade-offs/known limitations in docs …</p>
+<p>Output format: RV-NN | Severity | Category | file:line(s) / Problem / Evidence / Impact / Suggestion; then a summary table and a list of things checked and found OK.</p>
+</blockquote>
+<p>(Ellipses &quot;…&quot; mark only list items repeated from the requirements; the full prompt is in the session transcript.)</p>
+<p><strong>Response (complete summary table, verbatim from the reviewer):</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Category</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RV-01</td>
+<td>Medium</td>
+<td>Security/Req</td>
+<td>No-JS form submit sends message/e-mail as GET query to the server</td>
+</tr>
+<tr>
+<td>RV-02</td>
+<td>Medium</td>
+<td>Req/Privacy</td>
+<td>Privacy page says &quot;no cookies&quot;, but the hosting&#39;s anti-bot check sets one</td>
+</tr>
+<tr>
+<td>RV-03</td>
+<td>Medium</td>
+<td>Correctness</td>
+<td><code>.js</code> class in i18n.js + reveal in main.js: any main.js failure hides all content</td>
+</tr>
+<tr>
+<td>RV-04</td>
+<td>Medium</td>
+<td>Security/Tests</td>
+<td>.htaccess doesn&#39;t deny <code>raw/</code> and dev dirs; serve-prod is stricter, so TC-12 gives false confidence</td>
+</tr>
+<tr>
+<td>RV-05</td>
+<td>Medium</td>
+<td>Requirements</td>
+<td>FR-10: footer has no professional links</td>
+</tr>
+<tr>
+<td>RV-06</td>
+<td>Medium</td>
+<td>Requirements</td>
+<td>NFR-06 JS budget: 80 KB shipped vs 30 KB; test narrowed to &quot;engine JS&quot;</td>
+</tr>
+<tr>
+<td>RV-07</td>
+<td>Low</td>
+<td>Requirements</td>
+<td>Altimeter label hidden &lt; 1440 px; page end shows &quot;Base camp&quot;, not the summit (AC-08)</td>
+</tr>
+<tr>
+<td>RV-08</td>
+<td>Low</td>
+<td>A11y</td>
+<td>Field errors not live; status not re-announced and stays stale (AC-09)</td>
+</tr>
+<tr>
+<td>RV-09</td>
+<td>Low</td>
+<td>A11y</td>
+<td>Mobile focus order ≠ visual order; menu doesn&#39;t close on focus-out</td>
+</tr>
+<tr>
+<td>RV-10</td>
+<td>Low</td>
+<td>A11y</td>
+<td>Gallery buttons dead without JS/dialog; photo change not announced</td>
+</tr>
+<tr>
+<td>RV-11</td>
+<td>Low</td>
+<td>Correctness</td>
+<td>i18n state edge cases; <code>replace(&#39;{name}&#39;)</code> <code>$</code> bug; mailto length (verify)</td>
+</tr>
+<tr>
+<td>RV-12</td>
+<td>Low</td>
+<td>A11y</td>
+<td>noscript mixed languages without <code>lang</code>; &quot;address on the right&quot; wrong on mobile</td>
+</tr>
+<tr>
+<td>RV-13</td>
+<td>Low</td>
+<td>Maintainability</td>
+<td>check-i18n never validates JS_KEYS; dead empty-gallery keys</td>
+</tr>
+<tr>
+<td>RV-14</td>
+<td>Low</td>
+<td>Maintainability</td>
+<td>build-html silent no-ops (missing markers, non-leaf elements, <code>undefined</code> vars)</td>
+</tr>
+<tr>
+<td>RV-15</td>
+<td>Low</td>
+<td>Privacy</td>
+<td>Public repo exposes raw photo timestamps; inconsistent consent record</td>
+</tr>
+</tbody></table>
+<p>Each finding came with quoted code, evidence, impact and a suggestion (full text: <code>docs/07-code-review.md</code> and the transcript), plus &quot;checked and found OK&quot;: no <code>innerHTML</code>, whitelisted <code>?lang=</code>, CSP without <code>unsafe-*</code>, external links, image metadata, no secrets, focus handling, headings/landmarks, reduced motion.</p>
+<p><strong>Output used:</strong> the findings list. <strong>Problems found:</strong> the developer agent&#39;s own first re-check of RV-03 was wrong (cached <code>main.js</code>) and was repeated. <strong>Changes made:</strong> nothing until my decisions (E7). <strong>Verification:</strong> developer re-verified RV-01 (no-JS submit → <code>index.html?name=Test&amp;email=…&amp;message=secret+text</code>), RV-02 (cookie <code>__test</code> on the live site), RV-03, RV-04, RV-05, RV-06 (80 346 bytes), RV-11a, RV-15.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (findings table in the chat)</p>
+<hr>
+<h3>E7 — Refactoring: applying my review decisions (Checkpoint 6) · 05.12.2026</h3>
+<p><strong>Tool / model:</strong> Claude Code · Claude Opus 5.5</p>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>Решения по CHECKPOINT 6:
+ACCEPT: RV-01, RV-02, RV-03, RV-04, RV-05, RV-08, RV-09, RV-10, RV-11(а), RV-12, RV-13, RV-14 и три доп. замечания (interest-cohort убрать; версионирование CSS/JS для кэша; README/AGENTS — в CP7).
+CORRECT:</p>
+<ul>
+<li>RV-06: не переписывай требование «под код». Измерь, сколько JS реально передаётся пользователю в сжатом виде (gzip/brotli на InfinityFree) и сколько без сжатия; переформулируй NFR-06 честно: «движок i18n ≤ 30 KB; весь JS ≤ N KB после сжатия» с реальным N и обоснованием (словари = контент 3 языков). Покажи цифры.</li>
+<li>RV-15: оригиналы raw/ не в репозитории, поэтому их имена с датами и временем походов из публичных photos.md/photos.json убери (это лишняя информация о том, когда и где я был); строку про согласие брата обнови на «получено 05.12.2026».
+REJECT:</li>
+<li>RV-07: задумано. После вершины («Планы») посетитель спускается в базовый лагерь, чтобы выйти на связь («Контакты») — метафора восхождения. На мобильном подпись не показываем намеренно: она перекрывала бы контент, прогресс виден по полосе.</li>
+<li>RV-11(б,в): редкие случаи — язык сохраняется в ?lang= в URL, сообщение ограничено 2000 символами.
+Примени, прогони все тесты локально и на живом сайте, заполни docs/07-code-review.md (находка → решение → моя причина → доказательство/коммит), закоммить, запушь, пересобери zip.</li>
+</ul>
+<p>Мой Android проверен: Vivo X300 Pro, Chrome — живой сайт, языки, фото, меню — всё работает. Убери TODO(user) про мой Android в 05-tests.md.</p>
+</blockquote>
+<p><strong>Response (essence):</strong> measured JS live (InfinityFree serves Brotli): 81 KB raw / 27.1 KB gzip / 22.9 KB Brotli, 29.3 KB transferred → NFR-06 restated &quot;engine ≤ 30 KB raw; all JS ≤ 32 KB transferred compressed&quot; with rationale and a requirement change log. Refactored <code>main.js</code> (per-feature readiness classes, isolated init, focus-out menu, announced form status, link-based lightbox with live caption), header DOM order = visual order, footer links, lang-marked noscript partial, <code>.htaccess</code> folder rules with a test server that reads only <code>.htaccess</code>, strict build (missing marker / non-leaf / unknown placeholder → error), cache-busting <code>?v=</code> hashes, key extraction from <code>main.js</code>, private photo mapping; tests extended; mutation evidence; <code>docs/07-code-review.md</code>.</p>
+<p><strong>Output used:</strong> all changes (commit <code>b6b4444</code>). <strong>Problems found:</strong> html-validate flagged a new <code>aria-label</code> on the footer list; TC-11 stopped blocking <code>kk.js</code> after <code>?v=</code> URLs; TC-07 timing in Edge; shell heredocs stripped regex backslashes twice. <strong>Changes made:</strong> all fixed without weakening expected values. <strong>Verification:</strong> Chrome + Edge 15/15, html-validate 0, contrast 27/27, 6 mutation checks; production 27/27 after re-upload, JS transferred 30.2 KB.</p>
+<p><strong>My evaluation:</strong> TODO(user)</p>
+<p><strong>Screenshot:</strong> TODO(user) (docs/07 table, test output)</p>
+<hr>
+<h3>Overall assessment of the AI workflow (by me)</h3>
+<p>TODO(user) — optional short paragraph (what the AI did well, where I had to correct it, how I verified).</p>
+
+</section><section class="chapter-wrap" id="log"><h2 class="chapter">Appendix — complete AI usage log</h2>
+<h2>AI Usage Log</h2>
+<p>Platform used: <strong>Claude Code</strong> (CLI agent, Windows/PowerShell), model <strong>Claude Opus 5.5</strong> (<code>claude-opus-5-5</code>).
+Exact initial prompt: <code>docs/00-initial-prompt.md</code>. Full exchanges with screenshots: <code>submission/03_AI_Evidence.html</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Tool / model</th>
+<th>Type</th>
+<th>Prompt summary</th>
+<th>Output used</th>
+<th>Problems found</th>
+<th>Changes made</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>planning</td>
+<td>Master prompt (docs/00) + environment notes (Windows, no Python → Node; <code>screenshots/</code> git-ignored). Read assignment PDF, produce Checkpoint 1: requirements, backlog, privacy/ethics, content inventory, profile template, git init.</td>
+<td><code>docs/01-requirements.md</code> (14 FR, 10 NFR, 8 US, 19 AC), <code>docs/02-backlog.md</code>, <code>docs/03-privacy-ethics.md</code>, <code>docs/content-inventory.md</code>, <code>content/profile.md</code> template, <code>.gitignore</code></td>
+<td>PDF could not be rendered as images (no poppler) → text extracted with Node <code>pdf-parse</code>. Altitude order of camps is not monotonic (Big Almaty Lake &lt; Talgar Pass). Facts about the student unknown → <code>TODO(user)</code>.</td>
+<td>Tooling switched to Node; course PDF and root prompt copy git-ignored (copyright / duplication).</td>
+<td>Manual comparison of requirements with PDF tasks T1–T2; <code>cmp</code> confirms prompt copy is verbatim. TODO(user): student review.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>planning (design)</td>
+<td>&quot;Re-assign camps so altitude only grows (order unchanged): Projects = Big Almaty Lake ≈2510, Hobbies = Talgar Pass ≈3160, Plans = Talgar Peak ≈4979; update content-inventory; continue to Checkpoint 2.&quot;</td>
+<td><code>docs/04-design.md</code> (sitemap, desktop/mobile wireframes, architecture, components, navigation, i18n mechanism, storage, 5 design decisions, reuse/licences), <code>diagrams/use-case.mmd</code>, <code>diagrams/sequence-language-switch.mmd</code>, <code>diagrams/component.mmd</code>, <code>scripts/check-contrast.js</code>, <code>scripts/render-diagrams.js</code></td>
+<td>First use-case layout had crossing edges (actors on one side) → re-laid out. Component diagram first showed <code>main.js</code> only on index although the burger menu is on every page. <code>shell:true</code> deprecation warning in render script.</td>
+<td>Actors split left/right; <code>main.js</code> linked from all pages; render script switched to quoted <code>execSync</code>.</td>
+<td>All 11 palette pairs ≥ 4.5:1 (script output); Google Fonts CSS for Unbounded + Manrope contains <code>cyrillic</code> + <code>cyrillic-ext</code> ranges (Kazakh letters); all 3 diagrams render with mermaid-cli 11.4.2 and were inspected visually.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>implementation</td>
+<td>&quot;Profile filled (interview in a separate Claude chat); remaining TODOs: hobbies details, plans, contacts, Kazakh spelling of the name. Start Checkpoint 3 now: visible neat placeholders instead of TODO; use &#39;Omitted on purpose&#39; only for docs/03, never on the site.&quot;</td>
+<td>First usable version: <code>index.html</code>, <code>privacy.html</code>, <code>404.html</code>, <code>css/style.css</code>, <code>js/i18n.js</code>, <code>js/main.js</code>, <code>js/i18n/{ru,kk,en}.js</code> (RU complete, KK/EN interface skeleton), <code>partials/*</code>, <code>scripts/build-html.js</code> (partials + seeded hero SVG + RU default text), favicon, <code>package.json</code>; tag <code>v0.1-first-output</code></td>
+<td>(1) Regex escapes lost when the build script was patched via a shell heredoc (<code>\s</code>→<code>s</code>, <code>\b</code>→backspace) → attributes were not filled and got duplicated. (2) Far-range snow caps merged into a flat white band. (3) Mobile menu panel was semi-transparent (hero text visible through it). (4) Altimeter used <code>scaleY</code> for both the horizontal mobile bar and the vertical desktop rail.</td>
+<td>(1) Lines rewritten with the Edit tool, control-character scan added to my routine, duplicates removed, <code>--check</code> mode confirms pages are in sync. (2) Higher snow threshold. (3) Solid <code>--night</code> background. (4) Progress passed as CSS variable <code>--progress</code>; CSS picks <code>scaleX</code>/<code>scaleY</code>.</td>
+<td>Headless Chromium screenshots 1280/360 px (no horizontal scroll: scrollWidth = clientWidth), KK menu, EN 404 via http-server; scripted form test: RU/KK error messages, re-translation on language switch, focus on first invalid field, localStorage + <code>?lang=</code> persisted; no JS errors (only expected per-key fallback warnings for KK/EN content).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>implementation</td>
+<td>Profile v2 completed (Kazakh name, Java, roles, mountains + &quot;15 peaks&quot;, photography, work, plans, contacts) — &quot;pull all changes, no TODO on the site&quot;; camps → real summits (BAP ≈3680, Pik Turist ≈3965 record, Karniznyi ≈4075 next); Karniznyi story block; &quot;Stars over Alatau&quot; gallery. Mid-turn: owner&#39;s design review a–i (hero text over snow, reversed timeline, empty About column, small mountains card, two galleries + lightbox, long altimeter label, big gaps, Java, real links).</td>
+<td>Full KK/RU/EN dictionaries (216 keys each); new About (portrait frame + quick facts), chronological trail, mountains feature with progress bars + quote, Karniznyi story card, 2 galleries + <code>&lt;dialog&gt;</code> lightbox, real contact links, <code>scripts/process-photos.js</code> (sharp, EXIF strip), <code>scripts/check-i18n.js</code>, <code>docs/translation-review.md</code></td>
+<td>Pik Turist: profile says 3965 m, all web sources say 3954 m → sourced value used, flagged to owner. Hero text still overlapped peaks on desktop: <code>slice</code> scaling cropped/raised mountains with a fixed-height box. Story altitude &quot;≈ 4 075 м&quot; wrapped into 3 lines; portrait frame too tall.</td>
+<td>Scene height now follows the viewBox ratio (<code>max(220px, 36.11vw)</code>), text padding = 81 % of scene + 24 px; story/portrait sizes reduced.</td>
+<td>Hero overlap script: 18/18 OK (6 viewports × 3 languages). check-i18n ✓. Photo pipeline tested on a scratch copy with synthetic EXIF+GPS photos: EXIF 286 B → 0, 7–13 KB outputs. Lightbox test: open, alt translated, focus on Close, ArrowRight, Tab stays in dialog, Esc closes and returns focus. Screenshots reviewed at 1280/360.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>refactoring</td>
+<td>Part of Checkpoint 4: &quot;remove duplication, dead code, placeholders&quot;.</td>
+<td>Removed <code>.todo</code> CSS and TODO-detection code in <code>i18n.js</code> (dead after profile v2); removed <code>form.status.noRecipient</code> branch; merged repeated <code>.camp--plans/.camp--contact</code> selectors into one <code>.camp--light</code> modifier; moved header/footer/icons into <code>partials/</code> (done in CP3) and gallery/portrait markup generation into <code>build-html.js</code>; altimeter progress via one CSS variable instead of two transforms; <code>package.json</code> scripts + pinned <code>sharp</code>.</td>
+<td>Header/footer were the main duplication (3 pages); light-section rules were repeated 6×.</td>
+<td>See &quot;Output used&quot;.</td>
+<td><code>node scripts/build-html.js --check</code> ✓, <code>check-i18n</code> ✓ (0 unused keys), screenshots unchanged except intended fixes.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>implementation (photos) + review</td>
+<td>&quot;Pik Turist = 3965 m (summit sign on my photo #5); K-15 younger brother → інімен; 15 photos in raw/ + content/photos.md — sort them, match dictated names, check for other people, #15 not yet, #7 main portrait, #5 in mountains block, #11–#13 in Karniznyi card, alt in 3 languages; add remote and push after checking that raw photos, screenshots, PDF and secrets are not included.&quot;</td>
+<td><code>content/photos.json</code> (mapping), rewritten <code>process-photos.js</code> (longest side, crop, per-group manifests), 13 published photos, generic <code>photo.&lt;id&gt;.alt</code> keys (13 × 3 languages), photo strips in Education / Mountains / Karniznyi, docs updated; repo pushed to GitHub</td>
+<td>Name mismatch: #15 is <code>Букреева1-18.jpeg</code>, not &quot;Букреева 1-18.jpg&quot;; <code>.JPG</code> case differences. #2 shows a person from behind not mentioned in the description → withheld. #6 has a passer-by → cropped. First run used the old script (Write failed because the file had changed) → wrongly named outputs deleted and re-run. <code>&lt;img height&gt;</code> attribute overrode <code>aspect-ratio</code> → photos stretched; fixed with <code>img { height: auto }</code>. Pik Turist portrait shot cropped badly in a 4:3 strip → fixed-height row.</td>
+<td>See &quot;Problems found&quot;.</td>
+<td>Summit sign zoomed: &quot;3965 м&quot; readable. Pipeline log: 13 photos, all ≤ 200 KB, metadata 0 B after (39–52 KB EXIF before). check-i18n ✓ (229 keys). Screenshots 1280/360 reviewed. Pre-push audit (tracked files, secrets, EXIF in committed images).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>testing</td>
+<td>Checkpoint 5: ≥ 12 test cases, traceability, automated checks, defects, user-test template, security review. Mid-turn: publish #2/#15, KK review decisions, push; then &quot;explain both failed tests with evidence — tests must not be weakened&quot;; then &quot;prepare release + InfinityFree guide; the subdomain has a system-wide certificate&quot;.</td>
+<td><code>.htaccess</code>, <code>scripts/serve-prod.js</code> (same headers locally), <code>scripts/test-site.js</code> (15 E2E tests, Chrome + Edge), <code>.htmlvalidate.json</code>, extended <code>check-contrast.js</code> (27 real pairs), Lighthouse reports, <code>docs/05-tests.md</code>, <code>docs/06-user-test.md</code>, <code>scripts/evidence-test-defects.js</code>, <code>scripts/build-release.js</code>, <code>docs/deploy-infinityfree.md</code>, <code>submission/04_Demo.txt</code></td>
+<td>First run 13/15: two test-script bugs (DEF-T1 selector counted labels as body text, DEF-T2 case-sensitive letter search). html-validate: <code>aria-label</code> on <code>&lt;dialog&gt;</code>, lowercase doctype. Altimeter &quot;2,510&quot; in KK. Tags 13.6 px. Lighthouse: logo link without name on mobile, WCAG 2.5.3 label-in-name on language buttons — missed by TC-08 (DEF-T3).</td>
+<td>Site fixes DEF-10…DEF-14; tests corrected only with evidence + mutation checks, and strengthened (label rule ≥ 14 px, accessible names at 2 widths, altimeter AC-08).</td>
+<td>Chrome 158 + Edge 158: 15/15; html-validate 0; contrast 27/27; i18n 231×3; Lighthouse mobile 95/100/100/100, desktop 96/100/100/100; zip verified with Windows Expand-Archive (41 files byte-identical); live HTTPS + wildcard certificate checked.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>debugging</td>
+<td>While collecting evidence for the failed TC-14, the glyph screenshot rendered the heading line in a serif fallback font.</td>
+<td>Root cause DEF-09: Manrope/Unbounded lack Kazakh glyphs although <code>unicode-range</code> and <code>document.fonts.check()</code> say they support them. 18 fonts measured; replaced by Onest + Geologica; TC-14 rewritten to test real glyphs (DEF-T4).</td>
+<td>My CP2 verification was wrong (checked a declaration, not behaviour); TC-14 had the same blind spot.</td>
+<td>Fonts replaced in 3 pages + CSS tokens; design doc DD-08; inventory updated.</td>
+<td>New TC-14 fails on the old fonts (&quot;Unbounded 400 Ә …&quot;) and passes on the new (18/18 × 2 weights); visual proof <code>docs/evidence/kazakh-glyphs.png</code>; hero overlap re-checked 18/18.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>testing (deployed) + debugging</td>
+<td>&quot;Deployed at 20:45, HTTPS works. Check the live site, fill deployed tests, record the launch date. Defect found by me: privacy text and probably gallery.stars.lead claim &#39;only landscapes, no people&#39; but there are my portraits and a photo with my brother — fix in 3 languages, check all dictionaries, record as defect, rebuild the zip.&quot;</td>
+<td><code>scripts/check-live.js</code> (real Chrome, passes the anti-bot page), live evidence (<code>live-check.txt</code>, 2 screenshots), TC-18…TC-20 filled, DEF-16 fixed in 3 keys × 3 languages, <code>docs/03</code> O-09 wording, release zip rebuilt</td>
+<td>Owner&#39;s finding confirmed + a 3rd false text found (<code>gallery.trails.lead</code> &quot;no people&quot; while #2 shows the owner). First live run 21/23: <code>/.htaccess</code> returned no response (hosting proxy drops dot-files → content not exposed, check refined to fail only on 200) and my own intentional 404/403 requests were counted as console errors (now filtered by source URL). A shell heredoc again broke a regex (fixed with the editor).</td>
+<td>Texts rewritten; check-live refined; release checklist: re-read content claims (tests cannot detect untrue texts).</td>
+<td>Live 23/23 (HTTPS TLS 1.3 + valid *.freedev.app cert, 6 security headers, real 404, dev files hidden, 3 pages × 3 languages, 15/15 photos, KK glyphs, 360 px); check-i18n ✓; local E2E re-run.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>testing (user test + devices)</td>
+<td>Owner re-uploaded the zip (File Manager &quot;Invalid response from server&quot; on extract-over, worked on retry); user test by the owner&#39;s mother on Xiaomi Android, unmoderated, form message received 21:12; owner tested iPhone 17 Pro Safari; Firefox not tested; &quot;update traceability, commit, push&quot;.</td>
+<td>Live re-check 23/23 at 21:30 + new privacy text verified on prod in KK/RU/EN; <code>docs/06-user-test.md</code> filled (unmoderated format, limitations), TC-16/17/21 and AC-07/10/12/13 updated, re-upload limitation in 04_Demo + deploy guide</td>
+<td>Exact re-upload minute not provided → recorded as &quot;evening; verified 21:30&quot; instead of inventing a time. Unmoderated test: language switching/photos not observed — stated as a limitation, not as a pass.</td>
+<td>—</td>
+<td>check-live 23/23; owner&#39;s e-mail screenshot (21:12) as evidence</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5 (independent sub-agent, general-purpose)</td>
+<td>review</td>
+<td>Read-only review of the whole repo against FR/NFR/AC, security, WCAG 2.1 AA, maintainability and edge cases; verify every finding in code; no speculation; findings RV-NN with severity, file:line, evidence, impact, suggestion.</td>
+<td>15 findings (6 Medium, 9 Low) + 3 notes + &quot;checked OK&quot; list</td>
+<td>Developer re-verified RV-01/02/03/04/05/06/11a/15; RV-03 first looked false because main.js came from the cache — repeated with logging and confirmed.</td>
+<td>None applied before the owner&#39;s decisions.</td>
+<td>Owner decided: 13 accept, 2 correct (RV-06, RV-15), 2 reject (RV-07, RV-11b/c).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>refactoring + debugging (applying the review)</td>
+<td>Owner&#39;s decisions: apply accepted/corrected; RV-06 = measure compressed JS and restate NFR-06 honestly; RV-15 = remove dated raw names from public files; run all tests; docs/07; commit; zip.</td>
+<td>Fixes in main.js, i18n.js, CSS, partials (header order, footer links, noscript), .htaccess, serve-prod (rules only from .htaccess), build-html (strict + ?v= hashes), check-i18n, process-photos (private mapping); tests extended; <code>scripts/evidence-review-fixes.js</code>; <code>docs/07-code-review.md</code>; NFR-06 amended with measured numbers</td>
+<td>html-validate flagged a new <code>aria-label</code> on the footer list; TC-11 broke after <code>?v=</code> URLs (test pattern); TC-07 timing in Edge with the deferred status; heredoc stripped regex backslashes twice.</td>
+<td>All fixed; no expected value was weakened.</td>
+<td>Chrome + Edge 15/15; html-validate 0; i18n 230×3; contrast 27/27; 6 mutation checks behave as expected.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2026-12-05</td>
+<td>Claude Code / Claude Opus 5.5</td>
+<td>documentation + release</td>
+<td>Checkpoint 7: production check after the review re-upload, git-history limitation, K-27/K-28 reviewed; README, AGENTS.md, LICENSE, design concept section, report and AI evidence (owner&#39;s reflection inserted unchanged), tag v1.0.</td>
+<td>README.md, AGENTS.md, LICENSE (MIT code / © content), docs/08-design-concept.md, docs/ai-evidence.md (7 exchanges), scripts/build-report.js → submission/01_Report.html + 03_AI_Evidence.html, check-live extended (JS transfer, footer, versioning)</td>
+<td>check-live counted 2 new intentional 404s as console errors (filter extended); report: ASCII wireframes wrapped / overflowed A4 width, quotes broke an alt attribute; design concept claimed &quot;swipe&quot; and &quot;ЕНГ&quot; — both untrue, corrected.</td>
+<td>Print CSS + shorter diagram lines; attribute escaping; wording fixed.</td>
+<td>Production 27/27 (JS 30.2 KB); reflection text identical to docs/reflection.md (604 words); 0 overflowing blocks at A4 width; final local run: build ok, i18n ✓, contrast 27/27, html-validate 0, Chrome 15/15, Edge 15/15.</td>
+</tr>
+</tbody></table>
+
+</section><section class="chapter-wrap" id="prompt"><h2 class="chapter">Appendix — exact initial prompt</h2>
+<pre class="wrap"># МАСТЕР-ПРОМПТ — Software Engineering TSIS #01 — Vibe-Coded Personal Website
+
+Ты — мой senior-разработчик и наставник. Мы вместе выполняем университетское задание
+TSIS #01 (Software Engineering, KBTU). Файл задания лежит в этой папке: `Lesson_14_-_Software_Engineering_-_TSIS_01.pdf` —
+прочитай его целиком перед началом. Дедлайн: 06.12.2026 23:59. Цель — готовый сайт и весь пакет сдачи примерно за 3 часа.
+
+Я студент 3 курса Information Systems в KBTU. Я обязан понимать каждую строку кода и уметь объяснить её на защите,
+поэтому коротко объясняй, ЧТО ты сделал и ПОЧЕМУ, простым языком (общение со мной — на русском).
+Все документы для сдачи и код — на английском (контент сайта — на 3 языках).
+
+---
+
+## 0. Железные правила (нарушать нельзя)
+
+1. **Работаем по чекпоинтам.** После каждого чекпоинта ОСТАНОВИСЬ и закончи ответ блоком:
+   ```
+   🛑 CHECKPOINT N — &lt;название>
+   📸 СКРИНШОТ: &lt;что именно мне заскриншотить>
+   ✅ Сделано: &lt;3–6 пунктов>
+   ❓ Нужно от тебя: &lt;если что-то нужно>
+   Напиши «дальше», чтобы продолжить.
+   ```
+   Не переходи к следующему чекпоинту без моего «дальше».
+2. **Никаких выдуманных фактов обо мне.** Все факты обо мне берёшь ТОЛЬКО из `content/profile.md`.
+   Если чего-то нет — ставь видимый маркер `TODO(user)` и сообщи мне. Не придумывай достижения, даты, оценки, цифры.
+3. **Никаких выдуманных результатов.** Не заполняй сам: результаты тестирования с живым человеком,
+   мои решения по code review (accept/correct/reject), рефлексию, скриншоты, дату запуска, URL сайта.
+   Для них делай шаблоны с `TODO(user)`.
+4. **Приватность.** На сайте НЕ должно быть: телефона, домашнего адреса, оценок, документов, ИИН/ID, даты рождения.
+   У всех фотографий удали EXIF-метаданные (особенно GPS). Фото других людей — только если в `content/profile.md` указано, что есть разрешение.
+5. **Ничего платного.** Никаких платных сервисов, API-ключей, трекеров, аналитики, внешних форм.
+6. **Git.** Инициализируй репозиторий в начале. Делай осмысленные коммиты (Conventional Commits: `feat:`, `docs:`, `fix:`, `refactor:`, `test:`) минимум в конце каждого чекпоинта.
+7. **Веди журнал ИИ** в `docs/ai-log.md` (см. раздел 6) после каждого чекпоинта.
+8. Этот промпт сохрани дословно в `docs/00-initial-prompt.md` — это «exact initial prompt» для сдачи.
+
+---
+
+## 1. Технический стек и архитектура (решено заранее)
+
+- **Чистые HTML + CSS + vanilla JS, без сборки и без фреймворков.** Причина: хостинг InfinityFree (статическая загрузка через File Manager), скорость, полный контроль, мне легко объяснить код.
+- **Страницы:** `index.html` (одностраничный сайт с секциями и якорной навигацией), `privacy.html`, `404.html`.
+  Переключатель языков и навигация есть на КАЖДОЙ странице.
+- **i18n (контент отдельно от представления):**
+  - `js/i18n/kk.js`, `js/i18n/ru.js`, `js/i18n/en.js` — каждый файл делает `window.I18N = window.I18N || {}; window.I18N.ru = {...}`
+    (НЕ fetch JSON и НЕ ES-модули — чтобы сайт работал и при открытии через file://).
+  - В HTML у элементов атрибуты `data-i18n="key"`, `data-i18n-alt`, `data-i18n-aria-label`, `data-i18n-placeholder`.
+  - `js/i18n.js`: выбор языка → порядок приоритета: `?lang=` в URL → `localStorage` → язык браузера → `ru` по умолчанию.
+    При смене меняет `&lt;html lang="kk|ru|en">`, `document.title`, `meta description`, все тексты, alt, aria-label, сообщения валидации.
+  - В HTML по умолчанию лежит русский текст (работает без JS); `&lt;noscript>`-подсказка.
+  - Переключатель: кнопки `ҚАЗ / РУС / ENG` с `aria-pressed`, доступны с клавиатуры.
+  - Должен быть тест-скрипт/проверка, что во всех трёх словарях одинаковый набор ключей (нет пропусков).
+- **UTF-8** везде (`&lt;meta charset="utf-8">`), проверка казахских букв: `Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі`.
+- **Контакты:** форма с клиентской валидацией (сообщения ошибок на 3 языках), которая по submit открывает `mailto:`
+  с заполненной темой/текстом — без бэкенда и без хранения данных. Плюс ссылки GitHub / LinkedIn / email из `content/profile.md`.
+- **`.htaccess`:** кастомная 404, security-заголовки (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, базовый `Content-Security-Policy` без unsafe-inline, если реально), кэш для статики.
+  Редирект на HTTPS — закомментирован с пояснением «включить после выпуска SSL в панели InfinityFree».
+- **Структура:**
+  ```
+  /index.html /privacy.html /404.html /.htaccess
+  /css/style.css            (переменные дизайна в :root, mobile-first)
+  /js/i18n.js /js/main.js /js/i18n/{kk,ru,en}.js
+  /assets/img/              (оптимизированные webp/jpg, без EXIF)
+  /assets/icons/            (inline SVG или свои SVG)
+  /content/profile.md       (факты обо мне — источник правды)
+  /docs/...                 (документация для сдачи)
+  /diagrams/*.mmd           (Mermaid-исходники)
+  /submission/...           (финальные файлы сдачи)
+  README.md AGENTS.md LICENSE
+  ```
+
+---
+
+## 2. Дизайн — «Алатау»: восхождение в Алматинские горы
+
+Моё хобби — ходить в горы, поэтому весь сайт — это **маршрут восхождения**. Человек, листая сайт, «поднимается» от города к вершине.
+Дизайн должен быть красивым, спокойным, дорогим на вид, «с кайфом» — не шаблонным.
+
+**Концепция секций = лагеря маршрута** (сбоку/сверху — тонкий индикатор высоты, который растёт при скролле;
+высоты пиши с «≈», сверь их и укажи источник в `docs/content-inventory.md`, если не уверен — убери цифру):
+| Секция | «Лагерь» |
+|---|---|
+| Hero / Обо мне | Алматы, ≈850 м — старт |
+| Образование (KBTU, специальность, школа) | Медеу |
+| Предметы / учебное портфолио | Шымбулак |
+| Проекты и навыки | Талгарский перевал |
+| Хобби, достижения, внеучебное | Большое Алматинское озеро |
+| Планы на будущее | Пик Талгар — вершина |
+| Контакты + privacy | «Связь с базовым лагерем» |
+
+**Hero:** многослойные SVG-силуэты гор Заилийского Алатау (3–5 слоёв, снежные шапки), лёгкий параллакс при скролле,
+мягкий туман и редкие звёзды на тёмном предрассветном небе, градиент рассвета у горизонта. Имя + одна строка о себе + переключатель языков + кнопка «Начать восхождение ↓».
+Горы рисуешь сам в SVG (никаких скачанных картинок с чужими правами).
+
+**Палитра (проверь контраст WCAG AA для всех пар текст/фон и поправь при необходимости):**
+- `--night: #0E1A2B` — ночное небо (основной фон)
+- `--ridge: #1F3A52` — синие хребты (карточки, слои)
+- `--glacier: #8FD3E8` — ледник (акцент, ссылки)
+- `--snow: #F4F7FA` — снег (основной текст на тёмном)
+- `--sunrise: #FF9F6B` — рассвет (CTA, активные элементы, редко)
+- `--pine: #2F5D50` — тянь-шанская ель (вторичный акцент)
+Секции постепенно «светлеют» к вершине (ночь → рассвет → ясное утро), но текст везде читаемый.
+
+**Типографика:**
+- Заголовки — выразительный гротеск (кандидат: Unbounded), текст — читабельный (кандидат: Manrope или Inter).
+- ОБЯЗАТЕЛЬНО: шрифт должен содержать все казахские буквы (подмножество `cyrillic-ext`). Проверь; если нет — замени и объясни.
+- Body 17–18px, line-height 1.6, ширина строки ≤ 68ch, fluid-размеры через `clamp()`.
+
+**Детали, которые дают «кайф»:**
+- Плавное появление блоков при скролле (IntersectionObserver), карточки с лёгким «стеклом» (backdrop-filter) и мягкими тенями.
+- Тонкие иконки в стиле гор (флажок, палатка, компас, рюкзак) — свои inline SVG.
+- Таймлайн образования как тропа с отметками.
+- Фото — в рамках с мягким скруглением, лёгкий hover-зум; галерея «с маршрутов».
+- Всё анимированное отключается при `prefers-reduced-motion: reduce`.
+- Ориентиры по духу (не копировать): karpathy.ai (сдержанность), mihaileric.com (ясная идентичность), lexfridman.com (простая навигация).
+
+**Адаптивность:** mobile-first, проверить 360px, 768px, 1280px, 1920px. На телефоне — бургер-меню с доступной кнопкой, переключатель языков всегда виден.
+
+**Доступность:** skip-link, семантика (`header/nav/main/section/footer`, иерархия h1→h2→h3), видимый `:focus-visible`,
+alt-тексты на 3 языках, aria-label на 3 языках, кнопки — это `&lt;button>`, ссылки — `&lt;a>`, контраст AA.
+
+**Производительность:** изображения ≤ 200 KB (webp + jpg fallback, `width/height`, `loading="lazy"` кроме hero), шрифты с `display=swap`, минимум JS.
+
+---
+
+## 3. Чекпоинты
+
+### CHECKPOINT 1 — Planning + Requirements (T1, T2)
+Создай:
+- `docs/01-requirements.md`: целевая аудитория (преподаватели, одногруппники, будущие заказчики/работодатели), цели пользователей, scope, constraints, risks, exclusions;
+  **≥ 8 FR** (FR-01…), **≥ 6 NFR** (NFR-01…) — обязательно responsiveness, usability, accessibility, privacy, security, performance, maintainability;
+  **≥ 6 user stories** (US-01…) с acceptance criteria в формате Given/When/Then (AC-01…).
+- `docs/02-backlog.md`: приоритизированный бэклог (MoSCoW), **2 итерации** (Iteration 1: MVP; Iteration 2: полировка/тесты/деплой),
+  раздел «Changes after supervision checkpoints» с `TODO(user)`.
+- `docs/03-privacy-ethics.md`: классификация каждого личного факта (public / private / omitted) — таблица;
+  оценка рисков: oversharing, copyright, false claims, bias в сгенерированном тексте, безопасность аккаунтов; способ связи без лишних данных.
+- `docs/content-inventory.md`: каждый текстовый блок × 3 языка (статус), и каждый ассет (фото, иконка, шрифт, библиотека) — источник, владелец, лицензия.
+- Создай шаблон `content/profile.md` (если его ещё нет) с разделами, которые мне надо заполнить. Я заполню его параллельно.
+- `git init`, `.gitignore`, первый коммит.
+📸 Попроси скриншот: этот промпт в чате + твой план и список созданных файлов.
+
+### CHECKPOINT 2 — Design (T3)
+- `docs/04-design.md`: sitemap, low-fi wireframes для desktop и mobile (ASCII или Mermaid), архитектура, структура компонентов, навигация,
+  механизм переключения языков, хранение (localStorage — только код языка), **≥ 2 design decisions с trade-offs** (например: vanilla JS vs фреймворк; JS-словари vs отдельные HTML-страницы на каждый язык; mailto-форма vs PHP-бэкенд).
+  Reuse: перечисли каждый переиспользуемый компонент (шрифты Google Fonts — OFL и т.д.) с лицензией.
+- `diagrams/use-case.mmd` (или sequence: смена языка) и `diagrams/component.mmd` (или class) — редактируемый Mermaid.
+- Коммит.
+📸 Скриншот: диаграммы (отрендеренные) + design decisions.
+
+### CHECKPOINT 3 — First usable version (T4) — «первый промпт и первый рабочий результат»
+- Требуется заполненный `content/profile.md`. Если там ещё `TODO(user)` в ключевых местах — остановись и попроси.
+- Сгенерируй первую рабочую версию сайта по разделам 1–2 (пока можно только RU + каркас KK/EN).
+- Сохрани снимок первой версии: `git tag v0.1-first-output`.
+- Объясни мне структуру файлов и как работает i18n.js (10–15 строк простым языком).
+- Запусти локально: `python -m http.server 8000` и скажи, что открыть.
+📸 Скриншот: сайт на desktop и на mobile (DevTools), плюс этот ответ.
+
+### CHECKPOINT 4 — Three languages + responsive + photos (T5)
+- Полные KK/RU/EN словари: весь контент, навигация, кнопки, сообщения валидации, title, meta description, alt, aria-label.
+  Казахский — естественный, не дословный; помечай фразы, в которых не уверен, в `docs/translation-review.md` — я их проверю.
+- Скрипт `scripts/check-i18n.js` (Node) или `scripts/check_i18n.py`: сравнивает ключи трёх словарей.
+- Фото из `assets/img/raw/` (если я положил): ресайз, webp, удаление EXIF; `raw/` — в `.gitignore`.
+- Рефакторинг: убери дублирование CSS/JS, мёртвый код, плейсхолдеры (это будет мой «refactoring exchange»).
+- Коммит(ы).
+📸 Скриншот: сайт на трёх языках (казахские буквы видны), mobile-вид, вывод check-i18n.
+
+### CHECKPOINT 5 — Testing + debugging + security (T6)
+- `docs/05-tests.md`: **≥ 12 тестов** (TC-01…): навигация, переключение 3 языков с каждой страницы, адаптив (360/768/1280), ссылки,
+  форма (валидация на 3 языках), доступность (клавиатура, alt, контраст), совместимость браузеров (Chrome/Firefox/Edge/мобильный),
+  обработка ошибок (404, JS выключен), проверки на задеплоенном сайте (HTTPS, кодировка) — у каждого: шаги, ожидаемый результат, фактический результат, статус.
+  Тесты, которые можешь выполнить сам — выполни и запиши честный результат. Ручные/деплойные — `TODO(user)`.
+- **Traceability matrix**: каждый AC → тест(ы) → результат.
+- Автоматические проверки, что доступно: HTML-валидация (`npx html-validate` или инструкция для validator.w3.org), проверка ссылок, check-i18n, и инструкция для Lighthouse в Chrome DevTools.
+- Найденные дефекты: таблица DEF-01… (что, где, исправление, коммит). Исправь их — это мой «debugging exchange».
+- Шаблон для **ручного теста с другим человеком** (`docs/06-user-test.md`): задачи для тестировщика, поля для его замечаний — `TODO(user)`.
+- Security &amp; dependability: HTTPS, валидация ввода, отсутствие секретов (поиск по репо), graceful failure, бэкап исходников (GitHub + zip).
+📸 Скриншот: таблица тестов + вывод автоматических проверок + исправленный дефект.
+
+### CHECKPOINT 6 — Agentic code review (T7)
+- Проведи НЕЗАВИСИМОЕ ревью (лучше отдельным субагентом, который не писал код) всего репо против: требований (FR/NFR/AC), security, accessibility, maintainability.
+- Выведи findings с ID (RV-01…), серьёзностью, файлом/строкой, предложением.
+- НЕ применяй их сам. Остановись. Я разберу каждый finding и вернусь с решениями: минимум 3 accepted, 1 corrected (принят с изменением), 1 rejected — с причинами.
+- После моих решений: примени accepted/corrected, задокументируй всё в `docs/07-code-review.md` (finding → решение → причина → доказательство/коммит). Коммит.
+📸 Скриншот: список findings, затем — применённые изменения.
+
+### CHECKPOINT 7 — Release + submission package (T8)
+- `README.md`: что это, как запустить локально, структура, как деплоить на InfinityFree, лицензии.
+- `AGENTS.md`: scope, команды, conventions (стиль кода, i18n-ключи, коммиты), acceptance criteria, что агентам запрещено (выдумывать факты, добавлять трекеры, секреты).
+- `LICENSE` (MIT для кода; контент и фото — © я, все права защищены — укажи это).
+- `release/` → `site-release.zip` только с файлами сайта (без docs, scripts, raw) — для «Upload &amp; Unzip» в `htdocs`.
+- Пошаговая инструкция для меня: InfinityFree → аккаунт → поддомен → File Manager → htdocs → загрузить zip → SSL-сертификат → проверить HTTPS → включить редирект в .htaccess.
+- `git tag v1.0` (ID финального коммита — запиши).
+- `submission/04_Demo.txt`: public HTTPS URL `TODO(user)`, final commit ID, «no login required», known limitations.
+- `submission/01_Report.html` (с print-CSS, я сохраню в PDF через Ctrl+P): титул (Software Engineering — TSIS #01 — `TODO(user)` Фамилия Имя), требования, бэклог, этика, дизайн,
+  диаграммы (отрендеренные Mermaid), traceability, тесты, user test, code review, launch evidence (места для скриншотов), reflection (`TODO(user)` — 400–600 слов, дай мне только вопросы-подсказки, текст я пишу сам).
+- `submission/03_AI_Evidence.html` (print-CSS): ≥ 6 обменов — planning, implementation, testing, debugging, refactoring, review.
+  Для каждого: tool (Claude Code + отдельный чат Claude), model name, date, exact prompt, полный ответ/суть, output used, problems found, changes made, verification sources, моя оценка (`TODO(user)`), место для скриншота.
+📸 Скриншот: финальная структура репо, `git log --oneline`, тег v1.0.
+
+---
+
+## 4. Стиль кода
+- Отступы 2 пробела, понятные имена, комментарии там, где логика неочевидна (на английском).
+- CSS: custom properties в `:root`, BEM-подобные классы, mobile-first медиазапросы.
+- JS: без глобального мусора (кроме `window.I18N`), `'use strict'`, обработка ошибок (если словаря нет — fallback на ru и `console.warn`).
+
+## 5. Как говорить со мной
+- По-русски, коротко, по делу, с объяснением «почему».
+- Если сомневаешься в требовании — сверься с PDF задания и скажи мне.
+- Если что-то в этом промпте противоречит PDF — PDF важнее, сообщи мне.
+
+## 6. Формат `docs/ai-log.md`
+| # | Date | Tool / model | Type (planning/implementation/testing/debugging/refactoring/review) | Prompt summary | Output used | Problems found | Changes made | Verification |
+
+---
+
+Начни с CHECKPOINT 1. Сначала кратко (5–7 строк) перескажи, как ты понял задание и план, затем выполняй.
+</pre>
+</section>
+</main></body>
+</html>

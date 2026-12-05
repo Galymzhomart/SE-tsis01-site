@@ -23,7 +23,7 @@ function md(file, shift = 1) {
   return marked.parse(text).replace(/<(\/?)h([1-6])([^>]*)>/g, (m, close, level, rest) => `<${close}h${Math.min(6, Number(level) + shift)}${rest}>`);
 }
 
-const v1 = git('rev-parse --verify --quiet v1.0^{commit}');
+const v1 = git('rev-list -n 1 v1.0'); // not "v1.0^{commit}": ^ is an escape character in Windows cmd
 const head = git('rev-parse HEAD');
 const commitNote = v1 ? `<code>${v1}</code> (tag <code>v1.0</code>)` : `TODO(user): tag v1.0 — current HEAD <code>${head}</code>`;
 const today = '05.12.2026';

@@ -9,8 +9,9 @@ Languages: Kazakh (ҚАЗ), Russian (РУС), English (ENG) — switch in the he
 or open a link with ?lang=kk | ?lang=ru | ?lang=en, e.g. https://galymzhomart.freedev.app/?lang=kk
 
 Source repository: https://github.com/Galymzhomart/SE-tsis01-site
-Final commit identifier: TODO(user) — full hash of the commit tagged v1.0 (git rev-parse v1.0^{commit})
-Release tag: v1.0 (TODO(user) after deployment); first AI output: tag v0.1-first-output
+Final commit identifier: f0e9702ef06f060f6b9eb9ea43ad2b076d8b13ce (tag v1.0)
+Release tag: v1.0 (the deployed site files are identical to v1.0; later commits change only submission files);
+first AI output: tag v0.1-first-output
 Launch date: 05.12.2026, 20:45 (Asia/Almaty) — first deployment.
 Re-upload after fix DEF-16 (photo statements): 05.12.2026 (evening; exact minute not recorded) —
 verified on production at 21:30 (scripts/check-live.js 23/23, new privacy text in KK/RU/EN).
