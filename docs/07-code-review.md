@@ -35,7 +35,7 @@ Summary: **13 accepted** (RV-01–05, RV-08–10, RV-11a, RV-12–14 + notes), *
 | RV-12 | Low | `<noscript>` mixes 3 languages without `lang`; "address on the right" wrong on mobile | **Accept** | Confirmed (WCAG 3.1.2, 1.3.3) | `partials/noscript.html` with `<span lang="kk/ru/en">`; text now refers to the "Professional links" block | html-validate 0; check-i18n |
 | RV-13 | Low | `check-i18n` never validated the JS key list; dead empty-gallery keys and CSS | **Accept** | Confirmed | Keys extracted from `main.js` source and validated; `gallery.*.empty` keys, `.gallery__empty/.gallery__slots/.portrait--empty` CSS and the empty-state build code removed (230 keys × 3) | Mutation: unknown key in `main.js` → check fails |
 | RV-14 | Low | `build-html.js` silently skips missing markers, non-leaf `data-i18n`, unknown `{{var}}` | **Accept** | Confirmed | Each page declares its markers; missing marker, non-leaf element or unknown placeholder → build error | Mutations: all three now fail the build (evidence file) |
-| RV-15 | Low | Public `photos.md/json` expose original file names with trip dates/times; inconsistent consent record | **Correct** | Owner: originals are not in the repo, so remove their dated names from the public files (unnecessary information about when and where I was); update the brother's consent to "received 05.12.2026" | Raw names moved to git-ignored `content/photos.local.json` (read by `process-photos.js`); removed from `photos.md`, `photos.json`, content inventory and tests; consent line updated. Note: earlier commits in the public history still contain these names — rewriting history needs a force-push (owner's decision, not done) | `git grep -E "IMG_20[0-9]{6}_[0-9]{6}"` → 0 results in the current tree |
+| RV-15 | Low | Public `photos.md/json` expose original file names with trip dates/times; inconsistent consent record | **Correct** | Owner: originals are not in the repo, so remove their dated names from the public files (unnecessary information about when and where I was); update the brother's consent to "received 05.12.2026" | Raw names moved to git-ignored `content/photos.local.json` (read by `process-photos.js`); removed from `photos.md`, `photos.json`, content inventory and tests; consent line updated. Earlier commits in the public history still contain these names — owner's decision: **history is not rewritten** (low risk; a force-push would break every commit hash referenced in the test report, this review and the traceability) — recorded as a known limitation in `docs/03` and `04_Demo.txt` | `git grep -E "IMG_20[0-9]{6}_[0-9]{6}"` → 0 results in the current tree |
 | Note | — | `interest-cohort` in Permissions-Policy is obsolete | **Accept** | — | Removed | TC-12 headers |
 | Note | — | CSS/JS cached 1 day without versioning → mixed versions after deploy | **Accept** | — | `build-html.js` adds `?v=<content hash>`; CSS/JS cached 30 days, HTML not cached | Pages contain `style.css?v=…`, `main.js?v=…`; TC-11 adapted to versioned URLs |
 | Note | — | README.md / AGENTS.md missing | **Accept (CP7)** | Planned for Checkpoint 7 | — | — |
@@ -48,10 +48,10 @@ The PDF minimum (≥ 3 accepted, ≥ 1 corrected, ≥ 1 rejected) is met: 13 / 2
 |---|---|---|---|---|
 | Engine (`i18n.js` + `main.js`) | 15.5 KB | 5.5 KB | 4.6 KB | 6.3 KB (before fixes) |
 | Dictionaries (kk + ru + en) | 65.5 KB | 21.6 KB | 18.3 KB | 23.0 KB (before fixes) |
-| **All JS** | **81.0 KB** | **27.1 KB** | **22.9 KB** | **29.3 KB** (before fixes) |
+| **All JS** | **81.0 KB** | **27.1 KB** | **22.9 KB** | **29.3 KB** (before fixes) → **30.2 KB after the fixes** (5 files, Brotli; `check-live.js` TC-13L, 05.12.2026 22:36) |
 
 InfinityFree serves CSS/JS with `content-encoding: br` (checked in Chrome DevTools protocol on the live site, 05.12.2026).
-Re-measure after the next upload: TODO(user) re-upload → `node scripts/check-live.js`.
+Re-measured on production after the re-upload: **30.2 KB ≤ 32 KB** (ru 8.2, kk 8.3, en 6.7, i18n 2.3, main 4.7 KB). Headroom is small (≈ 1.8 KB): growing the dictionaries further would require splitting them per language (noted as next improvement).
 
 ## 4. Verification after applying the decisions
 
@@ -63,7 +63,7 @@ Re-measure after the next upload: TODO(user) re-upload → `node scripts/check-l
 | `node scripts/check-contrast.js` | 27/27 |
 | `node scripts/evidence-review-fixes.js` | RV-14: 3 mutations fail the build; RV-04: mutant `.htaccess` serves the raw photo (so the test would catch it); RV-11a; RV-13 mutation fails the check — `docs/evidence/review-fixes-evidence.txt` |
 | Problems met while applying | (1) TC-11 blocked `kk.js` by `endsWith('/kk.js')`, which stopped matching after URLs got `?v=` — pattern fixed, behaviour unchanged. (2) TC-07 read the status before the re-announcement frame (Edge) — now waits up to 2 s for the same expected text. (3) Shell heredocs again stripped backslashes from regexes twice — edits redone with the editor; scripts checked for control characters. |
-| Live site | After re-upload: TODO(user) → `node scripts/check-live.js` |
+| Live site | Re-uploaded by the owner; `node scripts/check-live.js` on 05.12.2026 **22:36 → 27/27** (new checks: JS transfer 30.2 KB, footer links, `?v=` versioned assets, `/scripts/…` and `/partials/…` → 404) — `docs/evidence/live-check.txt` |
 | Commit | `b6b4444` (code) + documentation commit |
 
 ## 5. Full reviewer report (verbatim summary of findings)

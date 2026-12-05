@@ -83,3 +83,11 @@ mountain history and summits climbed (no dates of future trips), languages.
 | Photo #6 (near the university) | Unknown passer-by, tiny in the background | Not needed — area cropped out | Cropped by `process-photos.js` (bottom 25 %) |
 
 If no permission is recorded, photos with other people are not published.
+
+## 5. Known limitations (accepted by the owner)
+
+| # | Limitation | Risk | Decision and reason |
+|---|---|---|---|
+| L-01 | Original photo file names that contain the dates/times of past trips (e.g. a camera name with a timestamp) remain in early commits of the public git history | Low — reveals when past hikes took place; no location, contact or identity data | Not rewritten (owner, 05.12.2026): a force-push would change every commit hash referenced in `docs/05-tests.md`, `docs/07-code-review.md` and the traceability. Current files contain no such names (`content/photos.local.json` is git-ignored). |
+| L-02 | The hosting sets a technical cookie `__test` (anti-bot check) | Low | Disclosed on the privacy page in 3 languages (review RV-02). |
+| L-03 | Fonts from Google Fonts → visitor IP shared with Google | Low | Disclosed on the privacy page (DD-04). |

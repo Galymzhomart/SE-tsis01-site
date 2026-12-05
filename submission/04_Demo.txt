@@ -14,6 +14,8 @@ Release tag: v1.0 (TODO(user) after deployment); first AI output: tag v0.1-first
 Launch date: 05.12.2026, 20:45 (Asia/Almaty) — first deployment.
 Re-upload after fix DEF-16 (photo statements): 05.12.2026 (evening; exact minute not recorded) —
 verified on production at 21:30 (scripts/check-live.js 23/23, new privacy text in KK/RU/EN).
+Re-upload after the agentic code review fixes (commit b6b4444): 05.12.2026 (exact minute not recorded) —
+verified on production at 22:36 (scripts/check-live.js 27/27; JavaScript transferred 30.2 KB).
 
 Login / test credentials: none — no login required. The site has no authentication by design
 (no private content; see docs/01-requirements.md §4).
@@ -36,3 +38,8 @@ Known limitations:
 7. Dot-files (e.g. /.htaccess) are dropped by the hosting proxy (empty response) — intended, nothing is exposed.
 8. Re-uploading with "Extract" over existing files in the InfinityFree File Manager can fail with
    "Invalid response from server"; uploading again (or deleting old files first) works.
+9. Git history: Original photo file names that contain the dates/times of past trips (e.g. a camera name with a
+   timestamp) remain in early commits of the public git history; they were removed from the current
+   files (review RV-15). The history is deliberately NOT rewritten: the risk is low (past trips, no
+   address/phone/ID), while a rewrite (force-push) would change every commit hash that the test
+   report, the code review and the traceability refer to.

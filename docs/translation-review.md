@@ -8,7 +8,7 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 
 ## Kazakh — phrases to check
 
-**Status: all 26 items reviewed by the owner (native speaker) on 05.12.2026.** Changes applied in the dictionaries; the rest confirmed as drafted.
+**Status: all 28 items reviewed by the owner (native speaker) on 05.12.2026 (K-27, K-28 added later and also reviewed).** Changes applied in the dictionaries; the rest confirmed as drafted.
 
 | # | Key | KK draft | Why it is flagged | Owner decision |
 |---|---|---|---|---|
@@ -37,8 +37,8 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 | K-23 | `notfound.title` | Сіз жолдан адасып кеттіңіз | Changed → «Сіз жолдан адасып кеттіңіз» | ✔ owner, 05.12.2026 |
 | K-24 | `privacy.*` | (whole page) | Formal register for the privacy statement. | ✔ owner, 05.12.2026 — correct as drafted |
 | K-26 | `photo.*.alt` (13 keys) | Alt texts of the photos | Written from the owner's descriptions in `content/photos.md` — check place names (e.g. «Сәтбаев (Советов) шыңы»). | ✔ owner, 05.12.2026 — correct as drafted |
-| K-27 | `privacy.me.text`, `gallery.stars.lead`, `gallery.trails.lead` | «Тек өз суреттерімді жариялаймын — пейзаждар мен өзімнің суреттерім. Інімен түскен бір сурет оның келісімімен жарияланды; достарымның суреттерін жарияламаймын…» · «Барлық кадр — менікі.» · «…өзім түсірген кадрлар.» | New texts after DEF-16 (05.12.2026, after the owner's review) | TODO(user) |
-| K-28 | `privacy.collect.text`, `privacy.third.text`, `form.status.opening`, `form.nojs` | «Сайттың өзі ештеңе жинамайды…», «…боттардан қысқа тексеру жүргізіп, «__test» техникалық cookie-ін орнатады…», «…«Кәсіби сілтемелер» бөліміндегі мекенжайға жазыңыз», «Форма тек JavaScript қосулы болғанда жұмыс істейді…» | New texts after code review RV-01, RV-02, RV-12 | TODO(user) |
+| K-27 | `privacy.me.text`, `gallery.stars.lead`, `gallery.trails.lead` | «Тек өз суреттерімді жариялаймын — пейзаждар мен өзімнің суреттерім. Інімен түскен бір сурет оның келісімімен жарияланды; достарымның суреттерін жарияламаймын…» · «Барлық кадр — менікі.» · «…өзім түсірген кадрлар.» | New texts after DEF-16 (05.12.2026, after the owner's review) | ✔ owner, 05.12.2026 — correct |
+| K-28 | `privacy.collect.text`, `privacy.third.text`, `form.status.opening`, `form.nojs` | «Сайттың өзі ештеңе жинамайды…», «…боттардан қысқа тексеру жүргізіп, «__test» техникалық cookie-ін орнатады…», «…«Кәсіби сілтемелер» бөліміндегі мекенжайға жазыңыз», «Форма тек JavaScript қосулы болғанда жұмыс істейді…» | New texts after code review RV-01, RV-02, RV-12 | ✔ owner, 05.12.2026 — correct |
 | K-25 | `alt.subjects`, `alt.projects` | Үлкен Алматы көлі, Үлкен Алматы шыңы | Changed → full names «Үлкен Алматы көлі», «Үлкен Алматы шыңы» (altimeter label may wrap to 2 lines) | ✔ owner, 05.12.2026 |
 
 ## English — phrases to check

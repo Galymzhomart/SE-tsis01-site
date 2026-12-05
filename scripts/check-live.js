@@ -39,7 +39,7 @@ async function open(page, url) {
   await page.setViewport({ width: 1280, height: 800 });
   const problems = [];
   // URLs this script requests on purpose (missing page, denied dev files) — their 404/403 are expected.
-  const INTENDED = /\/nope|profile\.md|05-tests\.md|package\.json|\.htaccess|\/raw\//;
+  const INTENDED = /\/nope|profile\.md|05-tests\.md|package\.json|\.htaccess|\/raw\/|\/scripts\/|\/partials\//;
   page.on('console', (m) => {
     const source = (m.location() && m.location().url) || '';
     if (INTENDED.test(source) || INTENDED.test(page.url())) return;
@@ -70,7 +70,7 @@ async function open(page, url) {
     `/nope/deeper → status ${nf.status()}, h1 "${nfTitle}", styled ${styled !== 'rgba(0, 0, 0, 0)'}`);
 
   // Development files must not be reachable
-  for (const f of ['content/profile.md', 'docs/05-tests.md', 'package.json', '.htaccess', 'assets/img/raw/']) {
+  for (const f of ['content/profile.md', 'docs/05-tests.md', 'package.json', '.htaccess', 'assets/img/raw/', 'scripts/test-site.js', 'partials/header.html']) {
     // Pass = the file content is not served: 403/404, or the hosting proxy drops the request
     // (InfinityFree answers dot-files like /.htaccess with an empty response). Fail = 200.
     let status; let error = '';
@@ -98,6 +98,30 @@ async function open(page, url) {
   const imgs = await page.$$eval('img', (is) => is.map((i) => ({ src: i.currentSrc.split('/').pop(), ok: i.complete && i.naturalWidth > 0 })));
   const broken = imgs.filter((i) => !i.ok);
   report(!broken.length, 'TC-06L', `${imgs.length - broken.length}/${imgs.length} photos loaded (WebP where supported)${broken.length ? ` — broken: ${broken.map((b) => b.src)}` : ''}`);
+
+  // NFR-06 (amended after RV-06): JavaScript actually transferred (compressed body + headers) ≤ 32 KB
+  const jsPage = await browser.newPage();
+  const cdp = await jsPage.target().createCDPSession();
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  const jsIds = {};
+  const encoded = {};
+  cdp.on('Network.responseReceived', (e) => {
+    if (/\/js\/.+\.js(\?|$)/.test(e.response.url)) jsIds[e.requestId] = { url: e.response.url.split('/').slice(3).join('/'), enc: e.response.headers['content-encoding'] || e.response.headers['Content-Encoding'] || 'none' };
+  });
+  cdp.on('Network.loadingFinished', (e) => { encoded[e.requestId] = e.encodedDataLength; });
+  await open(jsPage, `${SITE}/index.html`);
+  await new Promise((r) => setTimeout(r, 1000));
+  const jsFiles = Object.entries(jsIds).map(([id, f]) => ({ ...f, bytes: encoded[id] || 0 }));
+  const jsTotal = jsFiles.reduce((s, f) => s + f.bytes, 0);
+  report(jsTotal > 0 && jsTotal <= 32 * 1024, 'TC-13L', `JS transferred: ${(jsTotal / 1024).toFixed(1)} KB in ${jsFiles.length} files (${[...new Set(jsFiles.map((f) => f.enc))].join(', ')}) — ${jsFiles.map((f) => `${f.url.split('?')[0].split('/').pop()} ${(f.bytes / 1024).toFixed(1)}`).join(', ')}`);
+  await jsPage.close();
+
+  // Review fixes on production: footer links (RV-05), versioned assets, no-JS form (RV-01)
+  const footer = await page.$$eval('.site-footer a[href]', (as) => as.map((a) => a.getAttribute('href')));
+  const versioned = await page.$$eval('script[src], link[rel=stylesheet][href^="css"], link[rel=stylesheet][href^="/css"]', (els) => els.every((e) => /\?v=[0-9a-f]{8}$/.test(e.getAttribute('src') || e.getAttribute('href'))));
+  report(footer.some((h) => h.startsWith('mailto:')) && footer.some((h) => /github\.com/.test(h)) && footer.some((h) => /linkedin\.com/.test(h)) && versioned,
+    'TC-RV', `footer links: ${footer.filter((h) => !h.startsWith('#')).length} (mailto, GitHub, LinkedIn); CSS/JS versioned with ?v=: ${versioned}`);
 
   // Kazakh glyphs in the deployed fonts
   const glyphs = await page.evaluate(async () => {

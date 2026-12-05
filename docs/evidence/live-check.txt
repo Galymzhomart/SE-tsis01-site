@@ -8,6 +8,8 @@ PASS  TC-20c  /docs/05-tests.md → 404
 PASS  TC-20c  /package.json → 403
 PASS  TC-20c  /.htaccess → no response (net::ERR_EMPTY_RESPONSE) — blocked by the hosting proxy
 PASS  TC-20c  /assets/img/raw/ → 404
+PASS  TC-20c  /scripts/test-site.js → 404
+PASS  TC-20c  /partials/header.html → 404
 PASS  TC-19b  index.html kk: all texts match the dictionary, <html lang="kk">
 PASS  TC-19b  index.html en: all texts match the dictionary, <html lang="en">
 PASS  TC-19b  index.html ru: all texts match the dictionary, <html lang="ru">
@@ -18,7 +20,9 @@ PASS  TC-19b  nope kk: all texts match the dictionary, <html lang="kk">
 PASS  TC-19b  nope en: all texts match the dictionary, <html lang="en">
 PASS  TC-19b  nope ru: all texts match the dictionary, <html lang="ru">
 PASS  TC-06L  15/15 photos loaded (WebP where supported)
+PASS  TC-13L  JS transferred: 30.2 KB in 5 files (br) — ru.js 8.2, kk.js 8.3, en.js 6.7, i18n.js 2.3, main.js 4.7
+PASS  TC-RV  footer links: 4 (mailto, GitHub, LinkedIn); CSS/JS versioned with ?v=: true
 PASS  TC-19c  "Ғалымжомарт Бекмұратов" — Geologica + Onest: all 18 Kazakh glyphs
 PASS  TC-04L  360 px: scrollWidth 360 ≤ clientWidth 360
 PASS  TC-15L  no CSP violations or JS errors from the site
-23/23 passed — https://galymzhomart.freedev.app — 2026-12-05T16:30:18.830Z — chrome.exe
+27/27 passed — https://galymzhomart.freedev.app — 2026-12-05T17:36:28.230Z — chrome.exe

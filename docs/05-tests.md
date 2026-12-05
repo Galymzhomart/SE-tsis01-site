@@ -26,7 +26,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | A-6 | Lighthouse (Chrome DevTools → Lighthouse, or `npx lighthouse <url> --preset=desktop`) | Performance, Accessibility, Best Practices, SEO | Mobile **95 / 100 / 100 / 100**, Desktop **96 / 100 / 100 / 100** (local server) — `docs/evidence/lighthouse-*.report.html` |
 | A-7 | `node scripts/process-photos.js` | Photo size ≤ 200 KB, metadata removed and re-verified | 15 photos, **0 B metadata** |
 | A-8 | `node scripts/build-release.js` | Allow-list release zip, forbidden paths check | 41 files, 0 forbidden |
-| A-9 | `node scripts/check-live.js` | Deployed site in real Chrome (passes the hosting's JS anti-bot check): redirect, certificate, headers, 404, dev files, 3 languages × 3 pages, photos, Kazakh glyphs, mobile width, console | **23/23** on 05.12.2026 — `docs/evidence/live-check.txt`, `live-desktop-kk.png`, `live-mobile-kk.png` |
+| A-9 | `node scripts/check-live.js` | Deployed site in real Chrome (passes the hosting's JS anti-bot check): redirect, certificate, headers, 404, dev files, 3 languages × 3 pages, photos, Kazakh glyphs, mobile width, console | **27/27** on 05.12.2026 22:36 after the review re-upload (incl. JS transferred 30.2 KB, footer links, versioned assets) — `docs/evidence/live-check.txt`, `live-desktop-kk.png`, `live-mobile-kk.png` |
 
 **Lighthouse in the browser (for the deployed site):** open the site in Chrome → F12 → *Lighthouse* tab → Mode *Navigation*, Device *Mobile* → Categories: all → *Analyze page load*. Repeat with *Desktop*. Save the report (⋮ → *Save as HTML*) into `screenshots/`. Note: Lighthouse simulates a slow phone, scores vary by ± 5 between runs (we saw Mobile Performance 89–98 for the same build).
 

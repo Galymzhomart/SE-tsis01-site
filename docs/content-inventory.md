@@ -32,7 +32,7 @@ Automated parity: `node scripts/check-i18n.js` → kk = ru = en = 216 keys, no e
 | T-20 | Privacy statement (`privacy.*`) | privacy | docs/03 | reviewed | draft | draft |
 | T-21 | 404 page (`notfound.*`) | 404 | — | reviewed | draft | draft |
 
-KK reviewed by the owner (native speaker) on 05.12.2026 (except the 3 texts rewritten after DEF-16 — K-27) — decisions in `docs/translation-review.md`. RU/EN: TODO(user) — set to `reviewed` after reading them.
+KK reviewed by the owner (native speaker) on 05.12.2026 (incl. the texts changed later: K-27 after DEF-16, K-28 after the code review) — decisions in `docs/translation-review.md`. RU/EN: TODO(user) — set to `reviewed` after reading them.
 
 ## B. Assets
 
