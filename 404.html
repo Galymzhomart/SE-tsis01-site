@@ -13,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&amp;family=Onest:wght@400;600;700&amp;display=swap">
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/i18n/ru.js" defer></script>
-  <script src="/js/i18n/kk.js" defer></script>
-  <script src="/js/i18n/en.js" defer></script>
-  <script src="/js/i18n.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css?v=aff1275d">
+  <script src="/js/i18n/ru.js?v=a8d08606" defer></script>
+  <script src="/js/i18n/kk.js?v=0020dfa0" defer></script>
+  <script src="/js/i18n/en.js?v=9d3bda12" defer></script>
+  <script src="/js/i18n.js?v=db245201" defer></script>
+  <script src="/js/main.js?v=615905a8" defer></script>
 </head>
 <body class="page page--notfound">
   <!-- icons:start -->
@@ -50,9 +50,11 @@
   <!-- icons:end -->
 
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+  <!-- noscript:start -->
   <noscript>
-    <p class="noscript">JavaScript өшірулі — сайт орыс тілінде көрсетілген. · JavaScript отключён — сайт показан на русском. · JavaScript is off — the site is shown in Russian.</p>
+    <p class="noscript"><span lang="kk">JavaScript өшірулі — сайт орыс тілінде көрсетілген.</span> · <span lang="ru">JavaScript отключён — сайт показан на русском.</span> · <span lang="en">JavaScript is off — the site is shown in Russian.</span></p>
   </noscript>
+  <!-- noscript:end -->
 
   <!-- shared-header:start -->
   <header class="site-header">
@@ -61,6 +63,11 @@
         <svg class="icon brand__icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg>
         <span class="brand__name" data-i18n="person.short">Галымжомарт</span>
       </a>
+      <div class="lang" role="group" aria-label="Язык сайта" data-i18n-aria-label="lang.label">
+        <button type="button" class="lang__btn" data-lang-button="kk" lang="kk" aria-label="ҚАЗ — Қазақша" aria-pressed="false">ҚАЗ</button>
+        <button type="button" class="lang__btn" data-lang-button="ru" lang="ru" aria-label="РУС — Русский" aria-pressed="true">РУС</button>
+        <button type="button" class="lang__btn" data-lang-button="en" lang="en" aria-label="ENG — English" aria-pressed="false">ENG</button>
+      </div>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-i18n-aria-label="nav.open">
         <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
         <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
@@ -76,11 +83,6 @@
           <li><a class="nav__link" href="/index.html#contact" data-i18n="nav.contact">Контакты</a></li>
         </ul>
       </nav>
-      <div class="lang" role="group" aria-label="Язык сайта" data-i18n-aria-label="lang.label">
-        <button type="button" class="lang__btn" data-lang-button="kk" lang="kk" aria-label="ҚАЗ — Қазақша" aria-pressed="false">ҚАЗ</button>
-        <button type="button" class="lang__btn" data-lang-button="ru" lang="ru" aria-label="РУС — Русский" aria-pressed="true">РУС</button>
-        <button type="button" class="lang__btn" data-lang-button="en" lang="en" aria-label="ENG — English" aria-pressed="false">ENG</button>
-      </div>
     </div>
   </header>
   <!-- shared-header:end -->
@@ -99,6 +101,11 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>© 2026 <span data-i18n="person.name">Галымжомарт Бекмуратов</span>. <span data-i18n="footer.rights">Тексты и фото — все права защищены. Код — MIT.</span></p>
+      <ul class="site-footer__links site-footer__contact">
+        <li><a class="link" href="mailto:g_bekmuratov@kbtu.kz"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>g_bekmuratov@kbtu.kz</a></li>
+        <li><a class="link" href="https://github.com/Galymzhomart" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>GitHub<span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/galymzhomart-bekmuratov-8b60b7423/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>LinkedIn<span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+      </ul>
       <ul class="site-footer__links">
         <li><a class="link" href="/privacy.html" data-i18n="footer.privacy">Конфиденциальность</a></li>
         <li><a class="link" href="#main" data-i18n="footer.top">Наверх</a></li>

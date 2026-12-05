@@ -7,6 +7,7 @@
    Usage: node scripts/build-html.js          — update files
           node scripts/build-html.js --check  — exit 1 if any page is out of date */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -15,11 +16,19 @@ const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 // Per-page link bases: 404.html can be served at any URL, so it needs root-absolute links.
+// `markers` lists every <!-- name:start/end --> block the page must contain (RV-14).
+const SHARED = ['icons', 'noscript', 'shared-header', 'shared-footer'];
 const PAGES = {
-  'index.html': { home: '', root: '' },
-  'privacy.html': { home: 'index.html', root: '' },
-  '404.html': { home: '/index.html', root: '/' }
+  'index.html': {
+    vars: { home: '', root: '' },
+    markers: [...SHARED, 'hero-svg', 'portrait', 'photos-education', 'photos-mountains', 'photos-karniznyi', 'gallery-trails', 'gallery-stars']
+  },
+  'privacy.html': { vars: { home: 'index.html', root: '' }, markers: SHARED },
+  '404.html': { vars: { home: '/index.html', root: '/' }, markers: SHARED }
 };
+// Static files referenced from the pages get ?v=<content hash>, so a new deploy is never
+// mixed with yesterday's cached CSS/JS (review note on caching).
+const VERSIONED = /((?:href|src)=")(\/?)(css\/style\.css|js\/[\w/.-]+\.js)(?:\?v=[0-9a-f]+)?"/g;
 
 function loadDictionary(lang) {
   const sandbox = { window: {} };
@@ -30,11 +39,23 @@ function loadDictionary(lang) {
 const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeAttr = (s) => escapeText(s).replace(/"/g, '&quot;');
 
-function inject(html, name, content) {
+// Replace the content between <!-- name:start --> and <!-- name:end -->.
+// A missing marker is an error (it used to be silently skipped — RV-14).
+function inject(html, name, content, file) {
   const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
-  if (!re.test(html)) return html;
-  return html.replace(re, `$1\n  ${content.trim()}\n  $2`);
+  if (!re.test(html)) throw new Error(`${file}: marker <!-- ${name}:start/end --> not found`);
+  return html.replace(re, (m, start, end) => `${start}\n  ${content.trim()}\n  ${end}`);
 }
+
+// {{var}} placeholders in partials; an unknown name is an error, not the text "undefined".
+function fillVars(template, vars, file) {
+  return template.replace(/\{\{(\w+)\}\}/g, (m, key) => {
+    if (vars[key] === undefined) throw new Error(`${file}: unknown placeholder {{${key}}}`);
+    return vars[key];
+  });
+}
+
+const contentHash = (rel) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
 
 /* ---------- Hero mountains ---------- */
 function mulberry32(seed) {
@@ -158,8 +179,17 @@ function syncText(html, dict, file) {
     return dict[key];
   };
   // Leaf elements only: <tag ... data-i18n="key" ...>text</tag> without nested tags.
+  // At runtime i18n.js sets textContent, which would delete child elements, so a
+  // data-i18n element with children is an error (RV-14).
+  const declared = [...html.matchAll(/\sdata-i18n="([^"]+)"/g)].length;
+  let filled = 0;
   html = html.replace(/(<([a-z0-9]+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g,
-    (m, open, tag, key, _old, close) => `${open}${escapeText(get(key))}${close}`);
+    (m, open, tag, key, _old, close) => { filled++; return `${open}${escapeText(get(key))}${close}`; });
+  if (filled !== declared) {
+    const leafKeys = new Set([...html.matchAll(/\sdata-i18n="([^"]+)"[^>]*>[^<]*<\//g)].map((m) => m[1]));
+    const nonLeaf = [...html.matchAll(/\sdata-i18n="([^"]+)"/g)].map((m) => m[1]).filter((k) => !leafKeys.has(k));
+    throw new Error(`${file}: data-i18n on elements with child elements: ${[...new Set(nonLeaf)].join(', ')}`);
+  }
   // Attributes: data-i18n-alt / -aria-label / -placeholder / -content fill the real attribute.
   html = html.replace(/<[a-z0-9]+\b[^>]*\sdata-i18n-(?:alt|aria-label|placeholder|content)="[^"]+"[^>]*>/g, (tag) => {
     let result = tag;
@@ -175,9 +205,11 @@ function syncText(html, dict, file) {
 }
 
 /* ---------- Photos (from scripts/process-photos.js manifests) ---------- */
-function readManifest(gallery) {
-  const file = path.join(ROOT, 'assets', 'img', gallery, 'manifest.json');
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+function readManifest(group) {
+  const file = path.join(ROOT, 'assets', 'img', group, 'manifest.json');
+  const photos = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  if (!photos.length) throw new Error(`no photos for "${group}" — run node scripts/process-photos.js`);
+  return photos;
 }
 
 // Every photo's alt text lives in the dictionaries as "photo.<id>.alt" (3 languages);
@@ -187,59 +219,49 @@ const picture = (group, photo) =>
   `<img src="assets/img/${group}/${photo.id}.jpg" width="${photo.width}" height="${photo.height}" ` +
   `loading="lazy" decoding="async" alt="" data-i18n-alt="photo.${photo.id}.alt"></picture>`;
 
-// A thumbnail is a button that opens the lightbox (js/main.js); data-gallery groups the arrows.
-const photoButton = (group, photo, cls = 'gallery__item') =>
-  `<li class="${cls}"><button type="button" class="gallery__open" data-gallery="${group}">` +
-  `${picture(group, photo)}</button></li>`;
+// A thumbnail is a real link to the photo: without JavaScript or <dialog> it simply
+// opens the image; js/main.js turns it into the lightbox (RV-10). data-gallery groups the arrows.
+const photoLink = (group, photo, cls = 'gallery__item') =>
+  `<li class="${cls}"><a class="gallery__open" href="assets/img/${group}/${photo.id}.jpg" data-gallery="${group}">` +
+  `${picture(group, photo)}</a></li>`;
 
-// Gallery: grid of photos, or decorative empty frames + a short note when there are none.
-function galleryHtml(group) {
-  const photos = readManifest(group);
-  if (!photos.length) {
-    return `<div class="gallery__empty">
-            <ul class="gallery__slots" aria-hidden="true"><li></li><li></li><li></li></ul>
-            <p data-i18n="gallery.${group}.empty"></p>
-          </div>`;
-  }
-  return `<ul class="gallery__grid">\n            ${photos.map((p) => photoButton(group, p)).join('\n            ')}\n          </ul>`;
-}
+const galleryHtml = (group) =>
+  `<ul class="gallery__grid">\n            ${readManifest(group).map((p) => photoLink(group, p)).join('\n            ')}\n          </ul>`;
 
 // Photo strip inside a content block (mountains feature, Karniznyi story, education).
 function stripHtml(group) {
   const photos = readManifest(group);
-  if (!photos.length) return '';
   return `<ul class="photo-strip photo-strip--${photos.length}">\n            ` +
-    `${photos.map((p) => photoButton(group, p, 'photo-strip__item')).join('\n            ')}\n          </ul>`;
+    `${photos.map((p) => photoLink(group, p, 'photo-strip__item')).join('\n            ')}\n          </ul>`;
 }
 
-function portraitHtml() {
-  const [photo] = readManifest('portrait');
-  if (!photo) {
-    return `<div class="portrait portrait--empty" aria-hidden="true">
-              <svg class="icon" focusable="false"><use href="#i-mountain"></use></svg>
-            </div>`;
-  }
-  return `<figure class="portrait">${picture('portrait', photo)}</figure>`;
-}
+const portraitHtml = () => `<figure class="portrait">${picture('portrait', readManifest('portrait')[0])}</figure>`;
 
 function build() {
   const ru = loadDictionary('ru');
-  const icons = read('partials/icons.svg');
-  const header = read('partials/header.html');
-  const footer = read('partials/footer.html');
-  const hero = heroSvg();
+  const partials = {
+    icons: read('partials/icons.svg'),
+    noscript: read('partials/noscript.html'),
+    'shared-header': read('partials/header.html'),
+    'shared-footer': read('partials/footer.html')
+  };
+  const generated = {
+    'hero-svg': heroSvg,
+    portrait: portraitHtml,
+    'photos-education': () => stripHtml('education'),
+    'photos-mountains': () => stripHtml('mountains'),
+    'photos-karniznyi': () => stripHtml('karniznyi'),
+    'gallery-trails': () => galleryHtml('trails'),
+    'gallery-stars': () => galleryHtml('stars')
+  };
   const out = {};
-  for (const [file, vars] of Object.entries(PAGES)) {
-    const fill = (tpl) => tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k]);
+  for (const [file, { vars, markers }] of Object.entries(PAGES)) {
     let html = read(file);
-    html = inject(html, 'icons', icons);
-    html = inject(html, 'shared-header', fill(header));
-    html = inject(html, 'shared-footer', fill(footer));
-    html = inject(html, 'hero-svg', hero);
-    html = inject(html, 'portrait', portraitHtml());
-    for (const group of ['education', 'mountains', 'karniznyi']) html = inject(html, `photos-${group}`, stripHtml(group));
-    html = inject(html, 'gallery-trails', galleryHtml('trails'));
-    html = inject(html, 'gallery-stars', galleryHtml('stars'));
+    for (const name of markers) {
+      const content = partials[name] !== undefined ? fillVars(partials[name], vars, file) : generated[name]();
+      html = inject(html, name, content, file);
+    }
+    html = html.replace(VERSIONED, (m, attr, slash, rel) => `${attr}${slash}${rel}?v=${contentHash(rel)}"`);
     html = syncText(html, ru, file);
     out[file] = html;
   }

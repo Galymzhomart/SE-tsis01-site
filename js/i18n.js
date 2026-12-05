@@ -100,8 +100,6 @@
     lang: { get: () => current }
   });
 
-  document.documentElement.classList.add('js');
-
   document.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-lang-button]');
     if (btn) setLanguage(btn.getAttribute('data-lang-button'));

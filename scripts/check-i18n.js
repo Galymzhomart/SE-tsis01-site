@@ -14,13 +14,10 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const LANGS = ['kk', 'ru', 'en'];
 const HTML = ['index.html', 'privacy.html', '404.html', 'partials/header.html', 'partials/footer.html'];
-// Keys referenced only from js/main.js (built dynamically or set at runtime).
-const JS_KEYS = [
-  'nav.close', 'unit.m', 'form.mail.subject', 'form.status.invalid', 'form.status.opening',
-  'form.error.nameRequired', 'form.error.nameLong', 'form.error.emailRequired', 'form.error.emailInvalid',
-  'form.error.messageShort', 'form.error.messageLong',
-  'gallery.trails.empty', 'gallery.stars.empty'
-];
+// Keys used by js/main.js are extracted from its source (string literals like 'form.error.emailInvalid'),
+// not kept in a hand-written list that could drift (RV-13).
+const MAIN_JS = fs.readFileSync(path.join(ROOT, 'js', 'main.js'), 'utf8');
+const JS_KEYS = [...new Set([...MAIN_JS.matchAll(/'([a-z]+(?:\.[a-zA-Z0-9-]+)+)'/g)].map((m) => m[1]))];
 
 const dicts = {};
 for (const lang of LANGS) {
@@ -40,6 +37,10 @@ for (const key of [...allKeys].sort()) {
     else if (!String(value).trim()) errors.push(`empty    ${lang}: ${key}`);
     else if (/TODO/i.test(value)) errors.push(`TODO     ${lang}: ${key}`);
   }
+}
+
+for (const key of JS_KEYS) {
+  if (!allKeys.has(key)) errors.push(`unknown  js/main.js: ${key}`);
 }
 
 // Keys used in markup (data-i18n, data-i18n-alt, -aria-label, -placeholder, -content, data-camp)

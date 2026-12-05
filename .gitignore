@@ -3,6 +3,8 @@ screenshots/
 
 # Original photos with EXIF metadata — only processed copies are committed
 assets/img/raw/
+# Private mapping photo number → original file name (names contain trip dates/times)
+content/photos.local.json
 
 # Course material (copyright of the instructor) and the duplicate prompt
 # (the verbatim copy lives in docs/00-initial-prompt.md)

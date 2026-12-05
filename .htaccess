@@ -30,27 +30,32 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   # No inline scripts or styles; only own files + Google Fonts. mailto: is a navigation, not a fetch.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   # HTTPS works on the wildcard certificate → tell browsers to always use HTTPS (1 year).
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
-# --- Caching of static files (file names are not fingerprinted → short CSS/JS cache) ---
+# --- Caching of static files ---
+# CSS/JS links carry ?v=<content hash> (scripts/build-html.js), so a new deploy always
+# loads the new files and they can be cached longer; HTML is never cached.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 hour"
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 1 day"
-  ExpiresByType application/javascript "access plus 1 day"
-  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
 </IfModule>
 
 # --- Never serve development files if they are uploaded by mistake ---
-<FilesMatch "(^\.|\.(md|json|mmd|log)$|^package(-lock)?\.json$)">
+# Whole development folders (incl. original photos with EXIF/GPS) → 404 (RV-04).
+RedirectMatch 404 ^/(assets/img/raw|scripts|content|docs|partials|diagrams|submission|release|node_modules|screenshots)(/|$)
+# Single files by name/extension → 403.
+<FilesMatch "(^\.|\.(md|json|mmd|log|txt|pdf|zip)$|^package(-lock)?\.json$)">
   Require all denied
 </FilesMatch>

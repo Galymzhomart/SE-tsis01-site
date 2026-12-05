@@ -16,6 +16,11 @@ const ROOT = path.join(__dirname, '..');
 const RAW = path.join(ROOT, 'assets', 'img', 'raw');
 const MAX_BYTES = 200 * 1024;
 const { photos } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'photos.json'), 'utf8'));
+// Original file names contain trip dates/times → kept in a git-ignored file (RV-15).
+const LOCAL = path.join(ROOT, 'content', 'photos.local.json');
+if (!fs.existsSync(LOCAL)) throw new Error('content/photos.local.json (private: photo number → original file name) is missing');
+const rawNames = JSON.parse(fs.readFileSync(LOCAL, 'utf8')).files;
+photos.forEach((p) => { p.raw = rawNames[p.n]; });
 
 // Auto-rotate (EXIF orientation) and apply the optional crop given as fractions.
 async function prepare(file, crop) {

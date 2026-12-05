@@ -10,6 +10,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const vm = require('vm');
+const zlib = require('zlib');
 const puppeteer = require('puppeteer-core');
 
 const ROOT = path.join(__dirname, '..');
@@ -211,7 +212,15 @@ async function translationMismatches(page, lang) {
     await page.keyboard.press('Escape');
     const s = await page.evaluate(() => ({ exp: document.querySelector('.nav-toggle').getAttribute('aria-expanded'), focus: document.activeElement.className }));
     assert(s.exp === 'false' && s.focus.includes('nav-toggle'), `Esc: ${JSON.stringify(s)}`);
+    // RV-09: keyboard focus leaving the header closes the menu
+    await page.click('.nav-toggle');
+    await page.focus('#cf-name');
+    assert(await page.$eval('.nav-toggle', (b) => b.getAttribute('aria-expanded')) === 'false', 'menu stays open after focus left the header');
+    // RV-09: in the header, Tab order (DOM order) = visual order (left → right)
+    const xs = await page.$$eval('.site-header a, .site-header button', (els) => els.filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.closest('nav') === null).map((e) => Math.round(e.getBoundingClientRect().left)));
+    assert(xs.every((x, i) => i === 0 || x >= xs[i - 1]), `header focus order differs from visual order: x = ${xs}`);
     await page.close();
+    return `focus-out closes the menu; header controls in visual order (x = ${xs.join(', ')})`;
   });
 
   /* TC-06 Links and assets */
@@ -253,6 +262,8 @@ async function translationMismatches(page, lang) {
     for (const lang of LANGS) {
       await page.goto(`${BASE}/index.html?lang=${lang}`, { waitUntil: 'networkidle0' });
       await page.click('#contact-form button[type=submit]');
+      // The status is cleared and re-written on the next frame (RV-08) → wait for it, same expected text
+      await page.waitForFunction(() => document.querySelector('.form__status').textContent !== '', { timeout: 2000 }).catch(() => {});
       const s = await page.evaluate(() => ({
         errors: ['name', 'email', 'message'].map((n) => document.getElementById(`cf-${n}-error`).textContent),
         invalid: [...document.querySelectorAll('[aria-invalid="true"]')].length,
@@ -274,7 +285,10 @@ async function translationMismatches(page, lang) {
     assert(await page.$eval('#cf-email-error', (e) => e.textContent) === dict.kk['form.error.emailInvalid'], 'invalid email accepted');
     await page.$eval('#cf-email', (e) => { e.value = ''; });
     await page.type('#cf-email', 'test@example.com');
+    // RV-08: once every field is valid, the old "correct the fields" status disappears
+    assert(await page.$eval('.form__status', (e) => e.textContent) === '', 'stale error status after all fields became valid');
     await page.click('#contact-form button[type=submit]');
+    await page.waitForFunction(() => document.querySelector('.form__status').textContent !== '', { timeout: 2000 }).catch(() => {});
     const status = await page.$eval('.form__status', (e) => e.textContent);
     assert(status === dict.kk['form.status.opening'], `valid form: status "${status}"`);
     const recipient = await page.$eval('#contact-form', (f) => f.dataset.recipient);
@@ -386,21 +400,44 @@ async function translationMismatches(page, lang) {
     const noJs = await newPage(browser);
     await noJs.setJavaScriptEnabled(false);
     await noJs.goto(`${BASE}/index.html`, { waitUntil: 'networkidle0' });
-    const t = await noJs.evaluate(() => ({ text: document.body.innerText, notice: !!document.querySelector('.noscript'), navShown: getComputedStyle(document.getElementById('site-nav')).display !== 'none' }));
+    const t = await noJs.evaluate(() => ({
+      text: document.body.innerText, notice: !!document.querySelector('.noscript'),
+      navShown: getComputedStyle(document.getElementById('site-nav')).display !== 'none',
+      // RV-01: without JS the form must not be usable (it would send the data as a GET query)
+      formShown: getComputedStyle(document.getElementById('contact-form')).display !== 'none',
+      mailLink: getComputedStyle(document.querySelector('.form-nojs')).display !== 'none' && !!document.querySelector('.form-nojs a[href^="mailto:"]'),
+      // RV-10: photos are plain links to the image
+      photoLinks: [...document.querySelectorAll('.gallery__open')].every((a) => /\.jpg$/.test(a.getAttribute('href')))
+    }));
     assert(t.text.includes(dict.ru['edu.kbtu.title']) && t.text.includes(dict.ru['story.title']) && t.notice && t.navShown, 'no-JS content incomplete');
+    assert(!t.formShown && t.mailLink, `no-JS form: shown=${t.formShown}, mail link=${t.mailLink}`);
+    assert(t.photoLinks, 'no-JS photo thumbnails are not links to the image');
     await noJs.close();
+
+    // RV-03: if main.js fails to load, nothing may stay hidden
+    const noMain = await newPage(browser);
+    await noMain.setCacheEnabled(false);
+    await noMain.setRequestInterception(true);
+    noMain.on('request', (r) => (/\/js\/main\.js/.test(r.url()) ? r.abort() : r.continue()));
+    await noMain.goto(`${BASE}/index.html`, { waitUntil: 'networkidle0' });
+    const hidden = await noMain.evaluate(() => [...document.querySelectorAll('.reveal')].filter((e) => getComputedStyle(e).opacity !== '1').length);
+    const formOk = await noMain.evaluate(() => getComputedStyle(document.getElementById('contact-form')).display === 'none' && !!document.querySelector('.form-nojs a'));
+    await noMain.close();
+    assert(hidden === 0, `main.js blocked: ${hidden} blocks invisible`);
+    assert(formOk, 'main.js blocked: form shown although it cannot work');
 
     const broken = await newPage(browser);
     const warnings = [];
     broken.on('console', (m) => { if (m.type() === 'warn' || m.type() === 'warning') warnings.push(m.text()); });
     await broken.setRequestInterception(true);
-    broken.on('request', (r) => (r.url().endsWith('/kk.js') ? r.abort() : r.continue()));
+    // URLs carry ?v=<hash> since the cache-versioning change, so match the path, not the end of the URL
+    broken.on('request', (r) => (/\/js\/i18n\/kk\.js(\?|$)/.test(r.url()) ? r.abort() : r.continue()));
     await broken.goto(`${BASE}/index.html?lang=ru`, { waitUntil: 'networkidle0' });
     await broken.click('[data-lang-button="kk"]');
     const lang = await broken.evaluate(() => document.documentElement.lang);
     await broken.close();
     assert(lang === 'ru' && warnings.some((w) => /not loaded/.test(w)), `fallback: lang=${lang}, warnings=${warnings.length}`);
-    return '404 status + styled page; no-JS readable; kk.js blocked → stays RU with console warning';
+    return '404 status + styled page; no-JS readable, form replaced by e-mail link, photos are links; main.js blocked → all content visible; kk.js blocked → stays RU with warning';
   });
 
   /* TC-12 Security headers, CSP, dev files */
@@ -410,13 +447,17 @@ async function translationMismatches(page, lang) {
       assert(h[name], `missing header ${name}`);
     }
     assert(!/unsafe-inline|unsafe-eval/.test(h['content-security-policy']), 'CSP allows unsafe-*');
-    for (const f of ['content/profile.md', 'content/photos.json', 'package.json', '.htaccess', 'assets/img/raw/portrait/IMG_20260627_155024.jpg']) {
-      assert((await get(`${BASE}/${f}`)).status === 403, `${f} is not forbidden`);
+    // serve-prod.js applies only the rules found in .htaccess (RV-04): folders → 404, file names → 403
+    const devPaths = ['content/profile.md', 'content/photos.json', 'package.json', '.htaccess', 'assets/img/raw/mountains/IMG_5564.JPG',
+      'scripts/test-site.js', 'docs/05-tests.md', 'partials/header.html', 'node_modules/sharp/package.json'];
+    for (const f of devPaths) {
+      const status = (await get(`${BASE}/${f}`)).status;
+      assert(status === 403 || status === 404, `${f} is served (status ${status})`);
     }
     const inline = PAGES.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8'))
       .join('').match(/<script(?![^>]*\ssrc=)[^>]*>|\son[a-z]+="|\sstyle="/g) || [];
     assert(!inline.length, `inline script/handler/style found: ${inline.slice(0, 3)}`);
-    return 'CSP without unsafe-*, 5 headers, 5 dev paths → 403, no inline scripts/handlers/styles';
+    return `CSP without unsafe-*, 5 headers, ${devPaths.length} development paths not served (rules read from .htaccess), no inline scripts/handlers/styles`;
   });
 
   /* TC-13 Performance budget */
@@ -430,9 +471,14 @@ async function translationMismatches(page, lang) {
     const big = imgs.map((i) => ({ ...i, size: fs.statSync(path.join(ROOT, i.src)).size })).filter((i) => i.size > 200 * 1024);
     assert(!big.length, `images over 200 KB: ${big.map((i) => i.src)}`);
     assert(imgs.every((i) => i.w && i.h && i.lazy === 'lazy'), 'image without width/height or lazy');
-    const js = ['js/i18n.js', 'js/main.js'].reduce((s, f) => s + fs.statSync(path.join(ROOT, f)).size, 0);
-    assert(js <= 30 * 1024, `JS ${js} bytes`);
-    return `${imgs.length} images ok; engine JS ${(js / 1024).toFixed(1)} KB (+ dictionaries); initial load ${(bytes / 1024).toFixed(0)} KB incl. fonts`;
+    // NFR-06 (amended after RV-06): engine ≤ 30 KB uncompressed; all JS ≤ 32 KB compressed (Brotli, as served by InfinityFree)
+    const engine = ['js/i18n.js', 'js/main.js'];
+    const all = [...engine, 'js/i18n/ru.js', 'js/i18n/kk.js', 'js/i18n/en.js'];
+    const raw = (files) => files.reduce((s, f) => s + fs.statSync(path.join(ROOT, f)).size, 0);
+    const br = all.reduce((s, f) => s + zlib.brotliCompressSync(fs.readFileSync(path.join(ROOT, f))).length, 0);
+    assert(raw(engine) <= 30 * 1024, `engine JS ${raw(engine)} bytes > 30 KB`);
+    assert(br <= 32 * 1024, `all JS Brotli ${br} bytes > 32 KB`);
+    return `${imgs.length} images ok; engine JS ${(raw(engine) / 1024).toFixed(1)} KB; all JS ${(raw(all) / 1024).toFixed(1)} KB raw / ${(br / 1024).toFixed(1)} KB Brotli; initial load ${(bytes / 1024).toFixed(0)} KB incl. fonts`;
   });
 
   /* TC-14 Encoding / Kazakh letters */

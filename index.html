@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&amp;family=Onest:wght@400;600;700&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/i18n/ru.js" defer></script>
-  <script src="js/i18n/kk.js" defer></script>
-  <script src="js/i18n/en.js" defer></script>
-  <script src="js/i18n.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=aff1275d">
+  <script src="js/i18n/ru.js?v=a8d08606" defer></script>
+  <script src="js/i18n/kk.js?v=0020dfa0" defer></script>
+  <script src="js/i18n/en.js?v=9d3bda12" defer></script>
+  <script src="js/i18n.js?v=db245201" defer></script>
+  <script src="js/main.js?v=615905a8" defer></script>
 </head>
 <body>
   <!-- icons:start -->
@@ -47,9 +47,11 @@
   <!-- icons:end -->
 
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+  <!-- noscript:start -->
   <noscript>
-    <p class="noscript">JavaScript өшірулі — сайт орыс тілінде көрсетілген. · JavaScript отключён — сайт показан на русском. · JavaScript is off — the site is shown in Russian.</p>
+    <p class="noscript"><span lang="kk">JavaScript өшірулі — сайт орыс тілінде көрсетілген.</span> · <span lang="ru">JavaScript отключён — сайт показан на русском.</span> · <span lang="en">JavaScript is off — the site is shown in Russian.</span></p>
   </noscript>
+  <!-- noscript:end -->
 
   <!-- shared-header:start -->
   <header class="site-header">
@@ -58,6 +60,11 @@
         <svg class="icon brand__icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg>
         <span class="brand__name" data-i18n="person.short">Галымжомарт</span>
       </a>
+      <div class="lang" role="group" aria-label="Язык сайта" data-i18n-aria-label="lang.label">
+        <button type="button" class="lang__btn" data-lang-button="kk" lang="kk" aria-label="ҚАЗ — Қазақша" aria-pressed="false">ҚАЗ</button>
+        <button type="button" class="lang__btn" data-lang-button="ru" lang="ru" aria-label="РУС — Русский" aria-pressed="true">РУС</button>
+        <button type="button" class="lang__btn" data-lang-button="en" lang="en" aria-label="ENG — English" aria-pressed="false">ENG</button>
+      </div>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-i18n-aria-label="nav.open">
         <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
         <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
@@ -73,11 +80,6 @@
           <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Контакты</a></li>
         </ul>
       </nav>
-      <div class="lang" role="group" aria-label="Язык сайта" data-i18n-aria-label="lang.label">
-        <button type="button" class="lang__btn" data-lang-button="kk" lang="kk" aria-label="ҚАЗ — Қазақша" aria-pressed="false">ҚАЗ</button>
-        <button type="button" class="lang__btn" data-lang-button="ru" lang="ru" aria-label="РУС — Русский" aria-pressed="true">РУС</button>
-        <button type="button" class="lang__btn" data-lang-button="en" lang="en" aria-label="ENG — English" aria-pressed="false">ENG</button>
-      </div>
     </div>
   </header>
   <!-- shared-header:end -->
@@ -190,7 +192,7 @@
         <figure class="edu__photo reveal">
           <!-- photos-education:start -->
   <ul class="photo-strip photo-strip--1">
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="education"><picture><source srcset="assets/img/education/mountains-near-university.webp" type="image/webp"><img src="assets/img/education/mountains-near-university.jpg" width="1200" height="1195" loading="lazy" decoding="async" alt="Заснеженные горы утром — вид из города рядом с университетом" data-i18n-alt="photo.mountains-near-university.alt"></picture></button></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/education/mountains-near-university.jpg" data-gallery="education"><picture><source srcset="assets/img/education/mountains-near-university.webp" type="image/webp"><img src="assets/img/education/mountains-near-university.jpg" width="1200" height="1195" loading="lazy" decoding="async" alt="Заснеженные горы утром — вид из города рядом с университетом" data-i18n-alt="photo.mountains-near-university.alt"></picture></a></li>
           </ul>
   <!-- photos-education:end -->
           <figcaption data-i18n="edu.photo.caption">Горы утром — вид рядом с университетом.</figcaption>
@@ -352,9 +354,9 @@
         <article class="feature reveal" aria-labelledby="mountains-title">
           <!-- photos-mountains:start -->
   <ul class="photo-strip photo-strip--3">
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-turist-me.webp" type="image/webp"><img src="assets/img/mountains/peak-turist-me.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Галымжомарт на вершине пика Турист рядом с табличкой «Пик Турист, 3965 м», вокруг туман" data-i18n-alt="photo.peak-turist-me.alt"></picture></button></li>
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-malysh-me.webp" type="image/webp"><img src="assets/img/mountains/peak-malysh-me.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Галымжомарт со спины на пике Малыш: деревянная скамья с надписью «Малыш 3820 м» и заснеженные горы в облаках" data-i18n-alt="photo.peak-malysh-me.alt"></picture></button></li>
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="mountains"><picture><source srcset="assets/img/mountains/bukreev-with-brother.webp" type="image/webp"><img src="assets/img/mountains/bukreev-with-brother.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Галымжомарт с младшим братом на пике Букреева, позади заснеженные горы" data-i18n-alt="photo.bukreev-with-brother.alt"></picture></button></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/mountains/peak-turist-me.jpg" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-turist-me.webp" type="image/webp"><img src="assets/img/mountains/peak-turist-me.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Галымжомарт на вершине пика Турист рядом с табличкой «Пик Турист, 3965 м», вокруг туман" data-i18n-alt="photo.peak-turist-me.alt"></picture></a></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/mountains/peak-malysh-me.jpg" data-gallery="mountains"><picture><source srcset="assets/img/mountains/peak-malysh-me.webp" type="image/webp"><img src="assets/img/mountains/peak-malysh-me.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Галымжомарт со спины на пике Малыш: деревянная скамья с надписью «Малыш 3820 м» и заснеженные горы в облаках" data-i18n-alt="photo.peak-malysh-me.alt"></picture></a></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/mountains/bukreev-with-brother.jpg" data-gallery="mountains"><picture><source srcset="assets/img/mountains/bukreev-with-brother.webp" type="image/webp"><img src="assets/img/mountains/bukreev-with-brother.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Галымжомарт с младшим братом на пике Букреева, позади заснеженные горы" data-i18n-alt="photo.bukreev-with-brother.alt"></picture></a></li>
           </ul>
   <!-- photos-mountains:end -->
           <div class="feature__story">
@@ -426,9 +428,9 @@
             <p class="story__accent" data-i18n="story.p3">Карнизный — моя следующая цель. Я вернусь.</p>
             <!-- photos-karniznyi:start -->
   <ul class="photo-strip photo-strip--3">
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-night-start.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-night-start.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Начало восхождения на Карнизный: после старта в 2 часа ночи, дальше Большого Алматинского озера — заснеженные горы под звёздами" data-i18n-alt="photo.karniznyi-night-start.alt"></picture></button></li>
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-satpaev-view.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-satpaev-view.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Вид на пик Сатпаева (Советов) по пути на Карнизный" data-i18n-alt="photo.karniznyi-satpaev-view.alt"></picture></button></li>
-            <li class="photo-strip__item"><button type="button" class="gallery__open" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-selfie.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-selfie.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Селфи Галымжомарта по пути на Карнизный на фоне заснеженных вершин" data-i18n-alt="photo.karniznyi-selfie.alt"></picture></button></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/karniznyi/karniznyi-night-start.jpg" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-night-start.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-night-start.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Начало восхождения на Карнизный: после старта в 2 часа ночи, дальше Большого Алматинского озера — заснеженные горы под звёздами" data-i18n-alt="photo.karniznyi-night-start.alt"></picture></a></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/karniznyi/karniznyi-satpaev-view.jpg" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-satpaev-view.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-satpaev-view.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Вид на пик Сатпаева (Советов) по пути на Карнизный" data-i18n-alt="photo.karniznyi-satpaev-view.alt"></picture></a></li>
+            <li class="photo-strip__item"><a class="gallery__open" href="assets/img/karniznyi/karniznyi-selfie.jpg" data-gallery="karniznyi"><picture><source srcset="assets/img/karniznyi/karniznyi-selfie.webp" type="image/webp"><img src="assets/img/karniznyi/karniznyi-selfie.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Селфи Галымжомарта по пути на Карнизный на фоне заснеженных вершин" data-i18n-alt="photo.karniznyi-selfie.alt"></picture></a></li>
           </ul>
   <!-- photos-karniznyi:end -->
             <a class="btn btn--ghost" href="#plans">
@@ -478,10 +480,10 @@
           <p class="camp__lead" data-i18n="gallery.trails.lead">Горы и природа с моих походов — мои собственные кадры.</p>
           <!-- gallery-trails:start -->
   <ul class="gallery__grid">
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/kosmostation-serpentine.webp" type="image/webp"><img src="assets/img/trails/kosmostation-serpentine.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Серпантин на спуске от Космостанции к Большому Алматинскому озеру, горы в вечернем свете" data-i18n-alt="photo.kosmostation-serpentine.alt"></picture></button></li>
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/bao-pipe-city-sunset.webp" type="image/webp"><img src="assets/img/trails/bao-pipe-city-sunset.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="На трубе при спуске с Большого Алматинского озера: силуэты гор, вдали огни города и закат" data-i18n-alt="photo.bao-pipe-city-sunset.alt"></picture></button></li>
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/kok-zhailau.webp" type="image/webp"><img src="assets/img/trails/kok-zhailau.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="Галымжомарт со спины на поляне Кок-Жайляу смотрит на горы; вокруг ельник, вдали заснеженные вершины" data-i18n-alt="photo.kok-zhailau.alt"></picture></button></li>
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="trails"><picture><source srcset="assets/img/trails/lesnaya-skazka-waterfall.webp" type="image/webp"><img src="assets/img/trails/lesnaya-skazka-waterfall.jpg" width="765" height="1360" loading="lazy" decoding="async" alt="Небольшой водопад в Лесной сказке" data-i18n-alt="photo.lesnaya-skazka-waterfall.alt"></picture></button></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/trails/kosmostation-serpentine.jpg" data-gallery="trails"><picture><source srcset="assets/img/trails/kosmostation-serpentine.webp" type="image/webp"><img src="assets/img/trails/kosmostation-serpentine.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Серпантин на спуске от Космостанции к Большому Алматинскому озеру, горы в вечернем свете" data-i18n-alt="photo.kosmostation-serpentine.alt"></picture></a></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/trails/bao-pipe-city-sunset.jpg" data-gallery="trails"><picture><source srcset="assets/img/trails/bao-pipe-city-sunset.webp" type="image/webp"><img src="assets/img/trails/bao-pipe-city-sunset.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="На трубе при спуске с Большого Алматинского озера: силуэты гор, вдали огни города и закат" data-i18n-alt="photo.bao-pipe-city-sunset.alt"></picture></a></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/trails/kok-zhailau.jpg" data-gallery="trails"><picture><source srcset="assets/img/trails/kok-zhailau.webp" type="image/webp"><img src="assets/img/trails/kok-zhailau.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="Галымжомарт со спины на поляне Кок-Жайляу смотрит на горы; вокруг ельник, вдали заснеженные вершины" data-i18n-alt="photo.kok-zhailau.alt"></picture></a></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/trails/lesnaya-skazka-waterfall.jpg" data-gallery="trails"><picture><source srcset="assets/img/trails/lesnaya-skazka-waterfall.webp" type="image/webp"><img src="assets/img/trails/lesnaya-skazka-waterfall.jpg" width="765" height="1360" loading="lazy" decoding="async" alt="Небольшой водопад в Лесной сказке" data-i18n-alt="photo.lesnaya-skazka-waterfall.alt"></picture></a></li>
           </ul>
   <!-- gallery-trails:end -->
         </div>
@@ -491,9 +493,9 @@
           <p class="camp__lead" data-i18n="gallery.stars.lead">Ночное небо над горами, снятое на телефон с выдержкой от 20 секунд до минуты. Все кадры — мои.</p>
           <!-- gallery-stars:start -->
   <ul class="gallery__grid">
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-pipe-glowing-peak.webp" type="image/webp"><img src="assets/img/stars/bao-pipe-glowing-peak.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Ночь в походе на Большое Алматинское озеро: звёзды, труба и гора, которая будто светится" data-i18n-alt="photo.bao-pipe-glowing-peak.alt"></picture></button></li>
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/titov-night-stars.webp" type="image/webp"><img src="assets/img/stars/titov-night-stars.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Скалистые горы под звёздным небом в походе на пик Титова" data-i18n-alt="photo.titov-night-stars.alt"></picture></button></li>
-            <li class="gallery__item"><button type="button" class="gallery__open" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-starry-sky.webp" type="image/webp"><img src="assets/img/stars/bao-starry-sky.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Звёздное небо в районе Большого Алматинского озера, внизу силуэты елей" data-i18n-alt="photo.bao-starry-sky.alt"></picture></button></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/stars/bao-pipe-glowing-peak.jpg" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-pipe-glowing-peak.webp" type="image/webp"><img src="assets/img/stars/bao-pipe-glowing-peak.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Ночь в походе на Большое Алматинское озеро: звёзды, труба и гора, которая будто светится" data-i18n-alt="photo.bao-pipe-glowing-peak.alt"></picture></a></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/stars/titov-night-stars.jpg" data-gallery="stars"><picture><source srcset="assets/img/stars/titov-night-stars.webp" type="image/webp"><img src="assets/img/stars/titov-night-stars.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Скалистые горы под звёздным небом в походе на пик Титова" data-i18n-alt="photo.titov-night-stars.alt"></picture></a></li>
+            <li class="gallery__item"><a class="gallery__open" href="assets/img/stars/bao-starry-sky.jpg" data-gallery="stars"><picture><source srcset="assets/img/stars/bao-starry-sky.webp" type="image/webp"><img src="assets/img/stars/bao-starry-sky.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Звёздное небо в районе Большого Алматинского озера, внизу силуэты елей" data-i18n-alt="photo.bao-starry-sky.alt"></picture></a></li>
           </ul>
   <!-- gallery-stars:end -->
         </div>
@@ -548,21 +550,22 @@
           <p class="camp__lead" data-i18n="contact.lead">Напишите мне по поводу учёбы, проектов или стажировки. Форма ничего не отправляет и не хранит — она откроет ваш почтовый клиент с готовым письмом.</p>
         </div>
         <div class="contact">
+          <p class="form-nojs"><span data-i18n="form.nojs">Форма работает только с включённым JavaScript. Напишите мне напрямую:</span> <a href="mailto:g_bekmuratov@kbtu.kz">g_bekmuratov@kbtu.kz</a></p>
           <form class="form reveal" id="contact-form" data-recipient="g_bekmuratov@kbtu.kz" novalidate>
             <div class="field">
               <label class="field__label" for="cf-name" data-i18n="form.name">Имя</label>
               <input class="field__input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error" placeholder="Как к вам обращаться" data-i18n-placeholder="form.name.ph">
-              <p class="field__error" id="cf-name-error"></p>
+              <p class="field__error" aria-live="polite" id="cf-name-error"></p>
             </div>
             <div class="field">
               <label class="field__label" for="cf-email" data-i18n="form.email">Email</label>
               <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-error" placeholder="name@example.com" data-i18n-placeholder="form.email.ph">
-              <p class="field__error" id="cf-email-error"></p>
+              <p class="field__error" aria-live="polite" id="cf-email-error"></p>
             </div>
             <div class="field">
               <label class="field__label" for="cf-message" data-i18n="form.message">Сообщение</label>
               <textarea class="field__input" id="cf-message" name="message" rows="5" maxlength="2000" required aria-describedby="cf-message-error" placeholder="Ваше сообщение…" data-i18n-placeholder="form.message.ph"></textarea>
-              <p class="field__error" id="cf-message-error"></p>
+              <p class="field__error" aria-live="polite" id="cf-message-error"></p>
             </div>
             <button class="btn btn--primary" type="submit">
               <span data-i18n="form.submit">Открыть письмо</span>
@@ -605,6 +608,7 @@
   <dialog class="lightbox" aria-labelledby="lightbox-title">
     <h2 class="visually-hidden" id="lightbox-title" data-i18n="lightbox.label">Просмотр фотографии</h2>
     <figure class="lightbox__figure"></figure>
+    <p class="lightbox__caption" aria-live="polite"></p>
     <button type="button" class="lightbox__btn lightbox__btn--close" aria-label="Закрыть" data-i18n-aria-label="lightbox.close">
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
     </button>
@@ -621,6 +625,11 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>© 2026 <span data-i18n="person.name">Галымжомарт Бекмуратов</span>. <span data-i18n="footer.rights">Тексты и фото — все права защищены. Код — MIT.</span></p>
+      <ul class="site-footer__links site-footer__contact">
+        <li><a class="link" href="mailto:g_bekmuratov@kbtu.kz"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>g_bekmuratov@kbtu.kz</a></li>
+        <li><a class="link" href="https://github.com/Galymzhomart" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>GitHub<span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/galymzhomart-bekmuratov-8b60b7423/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>LinkedIn<span class="visually-hidden" data-i18n="a11y.newTab">(откроется в новой вкладке)</span></a></li>
+      </ul>
       <ul class="site-footer__links">
         <li><a class="link" href="privacy.html" data-i18n="footer.privacy">Конфиденциальность</a></li>
         <li><a class="link" href="#main" data-i18n="footer.top">Наверх</a></li>

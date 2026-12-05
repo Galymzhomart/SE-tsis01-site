@@ -1,0 +1,17 @@
+=== RV-14: build-html.js fails loudly instead of silently ===
+baseline copy: build OK
+misspelled marker in privacy.html → build FAILED: Error: privacy.html: marker <!-- shared-footer:start/end --> not found
+data-i18n element with a child element → build FAILED: Error: index.html: data-i18n on elements with child elements: form.nojs
+unknown placeholder {{rooot}} in footer partial → build FAILED: Error: index.html: unknown placeholder {{rooot}}
+restored copy: build OK
+
+=== RV-04: the local test server enforces exactly the .htaccess rules ===
+with RedirectMatch in .htaccess    → raw photo {"raw":404,"scripts":404}
+RedirectMatch commented out (mutant) → {"raw":200,"scripts":200}  ← served with 200 = the test would now fail
+
+=== RV-11(a): "$" patterns in a name no longer corrupt the e-mail subject ===
+old: replace('{name}', name)       → "Message from the website, from AMessage from the website, from B {name} $1"
+new: replace('{name}', () => name) → "Message from the website, from A$`B $& $1"
+
+=== RV-13: check-i18n extracts the keys used by main.js ===
+mutant main.js with an unknown key → check FAILED (correct): ERROR    unknown  js/main.js: form.error.emailInvalidX
