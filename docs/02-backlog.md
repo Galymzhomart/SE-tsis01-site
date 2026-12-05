@@ -24,7 +24,7 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 | B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | done |
 | B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | done (unmoderated, live site, 05.12.2026) |
 | B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | done |
-| B-18 | Agentic code review + decisions (≥3 accepted, 1 corrected, 1 rejected) | T7 | Must | 0.3 h | 2 | todo |
+| B-18 | Agentic code review + decisions (≥3 accepted, 1 corrected, 1 rejected) | T7 | Must | 0.3 h | 2 | done — 15 findings, owner's decisions applied (docs/07) |
 | B-19 | README, AGENTS.md, LICENSE, release zip | T4, T8 | Must | 0.2 h | 2 | in progress (release zip + deploy guide done; README/AGENTS/LICENSE at CP7) |
 | B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | done — deployed 05.12.2026 20:45, re-uploaded after DEF-16; tag v1.0 at CP7 |
 | B-21 | Report, AI evidence, demo file, reflection | Submission | Must | 0.4 h | 2 | todo |
@@ -70,3 +70,4 @@ public HTTPS URL works in all three languages, tag `v1.0`, submission package co
 | 2026-12-05 | Order changed by the owner: release zip + InfinityFree guide prepared right after CP5, deployment and the user test on the live site happen before CP6 (agentic review). | Test with another person must run on the real HTTPS site and phone. |
 | 2026-12-05 | Fonts replaced (Unbounded/Manrope → Geologica/Onest) after a per-glyph test showed missing Kazakh letters (DEF-09). | NFR-09: correct Kazakh rendering. |
 | 2026-12-05 | HTTPS redirect + HSTS enabled before upload: free subdomains use the system-wide *.freedev.app certificate (verified). | Owner's information from InfinityFree + certificate check. |
+| 2026-12-05 | Agentic code review: 13 accepted, 2 corrected (RV-06 NFR-06 re-stated with measured budget, RV-15 raw names moved to a git-ignored file), 2 rejected (RV-07, RV-11 b/c). | Checkpoint 6 / T7. |

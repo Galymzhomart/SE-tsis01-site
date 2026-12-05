@@ -97,7 +97,7 @@ traceable AI-assisted ("vibe-coding") engineering process.
 | NFR-03 | Accessibility | WCAG 2.1 AA target: semantic landmarks, h1→h2→h3 hierarchy, skip link, visible `:focus-visible`, all images have localized alt text, text contrast ≥ 4.5:1, full keyboard operation, `prefers-reduced-motion` respected. | Lighthouse Accessibility ≥ 90; keyboard test; contrast script. |
 | NFR-04 | Privacy | No phone, home address, grades, documents, IIN/ID, date of birth; all photos have EXIF/GPS removed; no cookies, analytics or trackers; `localStorage` stores only the language code. | Repo-wide search; EXIF check script; DevTools Application tab. |
 | NFR-05 | Security | Site served over HTTPS; security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Content-Security-Policy`); no secrets in the repository; user input never inserted as HTML (`textContent` only); external links use `rel="noopener noreferrer"`. | Header check in DevTools; secret search; code review. |
-| NFR-06 | Performance | Each image ≤ 200 KB (WebP + JPEG fallback, explicit width/height, lazy loading except hero); fonts with `display=swap`; total JS ≤ 30 KB unminified; no framework. | Lighthouse Performance ≥ 85 (mobile); file-size script. |
+| NFR-06 | Performance | Each image ≤ 200 KB (WebP + JPEG fallback, explicit width/height, lazy loading except hero); fonts with `display=swap`; no framework. **JS budget (amended 05.12.2026 after review finding RV-06):** the i18n/UI engine (`i18n.js` + `main.js`) ≤ 30 KB uncompressed; **all JavaScript incl. the three dictionaries ≤ 32 KB transferred compressed** (InfinityFree serves Brotli). Rationale: the dictionaries are the content of three languages (≈ 66 KB uncompressed), not code; loading only one dictionary would break `file://` use and add complexity. Measured: engine 15.5 KB raw; all JS 83.0 KB raw / 27.1 KB gzip / 22.9 KB Brotli (local); 29.3 KB actually transferred on the live site incl. HTTP headers (before the review fixes). | Lighthouse Performance ≥ 85 (mobile); TC-13 (engine raw, all JS Brotli); live transfer size in `check-live.js`. |
 | NFR-07 | Maintainability | Content separated from presentation (`js/i18n/{kk,ru,en}.js` dictionaries, `data-i18n` attributes); CSS design tokens in `:root`; README + AGENTS.md; Conventional Commits; automated key-parity check for the three dictionaries. | `scripts/check-i18n.js` passes; review. |
 | NFR-08 | Compatibility | Works in current Chrome, Firefox, Edge and a mobile browser (Android Chrome or iOS Safari). | Cross-browser test cases. |
 | NFR-09 | Internationalisation / encoding | UTF-8 everywhere; `<html lang>` matches the active language; Kazakh letters Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі render correctly on the deployed site. | Visual check on HTTPS URL. |
@@ -165,3 +165,9 @@ traceable AI-assisted ("vibe-coding") engineering process.
 | US-08 | FR-13 | NFR-05, NFR-08, NFR-10 |
 
 The full AC → test → result matrix is maintained in `docs/05-tests.md` (Checkpoint 5).
+
+## 11. Requirement changes
+
+| Date | Requirement | Change | Reason |
+|---|---|---|---|
+| 05.12.2026 | NFR-06 | "total JS ≤ 30 KB unminified" → "engine ≤ 30 KB uncompressed; all JS ≤ 32 KB compressed (transferred)" | Agentic review RV-06 found 80 KB of JS shipped (incl. dictionaries) while the test measured only the engine. Owner's decision: do not bend the requirement to the code — measure the real transfer (Brotli on InfinityFree: 29.3 KB) and state the budget honestly with a rationale. |

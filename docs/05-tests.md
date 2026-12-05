@@ -12,7 +12,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | Server (automated) | `scripts/serve-prod.js` — static server that applies the **same** `Header always set` lines, `ErrorDocument 404` and deny rules as `.htaccess` |
 | Viewports | 360×740, 768×1024, 1280×800, 1920×1080 |
 | Tools | `html-validate` 8.24.2, Lighthouse 12.2.1, Node 24 scripts (`check-i18n`, `check-contrast`, `build-html --check`, `test-site`, `evidence-test-defects`) |
-| Manual / deployed | Live HTTPS site (`check-live.js`), iPhone 17 Pro (Safari) by the owner, Xiaomi Android by the tester (`docs/06-user-test.md`); Firefox not tested (known limitation); owner's own Android — TODO(user) |
+| Manual / deployed | Live HTTPS site (`check-live.js`), iPhone 17 Pro (Safari) and Vivo X300 Pro (Chrome, Android) by the owner, Xiaomi Android by the tester (`docs/06-user-test.md`); Firefox not tested (known limitation) |
 
 ## 2. Automated checks (how to run)
 
@@ -20,7 +20,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 |---|---|---|---|
 | A-1 | `node scripts/test-site.js chrome` / `edge` | E2E suite TC-01 … TC-15 (§3.1) | **15/15 pass** in Chrome and in Edge — `docs/evidence/e2e-chrome.txt`, `e2e-edge.txt` |
 | A-2 | `npx html-validate index.html privacy.html 404.html` | HTML validity + `html-validate:recommended` rules | **0 problems** (after DEF-10) |
-| A-3 | `node scripts/check-i18n.js` | Same keys in kk/ru/en, no empty/TODO values, every key used in HTML exists | **✓** 231 keys × 3 |
+| A-3 | `node scripts/check-i18n.js` | Same keys in kk/ru/en, no empty/TODO values, every key used in HTML **and in `main.js`** exists (keys extracted from the source since RV-13) | **✓** 230 keys × 3 |
 | A-4 | `node scripts/check-contrast.js` | WCAG AA for 27 real colour pairs (semi-transparent backgrounds blended) | **27/27 ≥ 4.5:1** (lowest 4.59 — tag on card) |
 | A-5 | `node scripts/build-html.js --check` | HTML pages in sync with dictionaries and partials | **ok** ×3 |
 | A-6 | Lighthouse (Chrome DevTools → Lighthouse, or `npx lighthouse <url> --preset=desktop`) | Performance, Accessibility, Best Practices, SEO | Mobile **95 / 100 / 100 / 100**, Desktop **96 / 100 / 100 / 100** (local server) — `docs/evidence/lighthouse-*.report.html` |
@@ -40,15 +40,15 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | TC-02 | Three-language switch on every page | On index, privacy, 404 press ENG, ҚАЗ, РУС | `<html lang>`, title, meta description, all texts, alt, aria-label, placeholder equal the dictionary; one button `aria-pressed=true` | 9 page × language combinations, every `data-i18n*` element equals its dictionary value | ✅ Pass |
 | TC-03 | Language detection and persistence | Fresh profile with browser language kk-KZ; choose ENG; open privacy; open `?lang=ru` | kk detected; ENG remembered across pages; URL parameter wins | As expected; `localStorage` contains only `lang=en` | ✅ Pass |
 | TC-04 | Responsive layout | 360 / 768 / 1280 / 1920 px × 3 pages × KK + EN | No horizontal scroll; body paragraphs ≥ 16 px; labels ≥ 14 px; language selector visible | 24 combinations OK (after DEF-12, DEF-T1) | ✅ Pass |
-| TC-05 | Mobile menu | 360 px: tap ☰, choose "Plans", reopen, press Esc | `aria-expanded` toggles, menu closes after link, Esc closes and returns focus to ☰ | As expected | ✅ Pass |
+| TC-05 | Mobile menu | 360 px: tap ☰, choose "Plans", reopen, press Esc; reopen and move focus outside the header; compare header Tab order with x positions | `aria-expanded` toggles, menu closes after a link, Esc closes and returns focus to ☰, focus leaving the header closes the menu, Tab order = visual order | As expected (after RV-09) | ✅ Pass |
 | TC-06 | Links and assets | Collect all links on 3 pages; load index with all lazy images | Anchors exist, internal files 200, external links `target=_blank` + `rel="noopener noreferrer"`, no failed requests | 16 anchors, 2 internal files, 3 external links, 0 failed requests | ✅ Pass |
-| TC-07 | Contact form in 3 languages | Submit empty; switch language; type invalid e-mail; then valid data | Localized errors next to fields, `aria-invalid`, focus on first invalid field, errors re-translate; valid data opens `mailto:g_bekmuratov@kbtu.kz` | As expected in KK/RU/EN | ✅ Pass |
+| TC-07 | Contact form in 3 languages | Submit empty; switch language; type invalid e-mail; correct it; submit | Localized errors, `aria-invalid`, focus on first invalid field, errors re-translate, status re-announced and cleared when all fields are valid; valid data opens `mailto:` | As expected in KK/RU/EN (after RV-08) | ✅ Pass |
 | TC-08 | Accessibility basics | On 3 pages at 360 and 1280 px: Tab, Enter; inspect DOM | First Tab = visible skip link → focus to `<main>`; visible focus outline; 1 `h1`, no skipped heading levels; all images have alt; every link/button has an accessible name containing its visible text | As expected (after DEF-13, DEF-14, DEF-T3) | ✅ Pass |
 | TC-09 | Keyboard-only operation | Language button via Enter; open a photo with Enter, ArrowRight, 5×Tab, Esc | Language changes; lightbox opens, arrows change photo, focus stays in dialog, Esc closes and returns focus | As expected | ✅ Pass |
 | TC-10 | Reduced motion | Emulate `prefers-reduced-motion: reduce`, scroll | No hidden reveal blocks, no parallax transform, no fog/star animation | As expected | ✅ Pass |
-| TC-11 | Error handling | Open `/missing-page/deep`; disable JS; block `kk.js` and press ҚАЗ | 404 status + styled 404 page with nav and languages; without JS Russian content + notice + visible nav; missing dictionary → stays RU with console warning, no crash | As expected | ✅ Pass |
-| TC-12 | Security headers and deny rules | Read response headers; request dev files and raw photos; scan HTML | CSP (no `unsafe-*`), nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy; dev files → 403; no inline scripts/handlers/styles | As expected | ✅ Pass |
-| TC-13 | Performance budget | Load index, measure assets | Images ≤ 200 KB with width/height and `loading=lazy`; engine JS ≤ 30 KB | 15 images OK; JS 13.7 KB; first load ≈ 100 KB incl. fonts | ✅ Pass |
+| TC-11 | Error handling | Open `/missing-page/deep`; disable JS; block `main.js`; block `kk.js` and press ҚАЗ | 404 status + styled page; without JS: Russian content, notice, nav, the form replaced by an e-mail link, photos are links to the image; `main.js` blocked: all content visible; missing dictionary → RU with warning | As expected (after RV-01, RV-03, RV-10) | ✅ Pass |
+| TC-12 | Security headers and deny rules | Read response headers; request 9 development paths (incl. a raw photo, scripts, docs, partials, node_modules); scan HTML | Headers present, CSP without `unsafe-*`; development paths not served (403/404); no inline scripts/handlers/styles. Since RV-04 the test server reads **only** the `.htaccess` rules | As expected | ✅ Pass |
+| TC-13 | Performance budget (NFR-06 as amended) | Load index, measure assets | Images ≤ 200 KB with width/height and `loading=lazy`; engine ≤ 30 KB raw; all JS ≤ 32 KB Brotli | 15 images OK; engine 15.5 KB; all JS 81 KB raw / 22.9 KB Brotli | ✅ Pass |
 | TC-14 | UTF-8 and Kazakh letters | Check charset header; KK page text; real glyphs of both web fonts | UTF-8; letters Ә Ғ Қ Ң Ө Ұ Ү І present; all 18 Kazakh glyphs exist in the heading and body fonts (400 + 700) | Geologica + Onest: 18/18 (after DEF-09, DEF-T2, DEF-T4) | ✅ Pass |
 | TC-15 | No CSP violations / JS errors | Collected during TC-01 … TC-14 | 0 | 0 | ✅ Pass |
 
@@ -57,7 +57,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | ID | Test | Steps | Expected | Actual | Status |
 |---|---|---|---|---|---|
 | TC-16 | Firefox compatibility | Open the live site in Firefox; switch 3 languages; menu at 360 px; form; lightbox | Same behaviour as Chrome/Edge | **Not executed** — Firefox not available; recorded as a known limitation in `submission/04_Demo.txt`. Mitigation: only standard APIs are used (`<dialog>`, IntersectionObserver, CSS custom properties), all supported by current Firefox | ⚠ Not run |
-| TC-17 | Real mobile devices | Live URL on phones: text size, fonts, readability, menu, lightbox, tap feedback, form | Readable, no horizontal scroll, menu and lightbox work by touch | **iPhone 17 Pro, Safari (iOS)** — owner, 05.12.2026: text size, fonts, readability, lightbox open/close, tap highlight of interactive elements OK. **Xiaomi, Android** — tester (TC-21): site usable, form sent end-to-end. Owner's own Android: TODO(user) | ✅ Pass (iOS Safari + Android) |
+| TC-17 | Real mobile devices | Live URL on phones: text size, fonts, readability, menu, lightbox, tap feedback, form | Readable, no horizontal scroll, menu and lightbox work by touch | **iPhone 17 Pro, Safari (iOS)** — owner, 05.12.2026: text size, fonts, readability, lightbox open/close, tap highlight of interactive elements OK. **Xiaomi, Android** — tester (TC-21): site usable, form sent end-to-end. **Vivo X300 Pro, Chrome (Android)** — owner, 05.12.2026: live site, languages, photos, menu OK | ✅ Pass (iOS Safari + 2 Android phones) |
 | TC-18 | Deployed HTTPS | Open `http://galymzhomart.freedev.app` and `https://…`; click the padlock | Redirect to HTTPS; valid certificate (*.freedev.app) | `http://` → `https://…/?i=1` (anti-bot parameter); TLS 1.3, certificate `*.freedev.app` by ZeroSSL ECC DV SSL CA 2, valid until 02.02.2027; owner: Chrome shows "Connection is secure" (screenshot) | ✅ Pass |
 | TC-19 | Deployed encoding and Kazakh letters | Live site → ҚАЗ / РУС / ENG on index, privacy and 404 | `text/html; charset=utf-8`; all texts match the dictionaries; Kazakh letters in the web fonts | `charset=utf-8`; 9 page × language combinations match; «Ғалымжомарт Бекмұратов» — Geologica + Onest 18/18 glyphs; 15/15 photos loaded; 360 px without horizontal scroll | ✅ Pass |
 | TC-20 | Deployed 404, headers, dev files | Open `/nope/deeper`; read response headers of index.html; request dev files | Custom 404 page with status 404; all security headers; dev files not readable | 404 status + styled trilingual page; CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy present; `/content/profile.md`, `/docs/…` → 404 (not uploaded), `/package.json` → 403, `/.htaccess` → no response (hosting proxy drops dot-files) | ✅ Pass |
@@ -124,6 +124,8 @@ Visual proof of the glyphs: `docs/evidence/kazakh-glyphs.png` (Geologica 700 + O
 
 **Lesson from DEF-16:** automated tests compare texts with the dictionaries, so they cannot detect a dictionary text that is *untrue*.
 Content claims must be re-read whenever the content changes (added to the release checklist in `docs/deploy-infinityfree.md` §0).
+
+**Agentic code review (Checkpoint 6):** 15 findings, decisions and fixes in `docs/07-code-review.md`; the tests above were extended to lock in every accepted fix.
 
 ## 6. Security and dependability review
 

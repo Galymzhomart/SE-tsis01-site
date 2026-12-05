@@ -93,22 +93,23 @@ All photos: owner and copyright — Galymzhomart Bekmuratov. Processed 05.12.202
 (portrait 800 px), WebP + JPEG ≤ 200 KB, all metadata removed (EXIF incl. GPS, date, device; script verifies 0 bytes left).
 Every photo was checked visually for other people, car plates and documents.
 
-| # | Raw file (real name) | Published id | Placement | People / privacy check | Status |
+| # | Raw file | Published id | Placement | People / privacy check | Status |
 |---|---|---|---|---|---|
 | 1 | IMG_0746.JPG | peak-malysh-me | Mountains block | Owner from behind | published |
 | 2 | IMG_3520.JPG | kok-zhailau | Trails gallery | Person from behind = the owner (confirmed 05.12.2026) | published |
 | 3 | IMG_5459.JPG | kosmostation-serpentine | Trails gallery | Buildings far away, no people visible | published |
 | 4 | IMG_5480.JPG | bao-pipe-city-sunset | Trails gallery | No people | published |
 | 5 | IMG_5564.JPG | peak-turist-me | Mountains block (main) | Owner; summit sign "3965 м" = altitude source | published |
-| 6 | IMG_20260414_065840.jpg | mountains-near-university | Education | A passer-by in the park (bottom-left) → bottom 25 % cropped | published (cropped) |
-| 7 | IMG_20260627_155024.jpg | portrait-bao-raincoat | About — main portrait | Owner; a car far away, plate unreadable | published |
-| 8 | IMG_20260826_211803.jpg | titov-night-stars | Stars gallery | No people | published |
-| 9 | IMG_20260920_165227.jpg | lesnaya-skazka-waterfall | Trails gallery | No people | published |
-| 10 | IMG_20261018_033619.jpg | bao-starry-sky | Stars gallery | No people | published |
-| 11 | IMG_20261018_045929.jpg | karniznyi-night-start | Karniznyi story | No people | published |
-| 12 | IMG_20261018_084548.jpg | karniznyi-satpaev-view | Karniznyi story | No people | published |
-| 13 | IMG_20261018_085832.jpg | karniznyi-selfie | Karniznyi story | Owner (selfie) | published |
-| 14 | IMG_20261019_142958.jpg | bao-pipe-glowing-peak | Stars gallery (first) | No people visible | published |
+| 6 | private¹ | mountains-near-university | Education | A passer-by in the park (bottom-left) → bottom 25 % cropped | published (cropped) |
+| 7 | private¹ | portrait-bao-raincoat | About — main portrait | Owner; a car far away, plate unreadable | published |
+| 8 | private¹ | titov-night-stars | Stars gallery | No people | published |
+| 9 | private¹ | lesnaya-skazka-waterfall | Trails gallery | No people | published |
+| 10 | private¹ | bao-starry-sky | Stars gallery | No people | published |
+| 11 | private¹ | karniznyi-night-start | Karniznyi story | No people | published |
+| 12 | private¹ | karniznyi-satpaev-view | Karniznyi story | No people | published |
+| 13 | private¹ | karniznyi-selfie | Karniznyi story | Owner (selfie) | published |
+| 14 | private¹ | bao-pipe-glowing-peak | Stars gallery (first) | No people visible | published |
 | 15 | Букреева1-18.jpeg (dictated as "Букреева 1-18.jpg") | bukreev-with-brother | Mountains block | Owner + younger brother (adult); no other people | published — consent 05.12.2026 |
 
-Name check: files #1–#5 and #11 have upper-case `.JPG` (dictated `.jpg`) — same files; #15 differs in name (no space) and extension (`.jpeg`).
+Name check (05.12.2026): all 15 dictated names matched the real files (#15 differed in spelling/extension, files #1–#5 had upper-case `.JPG`).
+¹ File names that contain dates/times of trips are kept only in the git-ignored `content/photos.local.json` (RV-15).

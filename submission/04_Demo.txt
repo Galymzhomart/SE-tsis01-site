@@ -31,7 +31,8 @@ Known limitations:
    If the font service is unavailable, a system font is used.
 5. Free hosting: no server-side code, daily hit limits of the free plan; possible short downtime.
 6. Tested: Chrome 158 and Edge 158 (automated, 15/15 locally; live site 23/23), iPhone 17 Pro Safari
-   (owner), Xiaomi Android (user test, form sent end-to-end). NOT tested: Firefox (not available).
+   and Vivo X300 Pro Chrome (owner), Xiaomi Android (user test, form sent end-to-end).
+   NOT tested: Firefox (not available).
 7. Dot-files (e.g. /.htaccess) are dropped by the hosting proxy (empty response) — intended, nothing is exposed.
 8. Re-uploading with "Extract" over existing files in the InfinityFree File Manager can fail with
    "Invalid response from server"; uploading again (or deleting old files first) works.

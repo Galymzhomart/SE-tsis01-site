@@ -284,7 +284,7 @@ stated explicitly on the page so the metaphor is not a false claim.
 
 ### DD-06 — Native `<dialog>` for the photo lightbox instead of a library
 `showModal()` gives the focus trap, Esc-to-close and an inert background natively (no 3rd-party JS, ~40 lines in `main.js`).
-Trade-off: very old browsers without `<dialog>` simply do not open the lightbox — thumbnails stay visible (graceful degradation).
+Trade-off: very old browsers without `<dialog>` simply do not open the lightbox. Since review RV-10 every thumbnail is a real link to the JPEG, so without JavaScript or `<dialog>` the photo still opens (true graceful degradation); a live caption announces "alt — n / N".
 
 ### DD-08 — Fonts chosen by measured Kazakh glyph coverage (Geologica + Onest)
 18 Google fonts were measured (width of each Kazakh glyph in "font, Courier New" vs "Courier New"). Unbounded, Manrope, Jost and
@@ -295,7 +295,7 @@ Trade-off: slightly less distinctive headings than Unbounded, but correct Kazakh
 ### DD-07 — Build-time pre-rendering of shared parts (`scripts/build-html.js`)
 Header, footer, icon sprite, hero SVG, galleries and the Russian default text are injected into the HTML by a Node script that runs
 on the developer's machine, not on the server. The deployed site stays plain static files (C-01), while the source has no duplicated
-header/footer (removes the DD-01 cost) and works without JavaScript. `--check` mode detects pages that are out of date.
+header/footer (removes the DD-01 cost) and works without JavaScript. `--check` mode detects pages that are out of date. Since review RV-14 a missing marker, a `data-i18n` element with child elements or an unknown `{{placeholder}}` stops the build with an error; CSS/JS links get `?v=<content hash>` so caches never mix versions.
 
 ---
 
