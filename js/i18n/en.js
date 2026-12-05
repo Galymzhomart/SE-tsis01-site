@@ -147,7 +147,7 @@ window.I18N.en = {
   'hobbies.ach.gym': 'Team lead of the GYM Booking System team project.',
 
   'gallery.stars.title': 'Stars over Alatau',
-  'gallery.stars.lead': 'The night sky over the mountains, shot on a phone with exposures from 20 seconds to a minute. Only my own shots and landscapes — I do not publish photos of people.',
+  'gallery.stars.lead': 'The night sky over the mountains, shot on a phone with exposures from 20 seconds to a minute. All shots are my own.',
   'gallery.stars.empty': 'Night shots will appear here after my next trip to the mountains.',
 
   'plans.title': 'Future plans',
@@ -208,7 +208,7 @@ window.I18N.en = {
   'privacy.third.title': 'Third-party services',
   'privacy.third.text': 'Fonts are loaded from Google Fonts, so your browser shares your IP address with Google. The InfinityFree hosting may keep standard technical server logs.',
   'privacy.me.title': 'What I publish about myself',
-  'privacy.me.text': 'Only my studies, projects, interests and professional contacts. There is no phone number, address, grades, documents or ID numbers here. The photos show landscapes only: I do not publish people, not even friends. Metadata, including geolocation, is removed from the photos.',
+  'privacy.me.text': 'Only my studies, projects, interests and professional contacts. There is no phone number, address, grades, documents or ID numbers here. I publish only my own photos — landscapes and photos of myself. One photo with my younger brother is published with his consent; I do not publish photos of friends. Metadata, including geolocation, is removed from all photos.',
   'privacy.contact.title': 'Contact',
   'privacy.contact.text': 'If you would like me to remove something from the site, write to me using the form on the home page.',
   'privacy.back': 'Back to the home page',
@@ -232,7 +232,7 @@ window.I18N.en = {
   'alt.contact': 'Base camp',
   'story.link': 'Next summit — see \"Plans\"',
   'gallery.trails.title': 'From the trails',
-  'gallery.trails.lead': 'Mountains and nature from my hikes — landscapes only, no people.',
+  'gallery.trails.lead': 'Mountains and nature from my hikes — my own shots.',
   'gallery.trails.empty': 'Photos from the trails will appear here soon.',
   'lightbox.label': 'Photo viewer',
   'lightbox.close': 'Close',

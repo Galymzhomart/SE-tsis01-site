@@ -47,7 +47,7 @@ Source: `content/profile.md` → "Omitted on purpose" (interview with Claude, 05
 | O-06 | Links to team GitHub repositories | Omitted | Shared work of a team; no consent from all members. Only the owner's role is described. |
 | O-07 | Kindergartens, dates | Omitted | Not needed for the site's purpose. |
 | O-08 | Name of the restaurant where the owner worked | Omitted | Not needed; only "waiter" is published. |
-| O-09 | Photos with friends | Omitted | Other people; the site shows only the owner's landscapes. |
+| O-09 | Photos with friends | Omitted | Other people; the site shows only the owner's own photos (landscapes and photos of himself) and one photo with his younger brother published with consent. |
 | O-10 | Names of the brother and friends | Omitted | Other people (the brother is mentioned only as "with my brother"). |
 | O-11 | Badge price and scoring rules of "15 peaks of Alatau" | Omitted | Not relevant to the site's purpose. |
 
