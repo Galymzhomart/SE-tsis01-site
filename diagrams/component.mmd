@@ -1,0 +1,47 @@
+%% Component diagram: deployable files (htdocs) and development-only tooling.
+flowchart TB
+  subgraph server["InfinityFree (Apache) — htdocs/"]
+    HT[".htaccess<br/>404, security headers, cache, HTTPS redirect"]
+    subgraph pages["Pages"]
+      IDX["index.html"]
+      PRV["privacy.html"]
+      NF["404.html"]
+    end
+    CSS["css/style.css<br/>tokens · layout · components · motion"]
+    subgraph js["JavaScript"]
+      I18N["js/i18n.js<br/>detect · apply · switcher"]
+      MAIN["js/main.js<br/>menu · scroll-spy · altimeter · reveal · form"]
+      subgraph dict["Dictionaries (window.I18N)"]
+        KK["js/i18n/kk.js"]
+        RU["js/i18n/ru.js"]
+        EN["js/i18n/en.js"]
+      end
+    end
+    IMG["assets/img/*.webp|jpg<br/>(EXIF stripped)"]
+    ICO["assets/icons/*.svg"]
+  end
+
+  GF[("Google Fonts CDN<br/>Unbounded, Manrope (OFL)")]
+  LS[("Browser localStorage<br/>lang code only")]
+  MC[("Visitor mail client<br/>mailto:")]
+
+  subgraph dev["Development only (not deployed)"]
+    PROF["content/profile.md<br/>source of truth"]
+    SCR["scripts/*.js<br/>check-i18n · contrast · images · links · release"]
+    DOCS["docs/ · diagrams/ · submission/"]
+  end
+
+  HT --> NF
+  IDX & PRV & NF --> CSS
+  IDX & PRV & NF --> I18N
+  IDX & PRV & NF --> MAIN
+  IDX --> IMG
+  CSS -.-> ICO
+  I18N --> KK & RU & EN
+  I18N --> LS
+  MAIN -- "i18n:change / t()" --> I18N
+  MAIN --> MC
+  CSS --> GF
+  PROF -. "content written into" .-> RU
+  SCR -. "verifies" .-> dict
+  SCR -. "builds release zip of" .-> server

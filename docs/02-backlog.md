@@ -9,7 +9,7 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 |---|---|---|---|---|---|---|
 | B-01 | Requirements, risks, user stories, AC | T1 | Must | 0.3 h | 1 | done |
 | B-02 | Privacy & ethics review, content inventory, profile template | T2 | Must | 0.2 h | 1 | done |
-| B-03 | Sitemap, wireframes, architecture, UML (Mermaid), design decisions | T3 | Must | 0.3 h | 1 | todo |
+| B-03 | Sitemap, wireframes, architecture, UML (Mermaid), design decisions | T3 | Must | 0.3 h | 1 | done |
 | B-04 | Page skeleton: semantic HTML for index / privacy / 404, header, nav, footer, skip link | FR-01, FR-12, NFR-03 | Must | 0.3 h | 1 | todo |
 | B-05 | Design system: CSS tokens, typography (Kazakh-safe fonts), layout, "Alatau" hero SVG | NFR-01, NFR-07 | Must | 0.4 h | 1 | todo |
 | B-06 | Content sections from `content/profile.md` (RU first) | FR-04 – FR-08 | Must | 0.3 h | 1 | todo |

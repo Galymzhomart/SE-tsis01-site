@@ -1,0 +1,30 @@
+%% Use-case diagram (Mermaid has no native UML use-case type: actors = stadium nodes,
+%% use cases = rounded nodes inside the system boundary subgraph).
+%% Edges to right-hand actors are written "use case --- actor" so the layout puts them on the right.
+flowchart LR
+  visitor([Visitor<br/>student / employer])
+
+  subgraph site["Alatau personal website (system boundary)"]
+    direction TB
+    UC1(UC-01 Read introduction<br/>FR-01)
+    UC2(UC-02 Switch language KK/RU/EN<br/>FR-02, FR-03)
+    UC3(UC-03 Navigate sections<br/>FR-12, FR-14)
+    UC4(UC-04 View education and subjects<br/>FR-04, FR-05)
+    UC5(UC-05 View projects and skills<br/>FR-06)
+    UC6(UC-06 View hobbies, gallery, plans<br/>FR-07, FR-08)
+    UC9(UC-09 Open professional links<br/>FR-10)
+    UC10(UC-10 Read privacy statement<br/>FR-11)
+    UC7(UC-07 Send message via contact form<br/>FR-09)
+    UC8(UC-08 Validate form input)
+    UC11(UC-11 Publish release<br/>T8)
+  end
+
+  teacher([Instructor / TA])
+  owner([Site owner])
+  mail[(Visitor's<br/>mail client)]
+
+  visitor --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC9 & UC10 & UC7
+  UC2 & UC3 & UC4 & UC10 --- teacher
+  UC7 -. "«include»" .-> UC8
+  UC7 --- mail
+  UC11 --- owner

@@ -1,0 +1,36 @@
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser (HTML page)
+  participant I as js/i18n.js
+  participant D as window.I18N (kk/ru/en.js)
+  participant S as localStorage
+  participant M as js/main.js
+
+  V->>B: Open index.html (optionally ?lang=kk)
+  B->>D: Load dictionaries (script tags)
+  B->>I: Load i18n.js
+  I->>I: Read ?lang= from URL
+  alt no valid ?lang
+    I->>S: getItem("lang") (try/catch)
+    S-->>I: "ru" | null
+    alt nothing stored
+      I->>I: Match navigator.languages, else "ru"
+    end
+  end
+  I->>D: Get dictionary for lang
+  alt dictionary missing
+    I->>I: console.warn + fallback to I18N.ru
+  end
+  I->>B: Set html lang, title, meta description
+  I->>B: Fill [data-i18n], alt, aria-label, placeholder (textContent)
+  I->>B: Set aria-pressed on language buttons
+  I-->>M: dispatch "i18n:change"
+  M->>B: Re-render visible validation messages
+
+  V->>B: Click "ENG"
+  B->>I: click handler
+  I->>S: setItem("lang", "en")
+  I->>B: history.replaceState(?lang=en)
+  I->>B: Re-apply translations (no reload, scroll kept)
+  I-->>M: dispatch "i18n:change"

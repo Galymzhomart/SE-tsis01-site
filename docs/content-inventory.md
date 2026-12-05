@@ -47,16 +47,17 @@ No JavaScript libraries are shipped to visitors.
 ## C. Route "camps" and altitudes (fact check)
 
 Altitudes are written with "≈" and rounded. Sources to verify during Checkpoint 3; if a value cannot be confirmed it is removed from the site.
+Camps are assigned so that the altitude **only increases** along the page (section order unchanged) — decision by the student, 2026-12-05.
 
 | Camp (section) | Place | Approx. altitude | Source (to verify) | Confidence |
 |---|---|---|---|---|
 | Start — Hero/About | Almaty (city centre; city spans ≈ 600–1 700 m) | ≈ 850 m | Wikipedia "Almaty" | Medium — city is on a slope, a single number is a simplification |
 | Education | Medeu (skating rink) | ≈ 1 690 m | Wikipedia "Medeu" | High |
 | Subjects | Shymbulak (ski resort base) | ≈ 2 260 m | Wikipedia "Shymbulak" | High |
-| Projects & Skills | Talgar Pass | ≈ 3 160 m | Wikipedia "Talgar Pass" / Shymbulak resort | Medium |
-| Hobbies & Achievements | Big Almaty Lake | ≈ 2 510 m | Wikipedia "Big Almaty Lake" | High |
-| Future plans — summit | Talgar Peak | ≈ 4 970 m | Wikipedia "Talgar (peak)" (4 973–4 979 m in different sources) | Medium |
+| Projects & Skills | Big Almaty Lake | ≈ 2 510 m | Wikipedia "Big Almaty Lake" | High |
+| Hobbies & Achievements | Talgar Pass | ≈ 3 160 m | Wikipedia "Talgar Pass" / Shymbulak resort | Medium |
+| Future plans — summit | Talgar Peak | ≈ 4 979 m | Wikipedia "Talgar (peak)" (4 973–4 979 m in different sources) | Medium |
 | Contact | "Base-camp radio" (no altitude) | — | — | — |
 
-⚠ Note: Big Almaty Lake (≈ 2 510 m) is **lower** than Talgar Pass (≈ 3 160 m), so the altitude sequence is not monotonic.
-Decision needed at Checkpoint 2 (see `docs/04-design.md`).
+Change log: initial draft (CP1) had Projects = Talgar Pass and Hobbies = Big Almaty Lake, which made the altitude drop
+(3 160 → 2 510 m). Swapped camp names at CP2; section order kept.
