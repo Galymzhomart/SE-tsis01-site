@@ -37,6 +37,7 @@ Legend: ⚠ AI is unsure, please check · ✎ stylistic choice, confirm · ✔ r
 | K-23 | `notfound.title` | Сіз жолдан адасып кеттіңіз | Changed → «Сіз жолдан адасып кеттіңіз» | ✔ owner, 05.12.2026 |
 | K-24 | `privacy.*` | (whole page) | Formal register for the privacy statement. | ✔ owner, 05.12.2026 — correct as drafted |
 | K-26 | `photo.*.alt` (13 keys) | Alt texts of the photos | Written from the owner's descriptions in `content/photos.md` — check place names (e.g. «Сәтбаев (Советов) шыңы»). | ✔ owner, 05.12.2026 — correct as drafted |
+| K-27 | `privacy.me.text`, `gallery.stars.lead`, `gallery.trails.lead` | «Тек өз суреттерімді жариялаймын — пейзаждар мен өзімнің суреттерім. Інімен түскен бір сурет оның келісімімен жарияланды; достарымның суреттерін жарияламаймын…» · «Барлық кадр — менікі.» · «…өзім түсірген кадрлар.» | New texts after DEF-16 (05.12.2026, after the owner's review) | TODO(user) |
 | K-25 | `alt.subjects`, `alt.projects` | Үлкен Алматы көлі, Үлкен Алматы шыңы | Changed → full names «Үлкен Алматы көлі», «Үлкен Алматы шыңы» (altimeter label may wrap to 2 lines) | ✔ owner, 05.12.2026 |
 
 ## English — phrases to check

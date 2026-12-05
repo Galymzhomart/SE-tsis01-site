@@ -1,7 +1,7 @@
 # 05 — Testing, Debugging, Security and Dependability
 
 Checkpoint #04 (Quality review) · Task T6 · Date: 05.12.2026
-Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freedev.app (deployed tests: TODO(user) after upload)
+Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freedev.app — deployed by the owner on **05.12.2026, 20:45**; live checks the same evening (`node scripts/check-live.js`, 23/23, `docs/evidence/live-check.txt`)
 
 ## 1. Test environment
 
@@ -26,6 +26,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | A-6 | Lighthouse (Chrome DevTools → Lighthouse, or `npx lighthouse <url> --preset=desktop`) | Performance, Accessibility, Best Practices, SEO | Mobile **95 / 100 / 100 / 100**, Desktop **96 / 100 / 100 / 100** (local server) — `docs/evidence/lighthouse-*.report.html` |
 | A-7 | `node scripts/process-photos.js` | Photo size ≤ 200 KB, metadata removed and re-verified | 15 photos, **0 B metadata** |
 | A-8 | `node scripts/build-release.js` | Allow-list release zip, forbidden paths check | 41 files, 0 forbidden |
+| A-9 | `node scripts/check-live.js` | Deployed site in real Chrome (passes the hosting's JS anti-bot check): redirect, certificate, headers, 404, dev files, 3 languages × 3 pages, photos, Kazakh glyphs, mobile width, console | **23/23** on 05.12.2026 — `docs/evidence/live-check.txt`, `live-desktop-kk.png`, `live-mobile-kk.png` |
 
 **Lighthouse in the browser (for the deployed site):** open the site in Chrome → F12 → *Lighthouse* tab → Mode *Navigation*, Device *Mobile* → Categories: all → *Analyze page load*. Repeat with *Desktop*. Save the report (⋮ → *Save as HTML*) into `screenshots/`. Note: Lighthouse simulates a slow phone, scores vary by ± 5 between runs (we saw Mobile Performance 89–98 for the same build).
 
@@ -57,9 +58,9 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 |---|---|---|---|---|---|
 | TC-16 | Firefox compatibility | Open the live site in Firefox; switch 3 languages; menu at 360 px (Ctrl+Shift+M); form; lightbox | Same behaviour as Chrome/Edge | TODO(user) | TODO(user) |
 | TC-17 | Real mobile device | On a phone (Android Chrome or iOS Safari): open the live URL, menu, language switch, photos, form | Readable, no horizontal scroll, menu and lightbox work by touch | TODO(user) — done by the tester in `docs/06-user-test.md` | TODO(user) |
-| TC-18 | Deployed HTTPS | Open `http://galymzhomart.freedev.app` and `https://…`; click the padlock | Redirect to HTTPS; valid certificate (*.freedev.app) | Pre-deploy check 05.12.2026: HTTPS opens with TLS 1.3, wildcard ZeroSSL certificate valid until 02.02.2027, HTTP already redirects. After upload: TODO(user) | TODO(user) |
-| TC-19 | Deployed encoding and Kazakh letters | Live site → ҚАЗ; look at the name «Ғалымжомарт Бекмұратов» and the "15 peaks" list | All Kazakh letters in the same font as the rest of the word | TODO(user) | TODO(user) |
-| TC-20 | Deployed 404 and headers | Open `https://galymzhomart.freedev.app/xyz`; DevTools → Network → index.html → Response Headers | Custom 404 page; headers from §5 present | TODO(user) | TODO(user) |
+| TC-18 | Deployed HTTPS | Open `http://galymzhomart.freedev.app` and `https://…`; click the padlock | Redirect to HTTPS; valid certificate (*.freedev.app) | `http://` → `https://…/?i=1` (anti-bot parameter); TLS 1.3, certificate `*.freedev.app` by ZeroSSL ECC DV SSL CA 2, valid until 02.02.2027; owner: Chrome shows "Connection is secure" (screenshot) | ✅ Pass |
+| TC-19 | Deployed encoding and Kazakh letters | Live site → ҚАЗ / РУС / ENG on index, privacy and 404 | `text/html; charset=utf-8`; all texts match the dictionaries; Kazakh letters in the web fonts | `charset=utf-8`; 9 page × language combinations match; «Ғалымжомарт Бекмұратов» — Geologica + Onest 18/18 glyphs; 15/15 photos loaded; 360 px without horizontal scroll | ✅ Pass |
+| TC-20 | Deployed 404, headers, dev files | Open `/nope/deeper`; read response headers of index.html; request dev files | Custom 404 page with status 404; all security headers; dev files not readable | 404 status + styled trilingual page; CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy present; `/content/profile.md`, `/docs/…` → 404 (not uploaded), `/package.json` → 403, `/.htaccess` → no response (hosting proxy drops dot-files) | ✅ Pass |
 | TC-21 | Test with another person | `docs/06-user-test.md` | Tester completes tasks without help | TODO(user) | TODO(user) |
 | TC-22 | Screen reader spot check (optional) | Windows Narrator (Ctrl+Win+Enter) or Android TalkBack: skip link, headings, language buttons, a photo | Names and alt texts read in the chosen language | TODO(user) | TODO(user) |
 
@@ -83,9 +84,9 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | AC-14 | Skip link visible, focus to `<main>` | TC-08 | ✅ |
 | AC-15 | Visible focus, everything keyboard-operable | TC-08, TC-09, TC-05 | ✅ |
 | AC-16 | Reduced motion disables parallax and reveal | TC-10 | ✅ |
-| AC-17 | Unknown URL → custom 404 with nav + languages | TC-11 (local, real 404 status) · TC-20 (deployed) | ✅ local / TODO(user) |
+| AC-17 | Unknown URL → custom 404 with nav + languages | TC-11 (local) · TC-20 (deployed) | ✅ |
 | AC-18 | JS disabled → Russian content + notice | TC-11 | ✅ |
-| AC-19 | HTTPS with valid certificate, Kazakh letters correct | TC-14 (local), TC-18 + TC-19 (deployed) | ✅ local / TODO(user) |
+| AC-19 | HTTPS with valid certificate, Kazakh letters correct | TC-14 (local), TC-18 + TC-19 (deployed) | ✅ |
 
 ## 5. Defects found and fixed
 
@@ -108,6 +109,7 @@ Website defects (all found by our own checks, screenshots or tools — none repo
 | DEF-13 | Medium | Header (mobile) | Lighthouse `link-name` | Logo link had no accessible name < 480 px (name hidden with `display:none`) | Visually hidden instead of `display:none` | `b87056b` |
 | DEF-14 | Medium | Language buttons | Lighthouse `label-content-name-mismatch` | WCAG 2.5.3: visible "ҚАЗ" not part of `aria-label="Қазақша"` (voice control "click ҚАЗ" fails) | `aria-label="ҚАЗ — Қазақша"` etc. | `b87056b` |
 | DEF-15 | Privacy | Photo #6 | Visual check | A passer-by in the park | Bottom 25 % cropped in `process-photos.js` | `1543d7b` |
+| DEF-16 | **High** (false claim) | `privacy.me.text`, `gallery.stars.lead`, `gallery.trails.lead` (KK/RU/EN) | **Manual check of the live site by the owner** (05.12.2026, after deployment) | Texts said "the photos show landscapes only / I do not publish people", but the site shows the owner's portraits and one photo with his younger brother (published with consent) — a false statement written before the photos were added | All three texts rewritten in 3 languages: "only my own photos — landscapes and photos of myself; one photo with my younger brother with his consent; no photos of friends; metadata incl. geolocation removed". All dictionaries searched for other outdated photo statements (none left); `docs/03` O-09 wording updated. New KK text → translation review K-27 | `08f944e` |
 
 Test-suite defects (the website was correct; the test was wrong or too weak). Rule followed: **a test may only be changed if the evidence shows the site behaves correctly, and the corrected test must still fail on a real defect (mutation check).** Full output: `docs/evidence/test-defects-evidence.txt` (`node scripts/evidence-test-defects.js`).
 
@@ -120,11 +122,14 @@ Test-suite defects (the website was correct; the test was wrong or too weak). Ru
 
 Visual proof of the glyphs: `docs/evidence/kazakh-glyphs.png` (Geologica 700 + Onest 400, all upper- and lower-case Kazakh letters).
 
+**Lesson from DEF-16:** automated tests compare texts with the dictionaries, so they cannot detect a dictionary text that is *untrue*.
+Content claims must be re-read whenever the content changes (added to the release checklist in `docs/deploy-infinityfree.md` §0).
+
 ## 6. Security and dependability review
 
 | Area | Status | Evidence / notes |
 |---|---|---|
-| HTTPS | ✅ (platform) | `*.freedev.app` wildcard certificate (ZeroSSL, valid to 02.02.2027), TLS 1.3, HTTP→HTTPS redirect by the platform + `.htaccess` rule (loop-safe) + HSTS 1 year. Deployed check TC-18: TODO(user) |
+| HTTPS | ✅ | `*.freedev.app` wildcard certificate (ZeroSSL, valid to 02.02.2027), TLS 1.3, HTTP→HTTPS redirect, HSTS 1 year — verified on the live site (TC-18) |
 | Security headers | ✅ | CSP without `unsafe-inline`/`unsafe-eval`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY` + `frame-ancestors 'none'`, `Permissions-Policy` (TC-12). Proven: inline `style` injected in a test page was blocked by the CSP |
 | Input validation | ✅ | Client-side rules (length, e-mail pattern) with localized messages; input is never inserted as HTML (`textContent` only); `mailto:` parameters are `encodeURIComponent`-encoded; no server processing exists, so there is nothing to inject into |
 | Secrets | ✅ | Repository scan before push: no API keys, passwords, tokens, private keys, phone or 12-digit ID numbers; only the public university e-mail. No credentials in code or submission. Git author e-mail set to the university address before the first push (personal address not exposed) |

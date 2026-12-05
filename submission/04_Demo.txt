@@ -11,7 +11,7 @@ or open a link with ?lang=kk | ?lang=ru | ?lang=en, e.g. https://galymzhomart.fr
 Source repository: https://github.com/Galymzhomart/SE-tsis01-site
 Final commit identifier: TODO(user) — full hash of the commit tagged v1.0 (git rev-parse v1.0^{commit})
 Release tag: v1.0 (TODO(user) after deployment); first AI output: tag v0.1-first-output
-Launch date: TODO(user)
+Launch date: 05.12.2026, 20:45 (Asia/Almaty) — first deployment; re-uploaded after fix DEF-16 (photo statements): TODO(user) date/time
 
 Login / test credentials: none — no login required. The site has no authentication by design
 (no private content; see docs/01-requirements.md §4).
@@ -28,5 +28,6 @@ Known limitations:
 4. Fonts are loaded from Google Fonts (visitor IP is shared with Google; disclosed on the privacy page).
    If the font service is unavailable, a system font is used.
 5. Free hosting: no server-side code, daily hit limits of the free plan; possible short downtime.
-6. Tested browsers: Chrome 158 and Edge 158 (automated, 15/15), Firefox and a real phone —
-   TODO(user) (manual tests TC-16, TC-17).
+6. Tested browsers: Chrome 158 and Edge 158 (automated, 15/15 locally; live site 23/23 checks),
+   Firefox and a real phone — TODO(user) (manual tests TC-16, TC-17).
+7. Dot-files (e.g. /.htaccess) are dropped by the hosting proxy (empty response) — intended, nothing is exposed.

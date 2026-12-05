@@ -14,6 +14,9 @@ node scripts/test-site.js chrome       # 15/15
 node scripts/build-release.js          # → release/site-release.zip
 ```
 
+Also re-read every statement about photos and personal data in all three languages whenever content or photos change
+(automated tests cannot detect a text that is untrue — DEF-16).
+
 ## 1. SSL — nothing to do
 
 Free `*.freedev.app` subdomains are protected by InfinityFree's **system-wide wildcard certificate**
@@ -63,6 +66,9 @@ Take screenshots of 1, 2, 3 (KK), 4, 5 and the phone → `screenshots/` (git-ign
 | No security headers in DevTools | `mod_headers` disabled | Note it as a hosting limitation in `submission/04_Demo.txt` |
 
 ## 6. After a successful launch
+
+Automated live check (real Chrome, passes the anti-bot page): `node scripts/check-live.js` → `docs/evidence/live-check.txt`.
+
 
 1. Record the launch date, the final commit (`git log --oneline -1`) and the results of §4 in `submission/04_Demo.txt` and `docs/05-tests.md` (TC-16 … TC-20).
 2. Run the user test (`docs/06-user-test.md`) on the live site.

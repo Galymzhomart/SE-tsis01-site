@@ -10,7 +10,7 @@ PASS  TC-09  Keyboard: language buttons, lightbox (Enter, arrows, Tab trap, Esc 
 PASS  TC-10  prefers-reduced-motion: no reveal hiding, no parallax, no animations
 PASS  TC-11  Errors: missing URL → 404 page (status 404) with nav + languages; JS off → RU content + notice; missing dictionary → RU fallback  — 404 status + styled page; no-JS readable; kk.js blocked → stays RU with console warning
 PASS  TC-12  Security: headers from .htaccess, no CSP violations or JS errors, dev files and raw photos forbidden  — CSP without unsafe-*, 5 headers, 5 dev paths → 403, no inline scripts/handlers/styles
-PASS  TC-13  Performance: images ≤ 200 KB with width/height and lazy loading, JS ≤ 30 KB, page weight  — 15 images ok; engine JS 13.7 KB (+ dictionaries); initial load 89 KB incl. fonts
+PASS  TC-13  Performance: images ≤ 200 KB with width/height and lazy loading, JS ≤ 30 KB, page weight  — 15 images ok; engine JS 13.7 KB (+ dictionaries); initial load 91 KB incl. fonts
 PASS  TC-14  UTF-8 and Kazakh letters: charset header + meta; Ә Ғ Қ Ң Ө Ұ Ү Һ І rendered from dictionary  — all Kazakh letters present in KK text (Һһ not used by the content); Geologica + Onest: all 18 Kazakh glyphs in 400 and 700
 PASS  TC-15  No CSP violations and no uncaught JS errors during all tests  — 0 problems
-15/15 passed — Chrome/158.0.8127.108 — 2026-12-05T15:21:06.185Z
+15/15 passed — Chrome/158.0.8127.108 — 2026-12-05T15:55:17.655Z
