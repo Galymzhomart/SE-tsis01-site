@@ -22,11 +22,11 @@ Status values: `todo` · `in progress` · `done` · `dropped`.
 | B-13 | Burger menu, altitude indicator, scroll-spy, reveal animations, reduced motion | FR-12, FR-14, NFR-03 | Should | 0.3 h | 2 | done |
 | B-14 | Refactoring pass: remove duplication, dead code, placeholders | NFR-07 | Must | 0.2 h | 2 | done |
 | B-15 | Test plan ≥ 12 TC, traceability, automated checks, defect fixing | T6 | Must | 0.4 h | 2 | done |
-| B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | in progress (live site, TODO(user)) |
+| B-16 | Manual user test with another person | T6, NFR-02 | Must | 0.2 h | 2 | done (unmoderated, live site, 05.12.2026) |
 | B-17 | `.htaccess`: 404, security headers, caching, HTTPS redirect (commented) | NFR-05, FR-13 | Must | 0.1 h | 2 | done |
 | B-18 | Agentic code review + decisions (≥3 accepted, 1 corrected, 1 rejected) | T7 | Must | 0.3 h | 2 | todo |
 | B-19 | README, AGENTS.md, LICENSE, release zip | T4, T8 | Must | 0.2 h | 2 | in progress (release zip + deploy guide done; README/AGENTS/LICENSE at CP7) |
-| B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | in progress (owner deploys) |
+| B-20 | Deploy to InfinityFree, SSL, deployed-site tests, tag `v1.0` | T8 | Must | 0.3 h | 2 | done — deployed 05.12.2026 20:45, re-uploaded after DEF-16; tag v1.0 at CP7 |
 | B-21 | Report, AI evidence, demo file, reflection | Submission | Must | 0.4 h | 2 | todo |
 | B-22 | Dark/light theme toggle | — | Could | 0.3 h | — | todo |
 | B-23 | Print stylesheet for the CV-like main page | — | Could | 0.1 h | — | todo |

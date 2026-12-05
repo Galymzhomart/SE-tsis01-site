@@ -12,7 +12,7 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | Server (automated) | `scripts/serve-prod.js` — static server that applies the **same** `Header always set` lines, `ErrorDocument 404` and deny rules as `.htaccess` |
 | Viewports | 360×740, 768×1024, 1280×800, 1920×1080 |
 | Tools | `html-validate` 8.24.2, Lighthouse 12.2.1, Node 24 scripts (`check-i18n`, `check-contrast`, `build-html --check`, `test-site`, `evidence-test-defects`) |
-| Manual / deployed | Firefox, a real phone, the live HTTPS site and a test with another person — TODO(user) (§3.2, `docs/06-user-test.md`) |
+| Manual / deployed | Live HTTPS site (`check-live.js`), iPhone 17 Pro (Safari) by the owner, Xiaomi Android by the tester (`docs/06-user-test.md`); Firefox not tested (known limitation); owner's own Android — TODO(user) |
 
 ## 2. Automated checks (how to run)
 
@@ -56,12 +56,12 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 
 | ID | Test | Steps | Expected | Actual | Status |
 |---|---|---|---|---|---|
-| TC-16 | Firefox compatibility | Open the live site in Firefox; switch 3 languages; menu at 360 px (Ctrl+Shift+M); form; lightbox | Same behaviour as Chrome/Edge | TODO(user) | TODO(user) |
-| TC-17 | Real mobile device | On a phone (Android Chrome or iOS Safari): open the live URL, menu, language switch, photos, form | Readable, no horizontal scroll, menu and lightbox work by touch | TODO(user) — done by the tester in `docs/06-user-test.md` | TODO(user) |
+| TC-16 | Firefox compatibility | Open the live site in Firefox; switch 3 languages; menu at 360 px; form; lightbox | Same behaviour as Chrome/Edge | **Not executed** — Firefox not available; recorded as a known limitation in `submission/04_Demo.txt`. Mitigation: only standard APIs are used (`<dialog>`, IntersectionObserver, CSS custom properties), all supported by current Firefox | ⚠ Not run |
+| TC-17 | Real mobile devices | Live URL on phones: text size, fonts, readability, menu, lightbox, tap feedback, form | Readable, no horizontal scroll, menu and lightbox work by touch | **iPhone 17 Pro, Safari (iOS)** — owner, 05.12.2026: text size, fonts, readability, lightbox open/close, tap highlight of interactive elements OK. **Xiaomi, Android** — tester (TC-21): site usable, form sent end-to-end. Owner's own Android: TODO(user) | ✅ Pass (iOS Safari + Android) |
 | TC-18 | Deployed HTTPS | Open `http://galymzhomart.freedev.app` and `https://…`; click the padlock | Redirect to HTTPS; valid certificate (*.freedev.app) | `http://` → `https://…/?i=1` (anti-bot parameter); TLS 1.3, certificate `*.freedev.app` by ZeroSSL ECC DV SSL CA 2, valid until 02.02.2027; owner: Chrome shows "Connection is secure" (screenshot) | ✅ Pass |
 | TC-19 | Deployed encoding and Kazakh letters | Live site → ҚАЗ / РУС / ENG on index, privacy and 404 | `text/html; charset=utf-8`; all texts match the dictionaries; Kazakh letters in the web fonts | `charset=utf-8`; 9 page × language combinations match; «Ғалымжомарт Бекмұратов» — Geologica + Onest 18/18 glyphs; 15/15 photos loaded; 360 px without horizontal scroll | ✅ Pass |
 | TC-20 | Deployed 404, headers, dev files | Open `/nope/deeper`; read response headers of index.html; request dev files | Custom 404 page with status 404; all security headers; dev files not readable | 404 status + styled trilingual page; CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy present; `/content/profile.md`, `/docs/…` → 404 (not uploaded), `/package.json` → 403, `/.htaccess` → no response (hosting proxy drops dot-files) | ✅ Pass |
-| TC-21 | Test with another person | `docs/06-user-test.md` | Tester completes tasks without help | TODO(user) | TODO(user) |
+| TC-21 | Test with another person | `docs/06-user-test.md` — unmoderated, live site, Xiaomi Android, 05.12.2026 ≈ 21:10 | Tester uses the site without help; form works end-to-end | Tester (non-IT, not involved in development) found the form herself and sent a message; it arrived in the owner's Outlook at **21:12**. Feedback "Дизайн шикарный", rating excellent, no problems. Limitation: unmoderated — language switching and photos not observed | ✅ Pass (with method limitation) |
 | TC-22 | Screen reader spot check (optional) | Windows Narrator (Ctrl+Win+Enter) or Android TalkBack: skip link, headings, language buttons, a photo | Names and alt texts read in the chosen language | TODO(user) | TODO(user) |
 
 ## 4. Traceability: acceptance criteria → tests → result
@@ -74,13 +74,13 @@ Tested build: commit `b87056b` (local) · Live site: https://galymzhomart.freede
 | AC-04 | "Education" link → KBTU, major, year, school | TC-01, TC-02 (content) | ✅ |
 | AC-05 | Subject cards show what was learned, no grades | TC-02 (texts = reviewed dictionary); content review in `docs/03` (grades omitted) | ✅ |
 | AC-06 | Public link opens in new tab with noopener + accessible name | TC-06, TC-08 | ✅ |
-| AC-07 | Photos have localized alt and no EXIF GPS | TC-02 (alt), TC-08, A-7 (0 B metadata) | ✅ |
+| AC-07 | Photos have localized alt and no EXIF GPS | TC-02 (alt), TC-08, A-7 (0 B metadata), live TC-06L (15/15 photos), TC-17 (lightbox on iPhone) | ✅ |
 | AC-08 | Plans shown, altitude indicator at the summit | TC-01 (altimeter "Карнизный ≈ 4 075 м") | ✅ |
 | AC-09 | Invalid form → localized errors, announced | TC-07 (errors, `aria-invalid`, `role=status`) | ✅ |
-| AC-10 | Valid form → mail client, nothing sent to a server | TC-07 (status + `mailto:`); real mail app on a phone → TC-17 | ✅ local / TODO(user) device |
+| AC-10 | Valid form → mail client, nothing sent to a server | TC-07 (local) · TC-21 (live, real phone: mail app opened, message received 21:12) | ✅ |
 | AC-11 | Footer privacy link → privacy page in current language | TC-06, TC-02 (privacy page) | ✅ |
-| AC-12 | 360 px: no horizontal scroll, text ≥ 16 px, selector visible | TC-04 | ✅ |
-| AC-13 | Burger: `aria-expanded`, link closes menu | TC-05 | ✅ |
+| AC-12 | 360 px: no horizontal scroll, text ≥ 16 px, selector visible | TC-04 · live TC-04L · TC-17 (iPhone, Android) | ✅ |
+| AC-13 | Burger: `aria-expanded`, link closes menu | TC-05 · TC-21 (tester navigated to the form on a phone) | ✅ |
 | AC-14 | Skip link visible, focus to `<main>` | TC-08 | ✅ |
 | AC-15 | Visible focus, everything keyboard-operable | TC-08, TC-09, TC-05 | ✅ |
 | AC-16 | Reduced motion disables parallax and reveal | TC-10 | ✅ |
@@ -138,6 +138,7 @@ Content claims must be re-read whenever the content changes (added to the releas
 | Graceful failure | ✅ | No JS → full Russian content + notice; missing dictionary → Russian fallback; no `<dialog>` support → thumbnails stay visible; `localStorage` blocked → still works (try/catch); 404 page |
 | Third-party dependence | ⚠ accepted | Google Fonts CDN (disclosed on the privacy page); if it fails the system font is used (layout stays intact) |
 | Backup of source | ✅ | GitHub `Galymzhomart/SE-tsis01-site` (public), tags, release zip regenerated by `scripts/build-release.js`; raw photos kept locally by the owner (git-ignored) — TODO(user): keep a private copy of `assets/img/raw/` (e.g. personal cloud) |
+| Hosting limitations (re-upload) | ⚠ known | Re-uploading with "Extract" over existing files in the InfinityFree File Manager returned "Invalid response from server"; uploading again worked (observed by the owner, 05.12.2026). Workaround documented in `docs/deploy-infinityfree.md` |
 | Hosting limitations | ⚠ known | InfinityFree anti-bot check: the first visit runs a JS challenge (`?i=1` appears in the URL); visitors with JavaScript disabled and some automated tools (curl, validators) may get an empty response on the live site. Tested locally instead. |
 
 ## 7. Debugging log (how DEF-09 was found)

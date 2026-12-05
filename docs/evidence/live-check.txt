@@ -21,4 +21,4 @@ PASS  TC-06L  15/15 photos loaded (WebP where supported)
 PASS  TC-19c  "Ғалымжомарт Бекмұратов" — Geologica + Onest: all 18 Kazakh glyphs
 PASS  TC-04L  360 px: scrollWidth 360 ≤ clientWidth 360
 PASS  TC-15L  no CSP violations or JS errors from the site
-23/23 passed — https://galymzhomart.freedev.app — 2026-12-05T15:52:02.535Z — chrome.exe
+23/23 passed — https://galymzhomart.freedev.app — 2026-12-05T16:30:18.830Z — chrome.exe

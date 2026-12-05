@@ -63,6 +63,7 @@ Take screenshots of 1, 2, 3 (KK), 4, 5 and the phone → `screenshots/` (git-ign
 | 500 Internal Server Error | A directive is not allowed on the free plan | Comment out the `<IfModule mod_expires.c>` block, then the `<FilesMatch>` block, one at a time; tell the developer which one |
 | Page without styles | Files extracted into a sub-folder | Move the contents up into `htdocs` |
 | Still the InfinityFree welcome page | Old placeholder `index.html`/cache | Delete the placeholder, Ctrl+F5, wait a few minutes |
+| "Invalid response from server" when extracting over existing files (seen 05.12.2026) | File Manager time-out on overwrite | Upload the zip again and extract; or delete the old files in `htdocs` (except nothing else is needed there) and extract into the empty folder |
 | No security headers in DevTools | `mod_headers` disabled | Note it as a hosting limitation in `submission/04_Demo.txt` |
 
 ## 6. After a successful launch

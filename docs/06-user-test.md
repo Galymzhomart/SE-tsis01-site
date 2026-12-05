@@ -1,62 +1,46 @@
 # 06 — Manual User Test with Another Person
 
-Goal: check usability (NFR-02), the three languages and the mobile layout (NFR-01) on the **live** site with someone who did not build it.
-Site: **https://galymzhomart.freedev.app** · Build/commit: TODO(user) (copy from `git log --oneline -1` at the time of the test)
+Goal: check usability (NFR-02), the contact form end-to-end and the mobile layout (NFR-01) on the **live** site with someone who did not build it.
+Site: **https://galymzhomart.freedev.app** · Build on the server: release from commit `08f944e` (re-uploaded after DEF-16)
 
 ## 1. Session data
 
 | Field | Value |
 |---|---|
-| Date and time | TODO(user) |
-| Tester (role only, no name) | TODO(user) — e.g. "groupmate, 3rd year", "friend, not an IT student" |
-| Tester's language preference | TODO(user) — KK / RU / EN |
-| Device, OS, browser | TODO(user) — e.g. "Samsung A54, Android 14, Chrome" |
-| Network | TODO(user) — mobile data / Wi-Fi |
-| Moderator | Owner (observes, does not help; notes time and problems) |
-| Consent | TODO(user) — tester agreed that anonymous notes are used in the report (no photos of the tester) |
+| Date and time | 05.12.2026, ≈ 21:10 (Asia/Almaty) |
+| Tester (role only, no name) | The owner's mother — not involved in the development, not an IT specialist |
+| Device, OS, browser | Xiaomi smartphone, Android; browser not recorded |
+| Site | Live HTTPS site (production) |
+| Format | **Unmoderated**: the owner sent the link; the tester used the site on her own, without tasks or hints |
+| Consent | Feedback used anonymously (role only); the evidence screenshot hides the sender's name and e-mail |
 
-## 2. Instructions read to the tester
+## 2. What happened
 
-> "This is my personal website. Please think aloud while you do the tasks. There are no wrong answers — if something is hard, it is the site's problem, not yours. I will not help during the tasks."
+| Observation | Result | Requirement / AC |
+|---|---|---|
+| Opened the site from the link on her phone | ✅ Site loaded on a real Android phone over HTTPS | NFR-01, AC-19 |
+| Found the contact form **by herself** (no hint) | ✅ Navigation is understandable for a non-technical visitor | NFR-02, FR-12 |
+| Filled in and sent the form → her mail app opened with the prepared message → she sent it | ✅ **End-to-end form check passed**: the message arrived in the owner's university mailbox (Outlook) at **21:12** | FR-09, AC-10 |
+| Message text: «Отличный сайт со стильным дизайном! Продолжай в том же духе!» | Positive | NFR-02 |
+| Oral feedback: «Дизайн шикарный», «дизайн прикольный» | Positive | — |
+| Overall rating | "Excellent" (5/5) | — |
+| Problems reported | None | — |
 
-## 3. Tasks
+## 3. Limitations of this test (honest notes)
 
-Mark **Success** (S) / **Success with difficulty** (D) / **Fail** (F). Time in seconds.
+- **Unmoderated**: no task list was used and nothing was timed; it was **not recorded** whether the tester switched languages or opened photos.
+  Language switching and photos are covered by automated tests (TC-02, TC-09) and by the owner's own device check (TC-17, iPhone).
+- One tester, a family member — positive bias is likely; the result shows that the site is usable and the form works end-to-end, not a statistically meaningful usability score.
+- Browser name and Android version were not recorded.
 
-| # | Task for the tester | Covers | Result S/D/F | Time | Tester's comments / what went wrong |
-|---|---|---|---|---|---|
-| T1 | Open the link on your phone. Switch the site to **your** language. | FR-02, AC-02 | TODO(user) | TODO(user) | TODO(user) |
-| T2 | Find where Galymzhomart studies and his major. | FR-04, AC-04 | TODO(user) | TODO(user) | TODO(user) |
-| T3 | Which school did he graduate from? | FR-04 | TODO(user) | TODO(user) | TODO(user) |
-| T4 | Name two subjects he completed and one thing he learned. | FR-05 | TODO(user) | TODO(user) | TODO(user) |
-| T5 | Using the menu (☰), go to the projects. What was his role in GYM Booking System? | FR-06, FR-12, AC-13 | TODO(user) | TODO(user) | TODO(user) |
-| T6 | What is his highest summit, and which peak is "the next one"? | FR-07, FR-14 | TODO(user) | TODO(user) | TODO(user) |
-| T7 | Open one night photo, swipe/move to the next one, close it. | FR-07 | TODO(user) | TODO(user) | TODO(user) |
-| T8 | What does he plan to do after KBTU? | FR-08 | TODO(user) | TODO(user) | TODO(user) |
-| T9 | Send him a test message with the form (fill it wrong first, then correctly). Did your mail app open? | FR-09, AC-09, AC-10 | TODO(user) | TODO(user) | TODO(user) |
-| T10 | Find out whether the site stores your data. | FR-11, AC-11 | TODO(user) | TODO(user) | TODO(user) |
-| T11 | Switch to a **second** language. Is anything left untranslated or strange? | FR-02, NFR-09 | TODO(user) | TODO(user) | TODO(user) |
-| T12 | Rotate the phone to landscape and back. Anything broken? | NFR-01 | TODO(user) | TODO(user) | TODO(user) |
+## 4. Findings and actions
 
-## 4. After the tasks (questions to the tester)
-
-| Question | Answer |
-|---|---|
-| What was the easiest thing to find? | TODO(user) |
-| What was the hardest or most confusing? | TODO(user) |
-| Was the text readable (size, contrast) on your phone? | TODO(user) |
-| Any wrong or unnatural phrase in Kazakh / Russian / English? Which one? | TODO(user) |
-| One thing you would change? | TODO(user) |
-| Overall impression (1–5) | TODO(user) |
-
-## 5. Findings and actions
-
-| ID | Finding (observed problem) | Severity (H/M/L) | Decision (fix / won't fix + reason) | Change / commit |
+| ID | Finding | Severity | Decision | Change |
 |---|---|---|---|---|
-| UT-01 | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
-| UT-02 | TODO(user) | TODO(user) | TODO(user) | TODO(user) |
+| UT-01 | No problems reported; form works end-to-end on a real phone | — | Keep | — |
+| UT-02 | Test was unmoderated — task coverage unknown | Low (method) | Accepted as a limitation; for a next iteration run a moderated test with the task list from the previous version of this template (12 tasks) | Documented here and in `docs/05-tests.md` TC-21 |
 
-## 6. Evidence
+## 5. Evidence
 
-- Screenshot of the tester's phone screen during T1 or T9 (no face): `screenshots/` → TODO(user)
-- Moderator's notes (photo of the notebook page or this filled table): TODO(user)
+- Screenshot of the received e-mail in Outlook (21:12) with the sender's name and address hidden — `screenshots/` (owner) → for `01_Report` launch evidence. TODO(user): insert into the report.
+- Live-site check at the time of the test: `docs/evidence/live-check.txt` (23/23).
