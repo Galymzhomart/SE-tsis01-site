@@ -14,13 +14,16 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 # --- HTTPS redirect ---
-# Enable AFTER the free SSL certificate is issued and active in the InfinityFree
-# control panel (SSL/TLS → certificate status "Active"); otherwise visitors get a
-# redirect loop or a certificate error.
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteCond %{HTTP:X-Forwarded-Proto} !https
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Free *.freedev.app subdomains are covered by InfinityFree's system-wide wildcard
+# certificate (ZeroSSL, CN=*.freedev.app) — no own certificate is needed.
+# Verified 05.12.2026: https://galymzhomart.freedev.app opens with TLS 1.3.
+# Both conditions are required: TLS ends at the hosting proxy, so %{HTTPS} alone
+# could be "off" for every request and cause a redirect loop.
+# If the browser ever shows "too many redirects", comment out these 4 lines.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # --- Security headers ---
 <IfModule mod_headers.c>
@@ -30,8 +33,8 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
   # No inline scripts or styles; only own files + Google Fonts. mailto: is a navigation, not a fetch.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
-  # Enable together with the HTTPS redirect (browsers remember it for a year):
-  # Header always set Strict-Transport-Security "max-age=31536000"
+  # HTTPS works on the wildcard certificate → tell browsers to always use HTTPS (1 year).
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # --- Caching of static files (file names are not fingerprinted → short CSS/JS cache) ---

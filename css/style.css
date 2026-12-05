@@ -26,8 +26,8 @@
   --sky-summit: #FBEDE3;
   --sky-morning: #F4F7FA;
 
-  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Geologica', 'Segoe UI', system-ui, sans-serif;  /* both fonts verified glyph by glyph for Kazakh (scripts/test-site.js TC-14) */
+  --font-body: 'Onest', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --fs-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);   /* 17 → 18 px */
   --fs-small: 0.9rem;
   --fs-h3: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
@@ -187,7 +187,8 @@ main:focus { outline: none; }
   font-weight: 500;
 }
 .brand__icon { width: 28px; height: 28px; color: var(--glacier); }
-.brand__name { display: none; }
+/* below 480 px the name is visually hidden but stays the link's accessible name */
+.brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .lang {
   order: 2;
@@ -815,7 +816,7 @@ textarea.field__input { resize: vertical; min-height: 140px; }
 
 /* ---------- 12. Breakpoints ---------- */
 @media (min-width: 30em) {  /* 480px */
-  .brand__name { display: inline; }
+  .brand__name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
 
 @media (min-width: 48em) {  /* 768px */

@@ -1,0 +1,29 @@
+=== DEF-T1 (TC-04): which elements were below 16 px? ===
+Original selector: .prose p, .card p:not(.card__label):not(.card__note):not(.card__status), .story__body p
+  index.html: <p class="story__kicker"> 14.4px, text-transform: uppercase, "Келесі шың"
+  index.html: all other body paragraphs: 33, smallest 17px
+  privacy.html: <p class="page__meta"> 14.4px, text-transform: none, "Жаңартылған күні: 2026 жылғы 5 желтоқсан"
+  privacy.html: all other body paragraphs: 8, smallest 17px
+
+Mutation check for the corrected TC-04 (a body paragraph forced to 15 px must fail):
+  body min 15px → rule "≥ 16" FAILS (correct)
+  label min 13px → new rule "≥ 14" FAILS (correct)
+
+=== DEF-T2 (TC-14): Kazakh letters in the KK page ===
+  Ә/ә: page upper 2, lower 36 | kk.js upper 1, lower 54
+  Ғ/ғ: page upper 4, lower 69 | kk.js upper 14, lower 104
+  Қ/қ: page upper 16, lower 107 | kk.js upper 20, lower 168
+  Ң/ң: page upper 6, lower 88 | kk.js upper 0, lower 150
+  Ө/ө: page upper 7, lower 32 | kk.js upper 4, lower 58
+  Ұ/ұ: page upper 0, lower 38 | kk.js upper 0, lower 65
+  Ү/ү: page upper 9, lower 49 | kk.js upper 17, lower 65
+  Һ/һ: page upper 0, lower 0 | kk.js upper 0, lower 0
+  І/і: page upper 13, lower 241 | kk.js upper 0, lower 384
+  Manrope    fonts.check()=true  real glyphs: Ә✗ ә✗ Ғ✗ ғ✗ Қ✗ қ✗ Ң✗ ң✗ Ө✓ ө✓ Ұ✗ ұ✗ Ү✓ ү✓ Һ✓ һ✓ І✓ і✓
+  Unbounded  fonts.check()=true  real glyphs: Ә✗ ә✗ Ғ✗ ғ✗ Қ✗ қ✗ Ң✗ ң✗ Ө✗ ө✗ Ұ✗ ұ✗ Ү✗ ү✗ Һ✗ һ✗ І✓ і✓
+  Onest      fonts.check()=true  real glyphs: Ә✓ ә✓ Ғ✓ ғ✓ Қ✓ қ✓ Ң✓ ң✓ Ө✓ ө✓ Ұ✓ ұ✓ Ү✓ ү✓ Һ✓ һ✓ І✓ і✓
+  Geologica  fonts.check()=true  real glyphs: Ә✓ ә✓ Ғ✓ ғ✓ Қ✓ қ✓ Ң✓ ң✓ Ө✓ ө✓ Ұ✓ ұ✓ Ү✓ ү✓ Һ✓ һ✓ І✓ і✓
+
+Mutation check for the corrected TC-14 (text without ұ/Ұ must fail):
+  real KK text → missing: [] → PASS
+  same text with Ұ/ұ replaced by "у" → missing: [Ұ] → FAILS (correct)

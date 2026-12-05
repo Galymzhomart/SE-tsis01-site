@@ -101,7 +101,16 @@ async function translationMismatches(page, lang) {
       await sleep(250);
       const top = await page.$eval(`#${id}`, (el) => el.getBoundingClientRect().top);
       assert(Math.abs(top - 80) < 90, `#${id} not scrolled into view (top=${top})`);
+      // AC-08: the altitude indicator names the current camp (summit on #plans)
+      const camp = await page.$eval('.altimeter__camp', (e) => e.textContent);
+      const key = await page.$eval(`#${id}`, (e) => e.getAttribute('data-camp'));
+      assert(camp === dict.ru[key], `altimeter shows "${camp}" on #${id}, expected "${dict.ru[key]}"`);
     }
+    const summit = await page.evaluate(() => ({ camp: document.querySelector('.altimeter__camp').textContent, alt: document.querySelector('.altimeter__alt').textContent }));
+    await page.click('.nav__link[href="#plans"]');
+    await sleep(250);
+    const plans = await page.evaluate(() => ({ camp: document.querySelector('.altimeter__camp').textContent, alt: document.querySelector('.altimeter__alt').textContent }));
+    assert(plans.camp === dict.ru['alt.plans'] && plans.alt.includes('4 075'), `summit label: ${JSON.stringify(plans)}`);
     for (const file of ['privacy.html', '404.html']) {
       await page.goto(`${BASE}/${file}`, { waitUntil: 'networkidle0' });
       const hrefs = await page.$$eval('.nav__link', (as) => as.map((a) => a.getAttribute('href')));
@@ -111,7 +120,7 @@ async function translationMismatches(page, lang) {
       assert(page.url().includes('index.html'), `${file}: logo does not lead home`);
     }
     await page.close();
-    return `${ids.length} sections reached; privacy/404 nav + logo lead to index`;
+    return `${ids.length} sections reached, altimeter label correct for each (summit: ${plans.camp} ${plans.alt}); privacy/404 nav + logo lead to index`;
   });
 
   /* TC-02 Language switching on every page */
@@ -275,8 +284,9 @@ async function translationMismatches(page, lang) {
 
   /* TC-08 Accessibility basics */
   await test('TC-08', 'Accessibility: skip link first + visible, focus outline, one h1 and no skipped heading levels, alt, button names', async () => {
-    const page = await newPage(browser, { reduce: true });
     const notes = [];
+    for (const width of [360, 1280]) {
+    const page = await newPage(browser, { width, height: 800, reduce: true });
     for (const file of PAGES) {
       await page.goto(`${BASE}/${file}`, { waitUntil: 'networkidle0' });
       await page.keyboard.press('Tab');
@@ -299,7 +309,17 @@ async function translationMismatches(page, lang) {
           noAlt: [...document.querySelectorAll('img')].filter((i) => !i.getAttribute('alt')).length,
           imgs: document.querySelectorAll('img').length,
           unnamedButtons: [...document.querySelectorAll('button')].filter((b) => !(b.getAttribute('aria-label') || b.textContent.trim() || b.querySelector('img[alt]:not([alt=""])'))).length,
-          landmarks: ['header', 'nav', 'main', 'footer'].filter((t) => !document.querySelector(t))
+          landmarks: ['header', 'nav', 'main', 'footer'].filter((t) => !document.querySelector(t)),
+          // accessible name of every focusable link/button; WCAG 2.5.3: aria-label must contain the visible text
+          nameProblems: [...document.querySelectorAll('a[href], button')].filter((e) => e.getClientRects().length).map((e) => {
+            const visible = e.innerText.trim();
+            const label = e.getAttribute('aria-label');
+            const imgAlt = [...e.querySelectorAll('img')].map((i) => i.alt).join(' ').trim();
+            const name = label || visible || imgAlt;
+            if (!name) return `no name: ${e.outerHTML.slice(0, 60)}`;
+            if (label && visible && !label.toLowerCase().includes(visible.toLowerCase())) return `label-in-name: "${visible}" vs "${label}"`;
+            return null;
+          }).filter(Boolean)
         };
       });
       assert(a.h1 === 1, `${file}: ${a.h1} h1 elements`);
@@ -307,10 +327,12 @@ async function translationMismatches(page, lang) {
       assert(!a.noAlt, `${file}: ${a.noAlt} images without alt`);
       assert(!a.unnamedButtons, `${file}: ${a.unnamedButtons} buttons without accessible name`);
       assert(!a.landmarks.length, `${file}: missing landmarks ${a.landmarks}`);
-      notes.push(`${file}: ${a.imgs} img with alt`);
+      assert(!a.nameProblems.length, `${file} @${width}: ${a.nameProblems.slice(0, 3).join('; ')}`);
+      if (width === 1280) notes.push(`${file}: ${a.imgs} img with alt`);
     }
     await page.close();
-    return notes.join('; ');
+    }
+    return `${notes.join('; ')}; link/button names checked at 360 and 1280 px`;
   });
 
   /* TC-09 Keyboard-only operation incl. lightbox */
@@ -422,10 +444,33 @@ async function translationMismatches(page, lang) {
     const text = await page.evaluate(() => document.body.innerText);
     // each Kazakh-specific letter must appear in either case (Һ is not used by the content)
     const letters = [...'ӘҒҚҢӨҰҮІ'].filter((ch) => !text.includes(ch) && !text.includes(ch.toLowerCase()));
-    const font = await page.evaluate(() => document.fonts.check('16px Manrope', 'ӘҒҚҢӨҰҮҺІ') && document.fonts.check('16px Unbounded', 'ӘҒҚҢӨҰҮҺІ'));
+    // Real glyph coverage of the web fonts actually used by the CSS. document.fonts.check() only
+    // looks at unicode-range and wrongly returned true for Manrope/Unbounded (DEF-09), so we
+    // compare the width of each letter in "<font>, Courier New" with pure Courier New:
+    // equal width ⇒ the glyph came from the fallback ⇒ missing in the web font.
+    const missing = await page.evaluate(async () => {
+      const css = getComputedStyle(document.documentElement);
+      const families = ['--font-display', '--font-body'].map((v) => css.getPropertyValue(v).split(',')[0].trim().replace(/['"]/g, ''));
+      const chars = [...'ӘәҒғҚқҢңӨөҰұҮүҺһІі'];
+      const ctx = document.createElement('canvas').getContext('2d');
+      const result = [];
+      for (const family of families) {
+        for (const weight of [400, 700]) {
+          await Promise.all(chars.map((ch) => document.fonts.load(`${weight} 40px "${family}"`, ch)));
+          for (const ch of chars) {
+            ctx.font = `${weight} 40px "${family}", "Courier New"`;
+            const withFont = ctx.measureText(ch.repeat(5)).width;
+            ctx.font = `${weight} 40px "Courier New"`;
+            if (Math.abs(withFont - ctx.measureText(ch.repeat(5)).width) < 0.01) result.push(`${family} ${weight} ${ch}`);
+          }
+        }
+      }
+      return { families, result };
+    });
     await page.close();
     assert(!letters.length, `letters not found in KK page text: ${letters.join('')}`);
-    return `all Kazakh letters present in KK text (Һһ not used by the content); web fonts report glyph support: ${font}`;
+    assert(!missing.result.length, `glyphs missing in web fonts (fallback font used): ${missing.result.slice(0, 8).join(', ')}`);
+    return `all Kazakh letters present in KK text (Һһ not used by the content); ${missing.families.join(' + ')}: all 18 Kazakh glyphs in 400 and 700`;
   });
 
   await browser.close();
